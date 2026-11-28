@@ -1,0 +1,246 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { site } from '@/content/site';
+
+const contactEmail = import.meta.env.PUBLIC_CONTACT_EMAIL?.trim() || '';
+const web3FormsAccessKey = import.meta.env.PUBLIC_WEB3FORMS_ACCESS_KEY?.trim() || '';
+const submitted = Astro.url.searchParams.get('submitted') === '1';
+const inquiryTypes = [
+  'General question',
+  'Bookstore or retailer',
+  'Influencer or creator',
+  'Media or press',
+  'Partnership or collaboration',
+  'Book review',
+  'Other',
+];
+---
+
+<BaseLayout
+  title="Contact"
+  description="Get in touch with Little Joy Books about our books, retail, media, or collaborations."
+>
+  <section class="container-wide py-14 sm:py-20">
+    <div class="mx-auto max-w-3xl text-center">
+      <p class="text-sm font-semibold uppercase tracking-wider text-cocoa">Contact Little Joy Books</p>
+      <h1 class="mt-3 font-display text-4xl font-semibold sm:text-5xl">We’d love to hear from you.</h1>
+      <p class="mx-auto mt-5 max-w-2xl text-lg text-ink/75">
+        A question about a book, a bookstore inquiry, or an idea to work together? Send us a note
+        and we’ll get back to you.
+      </p>
+    </div>
+
+    <div class="mx-auto mt-10 grid max-w-5xl gap-8 lg:grid-cols-[minmax(0,1fr)_18rem] lg:gap-12">
+      <div class="rounded-4xl border border-cocoa/15 bg-white/75 p-6 shadow-soft sm:p-9">
+        {submitted && (
+          <p role="status" class="mb-6 rounded-2xl border border-green-800/20 bg-green-50 p-4 text-sm font-medium text-green-900">
+            Thank you. Your message has been sent to Little Joy Books.
+          </p>
+        )}
+        {!web3FormsAccessKey && (
+          <p role="status" class="mb-6 rounded-2xl border border-cocoa/20 bg-oat/60 p-4 text-sm text-ink/80">
+            The contact form is awaiting its free form-service key. The setup instructions are in
+            the project’s <code>.env.example</code>.
+          </p>
+        )}
+
+        <form
+          id="contact-form"
+          action="https://api.web3forms.com/submit"
+          method="POST"
+          data-configured={web3FormsAccessKey ? 'true' : 'false'}
+          class="space-y-5"
+        >
+          <input type="hidden" name="access_key" value={web3FormsAccessKey} />
+          <input type="hidden" name="subject" value="New Little Joy Books contact inquiry" />
+          <input type="hidden" name="from_name" value="Little Joy Books Website" />
+          <input type="hidden" name="redirect" value={`${site.url}/contact?submitted=1`} />
+
+          <div class="absolute -left-[10000px] top-auto h-px w-px overflow-hidden" aria-hidden="true">
+            <label for="contact-website">Leave this field blank</label>
+            <input
+              id="contact-website"
+              type="checkbox"
+              name="botcheck"
+              tabindex="-1"
+              autocomplete="off"
+            />
+          </div>
+
+          <div class="grid gap-5 sm:grid-cols-2">
+            <div>
+              <label for="contact-name" class="mb-2 block text-sm font-semibold text-ink">Your name</label>
+              <input
+                id="contact-name"
+                name="name"
+                type="text"
+                autocomplete="name"
+                maxlength="120"
+                required
+                class="w-full rounded-2xl border border-cocoa/20 bg-cream/50 px-4 py-3 text-ink placeholder:text-stone/80 focus:border-cocoa focus:outline-none focus:ring-2 focus:ring-cocoa/30"
+                placeholder="Name"
+              />
+            </div>
+            <div>
+              <label for="contact-email" class="mb-2 block text-sm font-semibold text-ink">Email address</label>
+              <input
+                id="contact-email"
+                name="email"
+                type="email"
+                autocomplete="email"
+                maxlength="254"
+                required
+                class="w-full rounded-2xl border border-cocoa/20 bg-cream/50 px-4 py-3 text-ink placeholder:text-stone/80 focus:border-cocoa focus:outline-none focus:ring-2 focus:ring-cocoa/30"
+                placeholder="you@example.com"
+              />
+            </div>
+          </div>
+
+          <div class="grid gap-5 sm:grid-cols-2">
+            <div>
+              <label for="contact-type" class="mb-2 block text-sm font-semibold text-ink">What are you reaching out about?</label>
+              <select
+                id="contact-type"
+                name="inquiry_type"
+                required
+                class="w-full rounded-2xl border border-cocoa/20 bg-cream/50 px-4 py-3 text-ink focus:border-cocoa focus:outline-none focus:ring-2 focus:ring-cocoa/30"
+              >
+                <option value="" selected disabled>Choose a topic</option>
+                {inquiryTypes.map((type) => <option value={type}>{type}</option>)}
+              </select>
+            </div>
+            <div>
+              <label for="contact-organization" class="mb-2 block text-sm font-semibold text-ink">
+                Organization <span class="font-normal text-ink/60">(optional)</span>
+              </label>
+              <input
+                id="contact-organization"
+                name="organization"
+                type="text"
+                autocomplete="organization"
+                maxlength="160"
+                class="w-full rounded-2xl border border-cocoa/20 bg-cream/50 px-4 py-3 text-ink placeholder:text-stone/80 focus:border-cocoa focus:outline-none focus:ring-2 focus:ring-cocoa/30"
+                placeholder="Bookshop, brand, or organization"
+              />
+            </div>
+          </div>
+
+          <div>
+            <label for="contact-message" class="mb-2 block text-sm font-semibold text-ink">Your message</label>
+            <textarea
+              id="contact-message"
+              name="message"
+              rows="6"
+              maxlength="5000"
+              required
+              class="w-full resize-y rounded-2xl border border-cocoa/20 bg-cream/50 px-4 py-3 text-ink placeholder:text-stone/80 focus:border-cocoa focus:outline-none focus:ring-2 focus:ring-cocoa/30"
+              placeholder="Tell us a little about what you have in mind."
+            ></textarea>
+          </div>
+
+          <div class="space-y-2">
+            <div class="h-captcha" data-captcha="true"></div>
+            <p class="text-xs text-ink/60">Spam protection provided by hCaptcha.</p>
+          </div>
+
+          <p id="contact-status" class="min-h-6 text-sm text-ink/75" role="status" aria-live="polite">
+            {!web3FormsAccessKey ? 'The form will be available after setup is complete.' : ''}
+          </p>
+          <button
+            id="contact-submit"
+            class="btn-primary w-full sm:w-auto"
+            type="submit"
+            disabled={!web3FormsAccessKey}
+          >
+            Send message
+          </button>
+          <p class="text-sm text-ink/65">
+            We’ll use your details only to respond to this inquiry. Sending this message does not
+            subscribe you to marketing emails. See our <a class="font-semibold text-cocoa underline underline-offset-4 hover:text-ink" href="/privacy">Privacy page</a>.
+          </p>
+        </form>
+
+        <script>
+          const form = document.querySelector<HTMLFormElement>('#contact-form');
+          const status = document.querySelector<HTMLElement>('#contact-status');
+          const submitButton = document.querySelector<HTMLButtonElement>('#contact-submit');
+
+          if (form && status && submitButton && form.dataset.configured === 'true') {
+            form.addEventListener('submit', async (event) => {
+              const captchaResponse = form.querySelector<HTMLTextAreaElement>(
+                'textarea[name="h-captcha-response"]',
+              );
+
+              if (!captchaResponse?.value) {
+                event.preventDefault();
+                status.textContent = 'Please complete the spam check before sending your message.';
+                status.className = 'min-h-6 text-sm font-medium text-red-800';
+                return;
+              }
+
+              event.preventDefault();
+              submitButton.disabled = true;
+              submitButton.textContent = 'Sending…';
+              status.textContent = '';
+
+              try {
+                const response = await fetch(form.action, {
+                  method: 'POST',
+                  body: new FormData(form),
+                  headers: { Accept: 'application/json' },
+                });
+                const result = await response.json();
+
+                if (!response.ok || !result.success) {
+                  throw new Error('The message could not be sent. Please try again in a moment.');
+                }
+
+                form.reset();
+                status.textContent = 'Thank you. Your message has been sent to Little Joy Books.';
+                status.className = 'min-h-6 text-sm font-medium text-green-800';
+              } catch (error) {
+                status.textContent = error instanceof Error
+                  ? error.message
+                  : 'Something went wrong. Please try again in a moment.';
+                status.className = 'min-h-6 text-sm font-medium text-red-800';
+              } finally {
+                submitButton.disabled = false;
+                submitButton.textContent = 'Send message';
+              }
+            });
+          }
+        </script>
+        <script is:inline src="https://web3forms.com/client/script.js" async defer></script>
+      </div>
+
+      <aside class="space-y-5">
+        <div class="rounded-3xl bg-oat/65 p-6">
+          <h2 class="font-display text-xl font-semibold">A note for our readers</h2>
+          <p class="mt-3 text-sm text-ink/75">
+            For book news, free printables, and release updates, use the separate
+            <a class="font-semibold text-cocoa underline underline-offset-4 hover:text-ink" href="/#footer-capture">newsletter signup</a>.
+            Contact messages never add you to that list.
+          </p>
+        </div>
+
+        <div class="rounded-3xl border border-cocoa/15 bg-white/60 p-6">
+          <h2 class="font-display text-xl font-semibold">Prefer email?</h2>
+          {contactEmail ? (
+            <a class="mt-3 inline-block break-all font-semibold text-cocoa underline underline-offset-4 hover:text-ink" href={`mailto:${contactEmail}`}>
+              {contactEmail}
+            </a>
+          ) : (
+            <p class="mt-3 text-sm text-ink/70">
+              Our business email will appear here once it’s confirmed and added to the site configuration.
+            </p>
+          )}
+        </div>
+
+        <p class="px-1 text-sm text-ink/65">
+          Little Joy Books is a sister imprint of
+          <a class="font-semibold text-cocoa underline underline-offset-4 hover:text-ink" href={site.parentImprint.url}>{site.parentImprint.name}</a>.
+        </p>
+      </aside>
+    </div>
+  </section>
+</BaseLayout>
