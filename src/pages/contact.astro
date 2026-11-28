@@ -4,6 +4,7 @@ import { site } from '@/content/site';
 
 const contactEmail = import.meta.env.PUBLIC_CONTACT_EMAIL?.trim() || '';
 const web3FormsAccessKey = import.meta.env.PUBLIC_WEB3FORMS_ACCESS_KEY?.trim() || '';
+const submitted = Astro.url.searchParams.get('submitted') === '1';
 const inquiryTypes = [
   'General question',
   'Bookstore or retailer',
@@ -31,6 +32,11 @@ const inquiryTypes = [
 
     <div class="mx-auto mt-10 grid max-w-5xl gap-8 lg:grid-cols-[minmax(0,1fr)_18rem] lg:gap-12">
       <div class="rounded-4xl border border-cocoa/15 bg-white/75 p-6 shadow-soft sm:p-9">
+        {submitted && (
+          <p role="status" class="mb-6 rounded-2xl border border-green-800/20 bg-green-50 p-4 text-sm font-medium text-green-900">
+            Thank you. Your message has been sent to Little Joy Books.
+          </p>
+        )}
         {!web3FormsAccessKey && (
           <p role="status" class="mb-6 rounded-2xl border border-cocoa/20 bg-oat/60 p-4 text-sm text-ink/80">
             The contact form is awaiting its free form-service key. The setup instructions are in
@@ -132,6 +138,11 @@ const inquiryTypes = [
             ></textarea>
           </div>
 
+          <div class="space-y-2">
+            <div class="h-captcha" data-captcha="true"></div>
+            <p class="text-xs text-ink/60">Spam protection provided by hCaptcha.</p>
+          </div>
+
           <p id="contact-status" class="min-h-6 text-sm text-ink/75" role="status" aria-live="polite">
             {!web3FormsAccessKey ? 'The form will be available after setup is complete.' : ''}
           </p>
@@ -156,6 +167,17 @@ const inquiryTypes = [
 
           if (form && status && submitButton && form.dataset.configured === 'true') {
             form.addEventListener('submit', async (event) => {
+              const captchaResponse = form.querySelector<HTMLTextAreaElement>(
+                'textarea[name="h-captcha-response"]',
+              );
+
+              if (!captchaResponse?.value) {
+                event.preventDefault();
+                status.textContent = 'Please complete the spam check before sending your message.';
+                status.className = 'min-h-6 text-sm font-medium text-red-800';
+                return;
+              }
+
               event.preventDefault();
               submitButton.disabled = true;
               submitButton.textContent = 'Sending…';
@@ -188,6 +210,7 @@ const inquiryTypes = [
             });
           }
         </script>
+        <script is:inline src="https://web3forms.com/client/script.js" async defer></script>
       </div>
 
       <aside class="space-y-5">
