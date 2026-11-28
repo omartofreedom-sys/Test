@@ -17,6 +17,7 @@ export const nav = [
   { href: '/', label: 'Home' },
   { href: '/book/baby-affirmations', label: 'The Book' },
   { href: '/about', label: 'About' },
+  { href: '/contact', label: 'Contact' },
 ] as const;
 
 export const leadMagnet = {
@@ -72,24 +73,3 @@ export const book = {
     },
   ],
 } as const;
-
-export const valueProps = [
-  {
-    title: 'Every child on the page',
-    body:
-      'Warm, diverse casts so every baby can point and say, \u201Cthat’s me.\u201D No tokens, just tenderness.',
-    icon: 'people',
-  },
-  {
-    title: 'Grounded in how little brains grow',
-    body:
-      'Affirmations shaped with early-childhood research on attachment, repetition, and the soothing power of a caregiver’s voice.',
-    icon: 'brain',
-  },
-  {
-    title: 'Made for ages 0–3',
-    body:
-      'Short lines, steady rhythm, chunky board pages, rounded corners. Built for small hands and sleepy bedtimes.',
-    icon: 'moon',
-  },
-] as const;
