@@ -2,7 +2,7 @@
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { site } from '@/content/site';
 
-const updated = 'April 2026';
+const updated = 'November 2026';
 ---
 
 <BaseLayout
@@ -19,26 +19,36 @@ const updated = 'April 2026';
     <div class="prose prose-ink mt-8 max-w-none space-y-5 text-ink/85">
       {/* PLACEHOLDER — replace with your final, lawyer-reviewed privacy policy. */}
       <p>
-        This page describes how {site.name} collects, uses, and protects your information. We
-        keep it short on purpose.
+        This page describes how {site.name} collects, uses, and protects information you share
+        with us. We keep it short on purpose.
       </p>
 
       <h2 class="font-display text-2xl font-semibold text-ink">What we collect</h2>
       <p>
         When you join our email list, we collect your email address and the date you signed up.
-        We do not ask for your name, address, or anything else.
+        When you use our contact form, we receive your name, email address, inquiry topic, any
+        organization name you choose to provide, and your message.
       </p>
 
       <h2 class="font-display text-2xl font-semibold text-ink">How we use it</h2>
       <p>
-        Only to send you Little Joy Books updates — the free printable, release news, and
-        the occasional reader note. We don’t sell, rent, or share your email with anyone.
+        We use newsletter information to send Little Joy Books updates — the free printable,
+        release news, and the occasional reader note. We use contact form details only to respond
+        to your inquiry. A contact message does not subscribe you to our newsletter; newsletter
+        signup is a separate choice through MailerLite.
+      </p>
+      <p>
+        Contact form submissions are processed by
+        <a class="font-semibold text-cocoa underline underline-offset-4 hover:text-ink" href="https://web3forms.com/privacy" target="_blank" rel="noreferrer">Web3Forms</a>
+        and sent to the business inbox configured for the form. Please review Web3Forms’ privacy
+        policy for its handling of submission data. We do not sell or rent your personal information.
       </p>
 
       <h2 class="font-display text-2xl font-semibold text-ink">Your choices</h2>
       <p>
-        Every email has an unsubscribe link. You can also ask us to delete your data at any time
-        by replying to any email.
+        Every newsletter email has an unsubscribe link. You can ask us about access to or deletion
+        of information you provided by contacting us through our
+        <a class="font-semibold text-cocoa underline underline-offset-4 hover:text-ink" href="/contact">Contact page</a>.
       </p>
 
       <h2 class="font-display text-2xl font-semibold text-ink">Analytics</h2>
@@ -49,8 +59,8 @@ const updated = 'April 2026';
 
       <h2 class="font-display text-2xl font-semibold text-ink">Contact</h2>
       <p>
-        Questions? Reply to any email from us, or reach out via the contact form on our parent
-        imprint’s site.
+        Questions about this page? Send us a message through the
+        <a class="font-semibold text-cocoa underline underline-offset-4 hover:text-ink" href="/contact">Little Joy Books contact form</a>.
       </p>
     </div>
   </article>
