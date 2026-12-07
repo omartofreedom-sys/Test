@@ -6,240 +6,224 @@
 <title>New Homepage Preview</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-/* VOICE: bright, warm, parent-friendly children's publisher; the existing Kid Wealth Wizards look, tidied.
-   IDEA: a picture-book spread: starry wizard sky on top, a bookshelf of the Ultimate Workbook Series front and centre.
-   PICTURE: a wizard-hat scene with stars and coins in the hero, then three drawn workbook covers on a shelf.
-   COLOUR and TYPE: sky blue #3A86FF dominant, pink #F25C8A support, sunny #FFBE0B accent on cream; Fredoka + Nunito.
-   LAYOUT: real website order: header, hero, Ultimate series, why it matters, storybooks, free printable, mission, gift banner, footer. */
-:root{color-scheme:light dark;
- --bg:light-dark(#fff8f1,#10162b);--card:light-dark(#fff,#1a2240);--ink:light-dark(#22253a,#f3f4fb);--muted:light-dark(#5d6278,#b8bdd6);
- --line:light-dark(#ece4da,#2b3560);--sky:light-dark(#3A86FF,#1d3a8a);--blue:#3A86FF;--pink:#F25C8A;--gold:#FFBE0B;--soft:light-dark(#eaf2ff,#1f2a52)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* VOICE: the existing Kid Wealth Wizards site: playful, high-energy, bold uppercase headings, navy night sky.
+   IDEA: keep the current template (white dotted hero, navy sections with purple bubbles, cloud footer) and put the Ultimate Workbook Series on the shelf first.
+   PICTURE: the hero's round photo frame and the three Ultimate covers in the dashed cards of the current book section.
+   COLOUR and TYPE: navy #171D3A, lilac #F598FF buttons, purple #7E3F98, cyan cloud, green grass; rounded bold sans (Nunito stands in for Omnes Pro).
+   LAYOUT: same order and look as today, with new sections slotted in: hero, Ultimate series, storybooks, mission, signup, gift box, footer. */
+:root{--navy:#171D3A;--lilac:#F598FF;--purple:#7E3F98;--cyan:#3FD0F0;--grass:#4CC34A;--lav:#E9E9FF;--ink:#171D3A;--white:#fff;color-scheme:light}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Fredoka,sans-serif;line-height:1.1;text-wrap:balance;margin:0}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.6 Nunito,"Omnes-Pro",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:900;line-height:1.08;margin:0;text-wrap:balance}
+.up{text-transform:uppercase;letter-spacing:.01em}
 a{color:inherit}
-.wrap{max-width:1180px;margin:0 auto;padding:0 max(4vw,16px)}
-.band{padding:clamp(40px,6vw,80px) 0}
-.note{background:var(--gold);color:#22253a;text-align:center;font-size:14px;font-weight:700;padding:8px 16px}
-header.top{background:var(--sky);color:#fff}
-.nav{display:flex;align-items:center;gap:8px 20px;flex-wrap:wrap;padding-block:14px}
-.logo{display:flex;align-items:center;gap:8px;font:700 22px Fredoka,sans-serif;text-decoration:none;margin-right:auto}
-.logo svg{width:32px;height:32px}
-.nav a.l{text-decoration:none;font-weight:700;font-size:16px;padding:6px 2px}
-.nav a.l[aria-current]{border-bottom:3px solid var(--gold)}
-.hero{background:var(--sky);color:#fff;position:relative;overflow:hidden;padding:clamp(28px,5vw,64px) 0 clamp(56px,7vw,96px)}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
-.eyebrow{display:inline-block;background:rgba(255,255,255,.18);border-radius:99px;padding:4px 14px;font-weight:700;font-size:15px;margin-bottom:14px}
-.hero h1{font-size:clamp(36px,5.4vw,58px);margin-bottom:16px}
-.hero p{font-size:18px;max-width:34em;margin:0 0 24px;opacity:.96}
+.wrap{max-width:1180px;margin:0 auto;padding-inline:max(4vw,16px)}
+.note{background:var(--lilac);color:var(--navy);text-align:center;font-size:14px;font-weight:800;padding:8px 16px}
+.pill{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 22px;border-radius:300px;font-weight:800;font-size:14px;text-transform:uppercase;text-decoration:none;letter-spacing:.02em}
+.pill:focus-visible,a:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+.p-purple{background:var(--purple);color:#fff}.p-lilac{background:var(--lilac);color:var(--navy)}.p-navy{background:var(--navy);color:#fff}
+.p-line{border:2px solid var(--lilac);color:var(--lilac)}.p-line-purple{border:2px solid var(--purple);color:var(--purple)}
+/* header */
+.hd{display:flex;align-items:center;gap:10px 28px;flex-wrap:wrap;padding-block:14px}
+.logo{display:flex;align-items:center;gap:8px;font-weight:900;font-size:15px;line-height:1;text-decoration:none;margin-right:auto;color:var(--purple)}
+.logo svg{width:46px;height:46px}
+.hd nav{display:flex;gap:22px;flex-wrap:wrap}
+.hd nav a{text-decoration:none;font-size:17px}
+.hd nav a.new{font-weight:800;color:var(--purple)}
+.soc{display:flex;gap:14px;font-size:13px;font-weight:800}
+/* hero */
+.hero{background-color:#fff;background-image:radial-gradient(#e5e5ee 1.6px,transparent 1.7px);background-size:22px 22px;position:relative;overflow:hidden;padding:clamp(30px,5vw,64px) 0 clamp(40px,5vw,70px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(20px,4vw,48px);align-items:center}
+.kicker{color:var(--purple);font-size:15px;font-weight:700;margin:0 0 12px}
+.hero h1{font-size:clamp(34px,4.8vw,56px)}
+.hero p.lead{font-size:18px;max-width:32em;margin:16px 0 24px}
 .btns{display:flex;gap:12px;flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 22px;border-radius:14px;font-weight:700;text-decoration:none;font-size:16px}
-.btn:focus-visible,.nav a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-.b-gold{background:var(--gold);color:#22253a}.b-white{background:#fff;color:#1d4fb8}.b-ink{background:var(--ink);color:var(--bg)}.b-pink{background:var(--pink);color:#fff}
-.scene{width:100%;height:auto;display:block}
-.sec-h{text-align:center;max-width:720px;margin:0 auto 32px}
-.sec-h h2{font-size:clamp(30px,4vw,44px);margin-bottom:10px}
-.sec-h p{color:var(--muted);margin:0}
-.shelf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px;display:flex;flex-direction:column;box-shadow:0 8px 24px rgba(20,30,70,.08)}
-.cover{aspect-ratio:3/4;width:min(190px,70%);margin:0 auto 18px;border-radius:8px 14px 14px 8px;padding:16px 14px;color:#fff;font:700 15px/1.1 Fredoka,sans-serif;position:relative;display:flex;flex-direction:column;justify-content:space-between;box-shadow:inset 9px 0 0 rgba(0,0,0,.13),0 14px 24px rgba(0,0,0,.18)}
-.cover small{font:700 11px/1 Nunito,sans-serif;letter-spacing:.03em}
-.cover b{font-size:clamp(18px,2vw,24px);line-height:1.05}
-.cover svg{position:absolute;right:10px;bottom:10px;width:34px;height:34px}
-.c1{background:var(--pink)}.c2{background:var(--blue)}.c3{background:#f2a900;color:#22253a}
-.age{align-self:flex-start;font-size:14px;font-weight:700;color:var(--blue);background:var(--soft);border-radius:99px;padding:3px 12px;margin-bottom:8px}
-.card h3{font-size:21px;margin-bottom:8px}
-.card p{color:var(--muted);margin:0 0 18px;flex:1}
-.pick{margin:26px auto 0;max-width:820px;text-align:center;background:light-dark(#fff4d6,#2a2a1c);border-radius:16px;padding:14px 18px;font-weight:600}
-.why{background:var(--soft)}
-.why .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(20px,4vw,56px);align-items:center}
-.big7{font:700 clamp(96px,14vw,170px)/.9 Fredoka,sans-serif;color:var(--pink);text-align:center}
-.big7 span{display:block;font-size:20px;color:var(--ink);margin-top:10px}
-.why h2{font-size:clamp(28px,3.6vw,40px);margin-bottom:12px}
-.why p{margin:0 0 10px}
-.src{font-size:13px;color:var(--muted)}
-.stories{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-.story{display:grid;grid-template-columns:72px minmax(0,1fr);gap:14px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}
-.mini{aspect-ratio:3/4;border-radius:5px 9px 9px 5px;box-shadow:inset 5px 0 0 rgba(0,0,0,.13);display:grid;place-items:center;color:#fff;font:700 26px Fredoka,sans-serif}
-.story h3{font-size:18px;margin-bottom:4px}
-.story p{margin:0 0 8px;font-size:15px;color:var(--muted)}
-.story a{font-weight:700;font-size:15px;color:var(--blue)}
-.pair{display:block;font-size:13px;font-weight:700;color:var(--pink);margin-bottom:6px}
-.signup{background:var(--pink);color:#fff;border-radius:28px;padding:clamp(24px,4vw,48px);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center}
-.signup h2{font-size:clamp(28px,3.6vw,42px);margin-bottom:10px}
-.signup p{margin:0 0 8px}
-.pages{display:flex;gap:10px;justify-content:center}
-.pg{background:#fff;color:#22253a;border-radius:8px;width:30%;aspect-ratio:8.5/11;padding:8px;box-shadow:0 10px 20px rgba(0,0,0,.18);font:700 11px/1.15 Fredoka,sans-serif;display:flex;flex-direction:column;gap:6px}
-.pg i{display:block;height:16px;border-radius:4px}
-.pg u{display:block;height:6px;border-radius:3px;background:#e3e6ef;text-decoration:none}
-form{display:grid;gap:10px;margin-top:16px;max-width:460px}
-.f2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:10px}
-input{font:16px Nunito,sans-serif;min-height:48px;border-radius:12px;border:0;padding:0 14px;width:100%}
-input:focus-visible{outline:3px solid var(--gold)}
-.fine{font-size:13px;opacity:.9}
-.mission{text-align:center;max-width:760px;margin:0 auto}
-.mission h2{font-size:clamp(28px,3.6vw,40px);margin-bottom:12px}
-.mission p{color:var(--muted);margin:0 0 20px}
-.gift{background:var(--gold);color:#22253a}
-.gift .wrap{display:flex;align-items:center;gap:24px;flex-wrap:wrap;justify-content:space-between}
-.gift h2{font-size:clamp(26px,3.4vw,38px);margin-bottom:6px}
-.gift p{margin:0}
-footer{background:light-dark(#22253a,#0a0f20);color:#e9ebf5;padding:36px 0;font-size:15px}
-footer .wrap{display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between;align-items:center}
-footer nav{display:flex;gap:18px;flex-wrap:wrap}
-footer a{text-decoration:none}
-@media(max-width:860px){.shelf,.stories{grid-template-columns:minmax(0,1fr)}.hero .wrap,.why .wrap,.signup{grid-template-columns:minmax(0,1fr)}.card{max-width:520px;margin:0 auto;width:100%}}
-@media(max-width:600px){.logo{flex-basis:100%}.nav a.l{font-size:15px}.cover{width:min(160px,60%)}.f2{grid-template-columns:minmax(0,1fr)}.hero .scene{max-width:420px;margin:0 auto}}
-@media (prefers-reduced-motion:no-preference){.twinkle{animation:tw 3s ease-in-out infinite alternate}@keyframes tw{from{opacity:.35}to{opacity:1}}}
+.frame{width:100%;height:auto;display:block}
+/* navy */
+.navy{background:var(--navy);color:#fff;position:relative;overflow:hidden}
+.bub{position:absolute;border-radius:50%;background:var(--purple);opacity:.75;pointer-events:none}
+.band{padding:clamp(48px,6vw,88px) 0}
+.sh{text-align:center;max-width:760px;margin:0 auto 34px;position:relative}
+.sh h2{font-size:clamp(28px,3.8vw,42px);margin-bottom:12px}
+.sh p{margin:0;opacity:.92}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;position:relative}
+.card{border:1.5px dashed rgba(255,255,255,.28);border-radius:6px;padding:24px 20px;display:flex;flex-direction:column;align-items:center;text-align:center}
+.cover{aspect-ratio:3/4;width:min(180px,64%);margin-bottom:18px;border-radius:6px 12px 12px 6px;padding:16px 12px;font-weight:900;font-size:15px;line-height:1.05;position:relative;display:flex;flex-direction:column;justify-content:space-between;text-align:left;box-shadow:inset 9px 0 0 rgba(0,0,0,.14),0 16px 28px rgba(0,0,0,.35);transform:rotate(-4deg)}
+.cover small{font-size:11px;font-weight:800;letter-spacing:.03em}
+.cover b{font-size:clamp(18px,2vw,23px)}
+.cover svg{position:absolute;right:10px;bottom:10px;width:32px;height:32px}
+.c1{background:#FF8FB1;color:#171D3A}.c2{background:var(--cyan);color:#171D3A}.c3{background:#FFD23F;color:#171D3A}
+.age{font-size:13px;font-weight:800;color:var(--lilac);margin-bottom:6px}
+.card h3{font-size:19px;font-weight:800;margin-bottom:8px}
+.card p{margin:0 0 18px;opacity:.88;font-size:15.5px;flex:1}
+.guide{margin:30px auto 0;max-width:860px;text-align:center;border:2px solid var(--lilac);border-radius:300px;padding:12px 22px;font-weight:700;position:relative}
+.habit{display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap;margin:44px auto 0;max-width:900px;text-align:left;position:relative}
+.habit b{font-size:64px;line-height:1;color:var(--lilac);font-weight:900}
+.habit p{margin:0;max-width:38em}
+.habit small{display:block;opacity:.7;font-size:12.5px;margin-top:4px}
+.stories{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;position:relative}
+.st{border:1.5px dashed rgba(255,255,255,.28);border-radius:6px;padding:20px;text-align:center}
+.mini{width:110px;aspect-ratio:1;margin:0 auto 12px;border-radius:10px;display:grid;place-items:center;font-weight:900;font-size:13px;line-height:1.1;padding:10px;color:#171D3A;transform:rotate(-6deg);box-shadow:0 10px 20px rgba(0,0,0,.3)}
+.st h3{font-size:18px;font-weight:700;margin-bottom:4px}
+.st p{font-size:14.5px;opacity:.85;margin:0 0 12px}
+.photoph{background:repeating-linear-gradient(45deg,#2a3160 0 14px,#232a55 14px 28px);display:grid;place-items:center;text-align:center;color:#cfd3f3;font-weight:800;padding:20px;min-height:340px}
+.mission{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center}
+.mission .txt{padding:clamp(28px,5vw,64px)}
+.mission h2{font-size:clamp(30px,4vw,46px);margin-bottom:14px;display:flex;align-items:center;gap:16px}
+.mission h2::after{content:"";flex:1;height:1px;background:rgba(255,255,255,.6)}
+.mission p{margin:0 0 20px;opacity:.92}
+.tiles{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;max-width:640px;margin:0 auto}
+.tiles i{aspect-ratio:1;display:block}
+.form{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:22px auto 22px;max-width:640px}
+.form input{font:16px Nunito,sans-serif;min-height:48px;border:0;padding:0 14px;flex:1 1 180px}
+.form input:focus-visible{outline:3px solid var(--cyan)}
+.form button{border:0;cursor:pointer}
+.fine{font-size:13px;opacity:.75;text-align:center;margin:0}
+.lav{background:var(--lav)}
+.box{background:#fff;border-radius:22px;box-shadow:0 0 0 4px #e1e1f4,0 6px 18px rgba(23,29,58,.08);max-width:760px;margin:0 auto;padding:clamp(24px,4vw,40px);text-align:center}
+.box h2{font-size:clamp(24px,3vw,32px);margin-bottom:10px}
+.box p{margin:0 0 18px}
+.clouds{display:block;width:100%;height:auto;background:var(--lav)}
+footer{background:var(--navy);color:#fff;padding:20px 0 40px}
+footer .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+footer h3{font-size:18px;margin-bottom:10px}
+footer p,footer a{font-size:15px;margin:0 0 6px;display:block}
+@media(max-width:860px){.cards,.stories{grid-template-columns:minmax(0,1fr)}.card,.st{max-width:460px;margin:0 auto;width:100%}.hero .wrap,.mission{grid-template-columns:minmax(0,1fr)}footer .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}.tiles{grid-template-columns:repeat(4,minmax(0,1fr))}.tiles i:nth-child(n+9){display:none}}
+@media(max-width:600px){.logo{flex-basis:auto}.soc{display:none}.hd nav{gap:14px;flex-basis:100%}.hd nav a{font-size:15px}.frame{max-width:380px;margin:0 auto}}
+@media (prefers-reduced-motion:no-preference){.float{animation:fl 4s ease-in-out infinite alternate}@keyframes fl{to{transform:translateY(-8px)}}}
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><path id="st" d="M0-8 2.4-2.5 8-2.5 3.5 1 5.2 7 0 3.6-5.2 7-3.5 1-8-2.5-2.4-2.5Z"/></defs></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><path id="st" d="M0-9 2.7-2.8 9-2.8 4 1.1 5.9 8 0 4-5.9 8-4 1.1-9-2.8-2.7-2.8Z"/></defs></svg>
 
-<div class="note">Preview of the new homepage. Drawn covers and artwork stand in for your real images, which you keep in Squarespace.</div>
+<div class="note">Preview of the new homepage in your current design. Striped boxes and drawn covers stand in for your real photos and book images.</div>
 
-<header class="top">
-  <div class="wrap nav">
-    <a class="logo" href="#top"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3 32 31H8Z" fill="#F25C8A"/><path d="M4 31h32a2 2 0 0 1 0 5H4a2 2 0 0 1 0-5Z" fill="#FFBE0B"/><circle cx="17" cy="15" r="2" fill="#fff"/><circle cx="23" cy="23" r="1.6" fill="#fff"/></svg>Kid Wealth Wizards</a>
-    <a class="l" href="#top" aria-current="page">Home</a>
-    <a class="l" href="#ultimate">Workbooks</a>
-    <a class="l" href="#mission">About</a>
-    <a class="l" href="#footer">Contact</a>
-  </div>
+<header class="wrap hd">
+  <a class="logo" href="#top"><svg viewBox="0 0 46 46" aria-hidden="true"><path d="M23 3 35 32H11Z" fill="#7E3F98"/><path d="M6 32h34a3 3 0 0 1 0 6H6a3 3 0 0 1 0-6Z" fill="#FFD23F"/><use href="#st" x="23" y="21" fill="#FFD23F" transform="scale(1)"/></svg>KID<br>WEALTH<br>WIZARDS</a>
+  <nav aria-label="Main"><a href="#about">About</a><a class="new" href="#ultimate">Workbooks</a><a href="#ultimate">Shop</a><a href="#footer">Contact</a><a href="#footer">Blog</a></nav>
+  <div class="soc" aria-hidden="true"><span>f</span><span>ig</span><span>in</span></div>
 </header>
 
 <section class="hero" id="top">
   <div class="wrap">
     <div>
-      <span class="eyebrow">Money skills for kids ages 4–12</span>
-      <h1>Raise a kid who's smart with money.</h1>
-      <p>Fun, hands-on workbooks and storybooks that teach saving, spending, counting money and earning, one skill at a time. Made for parents, teachers and homeschool families.</p>
-      <div class="btns"><a class="btn b-gold" href="#ultimate">Shop the Workbooks</a><a class="btn b-white" href="#signup">Get a Free Printable</a></div>
+      <p class="kicker">Money skills for kids ages 4–12</p>
+      <h1 class="up">Raise a kid who's smart with money.</h1>
+      <p class="lead">Fun, hands-on workbooks and storybooks that teach saving, spending, counting money and earning, one skill at a time. Made for parents, teachers and homeschool families.</p>
+      <div class="btns"><a class="pill p-purple" href="#ultimate">Shop the Workbooks</a><a class="pill p-line-purple" href="#signup">Get a Free Printable</a></div>
     </div>
-    <svg class="scene" viewBox="0 0 480 380" role="img" aria-label="Illustration: a wizard hat under a starry sky, surrounded by gold coins and three workbooks">
-      <circle cx="250" cy="200" r="170" fill="#ffffff" opacity=".12"/>
-      <g fill="#FFBE0B"><use href="#st" x="60" y="60" class="twinkle"/><use href="#st" x="420" y="80"/><use href="#st" x="390" y="300" class="twinkle"/><use href="#st" x="90" y="290"/></g>
-      <g fill="#fff" opacity=".85"><circle cx="150" cy="40" r="3"/><circle cx="330" cy="30" r="2.5"/><circle cx="450" cy="190" r="3"/><circle cx="30" cy="180" r="2.5"/></g>
-      <ellipse cx="250" cy="342" rx="170" ry="16" fill="#000" opacity=".15"/>
-      <rect x="110" y="250" width="70" height="92" rx="6" fill="#F25C8A"/><rect x="110" y="250" width="10" height="92" fill="#000" opacity=".13"/>
-      <rect x="190" y="236" width="76" height="106" rx="6" fill="#ffffff"/><rect x="190" y="236" width="10" height="106" fill="#000" opacity=".1"/>
-      <rect x="276" y="250" width="70" height="92" rx="6" fill="#FFBE0B"/><rect x="276" y="250" width="10" height="92" fill="#000" opacity=".13"/>
-      <text x="228" y="290" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="13" fill="#3A86FF">ULTIMATE</text>
-      <text x="228" y="306" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="11" fill="#22253a">WORKBOOK</text>
-      <path d="M250 40 322 214H178Z" fill="#F25C8A"/><path d="M250 40 322 214h-40Z" fill="#000" opacity=".12"/>
-      <path d="M150 210h200a12 12 0 0 1 0 24H150a12 12 0 0 1 0-24Z" fill="#FFBE0B"/>
-      <use href="#st" x="244" y="130" fill="#FFBE0B" transform="translate(0 0)"/><circle cx="230" cy="100" r="5" fill="#fff"/><circle cx="268" cy="170" r="4" fill="#fff"/>
-      <g><circle cx="380" cy="230" r="26" fill="#FFBE0B"/><circle cx="380" cy="230" r="19" fill="none" stroke="#e0a100" stroke-width="3"/><text x="380" y="238" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="22" fill="#9a6b00">$</text></g>
-      <g><circle cx="118" cy="210" r="20" fill="#FFBE0B"/><circle cx="118" cy="210" r="14" fill="none" stroke="#e0a100" stroke-width="3"/><text x="118" y="217" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="17" fill="#9a6b00">¢</text></g>
+    <svg class="frame" viewBox="0 0 460 400" role="img" aria-label="Your current round hero photo in its navy and purple frame, with a cloud, stars and grass">
+      <defs><pattern id="ph" width="20" height="20" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="20" height="20" fill="#e9e2f5"/><rect width="10" height="20" fill="#ddd2ef"/></pattern></defs>
+      <rect x="300" y="120" width="200" height="120" fill="#171D3A"/>
+      <circle cx="250" cy="195" r="175" fill="#171D3A"/>
+      <circle cx="250" cy="195" r="150" fill="#7E3F98"/>
+      <circle cx="250" cy="195" r="140" fill="url(#ph)"/>
+      <text x="250" y="188" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="800" font-size="17" fill="#7E3F98">Your current photo</text>
+      <text x="250" y="210" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="700" font-size="13" fill="#7E3F98">(kids laughing at the library)</text>
+      <g class="float"><path d="M70 60c0-14 12-24 26-22 6-12 24-14 32-2 14-4 26 8 22 22H70Z" fill="#3FD0F0"/></g>
+      <use href="#st" x="40" y="320" fill="#1f5fa8"/><use href="#st" x="440" y="40" fill="#b56fd6"/>
+      <g fill="#4CC34A"><path d="M180 400c-6-30-2-52 6-64 2 22 6 38 4 64Z"/><path d="M196 400c2-34 10-50 20-58-4 22-8 40-10 58Z"/><path d="M420 400c-4-26 0-44 8-54 0 20 4 34 2 54Z"/><path d="M434 400c2-28 8-42 18-48-4 18-6 34-8 48Z"/></g>
     </svg>
   </div>
 </section>
 
-<section class="band" id="ultimate">
+<section class="navy band" id="ultimate">
+  <i class="bub" style="width:44px;height:44px;left:6%;top:120px"></i><i class="bub" style="width:28px;height:28px;left:24%;top:40px"></i><i class="bub" style="width:52px;height:52px;right:9%;top:150px"></i><i class="bub" style="width:22px;height:22px;right:20%;top:60px"></i><i class="bub" style="width:36px;height:36px;right:6%;bottom:90px"></i>
   <div class="wrap">
-    <div class="sec-h"><h2>The Ultimate Workbook Series</h2><p>Three workbooks, one money skill each. Start where your child is, and grow from there.</p></div>
-    <div class="shelf">
+    <div class="sh"><h2 class="up">The Ultimate Workbook Series</h2><p>Three workbooks, one money skill each. Start where your child is, and grow from there.</p></div>
+    <div class="cards">
       <article class="card">
-        <div class="cover c1" aria-hidden="true"><small>THE ULTIMATE</small><b>Needs vs Wants</b><small>WORKBOOK</small><svg viewBox="-10 -10 20 20"><use href="#st" fill="#FFBE0B"/></svg></div>
+        <div class="cover c1" aria-hidden="true"><small>THE ULTIMATE</small><b>Needs vs Wants</b><small>WORKBOOK</small><svg viewBox="-10 -10 20 20"><use href="#st" fill="#7E3F98"/></svg></div>
         <span class="age">Ages 4–8 · Pre-K to 3rd grade</span>
         <h3>The Ultimate Needs vs Wants Workbook</h3>
-        <p>Turn "I want it!" into a real conversation. Sorting games, a scavenger hunt and real-life quizzes teach kids the difference between what they need and what they want.</p>
-        <a class="btn b-ink" href="https://www.amazon.com/dp/1962550141" target="_blank" rel="noopener">Buy on Amazon</a>
+        <p>Turn "I want it!" into a real conversation. Sorting games, a scavenger hunt and real-life quizzes teach kids what they need and what they want.</p>
+        <a class="pill p-line" href="https://www.amazon.com/dp/1962550141" target="_blank" rel="noopener">Buy on Amazon</a>
       </article>
       <article class="card">
-        <div class="cover c2" aria-hidden="true"><small>THE ULTIMATE</small><b>Counting Money</b><small>WORKBOOK</small><svg viewBox="-10 -10 20 20"><circle r="8" fill="#FFBE0B"/><text y="3.5" text-anchor="middle" font-size="10" font-weight="700" fill="#22253a">¢</text></svg></div>
+        <div class="cover c2" aria-hidden="true"><small>THE ULTIMATE</small><b>Counting Money</b><small>WORKBOOK</small><svg viewBox="-10 -10 20 20"><circle r="8" fill="#FFD23F"/><text y="3.5" text-anchor="middle" font-size="10" font-weight="900" fill="#171D3A">¢</text></svg></div>
         <span class="age">Ages 6–8 · 1st to 3rd grade</span>
         <h3>The Ultimate Counting Money Workbook</h3>
         <p>More than 300 activities, from naming a penny to making change at the Toy Shop and Snack Shop. Every U.S. coin and bill, penny through $100.</p>
-        <a class="btn b-ink" href="https://www.amazon.com/dp/1962550206" target="_blank" rel="noopener">Buy on Amazon</a>
+        <a class="pill p-line" href="https://www.amazon.com/dp/1962550206" target="_blank" rel="noopener">Buy on Amazon</a>
       </article>
       <article class="card">
-        <div class="cover c3" aria-hidden="true"><small>THE ULTIMATE</small><b>Kids Entrepreneur</b><small>WORKBOOK</small><svg viewBox="-10 -10 20 20"><rect x="-8" y="-4" width="16" height="11" rx="2" fill="#F25C8A"/><path d="M-3-4v-2h6v2" stroke="#F25C8A" stroke-width="2" fill="none"/></svg></div>
+        <div class="cover c3" aria-hidden="true"><small>THE ULTIMATE</small><b>Kids Entrepreneur</b><small>WORKBOOK</small><svg viewBox="-10 -10 20 20"><rect x="-8" y="-4" width="16" height="11" rx="2" fill="#7E3F98"/><path d="M-3-4v-2h6v2" stroke="#7E3F98" stroke-width="2" fill="none"/></svg></div>
         <span class="age">Ages 8–12 · 3rd to 6th grade</span>
         <h3>The Ultimate Kids Entrepreneur Workbook</h3>
         <p>Your child's first real business, in 9 steps: find an idea, set a price, talk to customers and track every dollar. Answer key included.</p>
-        <a class="btn b-ink" href="https://www.amazon.com/dp/1962550338" target="_blank" rel="noopener">Buy on Amazon</a>
+        <a class="pill p-line" href="https://www.amazon.com/dp/1962550338" target="_blank" rel="noopener">Buy on Amazon</a>
       </article>
     </div>
-    <p class="pick">Not sure where to start? Ages 4–6: Needs vs Wants · Ages 6–8: Counting Money · Ages 8–12: Entrepreneur</p>
+    <p class="guide">Not sure where to start? Ages 4–6: Needs vs Wants · Ages 6–8: Counting Money · Ages 8–12: Entrepreneur</p>
+    <div class="habit"><b>7</b><p>Research from the University of Cambridge suggests many children's money habits are formed by around age 7. Our books give you an easy way to start, at home or in class.<small>Whitebread &amp; Bingham, Habit Formation and Learning in Young Children, University of Cambridge, 2013.</small></p></div>
   </div>
 </section>
 
-<section class="band why">
+<section class="navy band" style="padding-top:0">
+  <i class="bub" style="width:34px;height:34px;left:10%;top:30px"></i><i class="bub" style="width:46px;height:46px;right:7%;top:90px"></i>
   <div class="wrap">
-    <div class="big7">7<span>the age many money habits begin to form</span></div>
-    <div>
-      <h2>Money habits start early.</h2>
-      <p>Research from the University of Cambridge suggests many children's money habits are formed by around age 7. Most schools don't teach money until much later, if at all.</p>
-      <p>Our books give you an easy way to start, at home or in class.</p>
-      <p class="src">Source: Whitebread &amp; Bingham, Habit Formation and Learning in Young Children, University of Cambridge, 2013.</p>
-    </div>
-  </div>
-</section>
-
-<section class="band">
-  <div class="wrap">
-    <div class="sec-h"><h2>The Kid Wealth Wizards Storybooks</h2><p>Read-aloud picture books that bring money lessons to life. Pair each one with a workbook to practise what your child just heard.</p></div>
+    <div class="sh"><h2 class="up" style="font-size:clamp(24px,3vw,32px)">Kid Wealth Wizards Storybooks</h2><p>Read-aloud picture books for ages 4–8. Pair each one with a workbook to practise what your child just heard.</p></div>
     <div class="stories">
-      <article class="story"><div class="mini" style="background:var(--pink)">B</div><div><h3>Bunny's Big Discovery</h3><span class="pair">Pairs with Needs vs Wants</span><p>Bunny learns the difference between what he needs and what he wants.</p><a href="https://www.amazon.com/dp/B0CLHTF3GN" target="_blank" rel="noopener">Buy Now ›</a></div></article>
-      <article class="story"><div class="mini" style="background:var(--blue)">A</div><div><h3>Ariel's Saving Adventure</h3><span class="pair">Saving and patience</span><p>Ariel has five dollars and a choice: spend now, or save for something better.</p><a href="https://www.amazon.com/dp/B0CNYK8315" target="_blank" rel="noopener">Buy Now ›</a></div></article>
-      <article class="story"><div class="mini" style="background:#f2a900;color:#22253a">J</div><div><h3>The Billionaire Jellybean</h3><span class="pair">Compound interest</span><p>Noah discovers how saved jellybeans can grow and grow.</p><a href="https://www.amazon.com/dp/B0DP46PKSF" target="_blank" rel="noopener">Buy Now ›</a></div></article>
+      <article class="st"><div class="mini" style="background:#FFD23F">Bunny's Big Discovery</div><h3>Bunny's Big Discovery</h3><p>Wants and needs · pairs with Needs vs Wants</p><a class="pill p-line" href="https://www.amazon.com/dp/B0CLHTF3GN" target="_blank" rel="noopener">Buy Now</a></article>
+      <article class="st"><div class="mini" style="background:#c7f0ff">Ariel's Saving Adventure</div><h3>Ariel's Saving Adventure</h3><p>Saving and the joy of patience</p><a class="pill p-line" href="https://www.amazon.com/dp/B0CNYK8315" target="_blank" rel="noopener">Buy Now</a></article>
+      <article class="st"><div class="mini" style="background:#7ad66f">The Billionaire Jellybean</div><h3>The Billionaire Jellybean</h3><p>A first look at compound interest</p><a class="pill p-line" href="https://www.amazon.com/dp/B0DP46PKSF" target="_blank" rel="noopener">Buy Now</a></article>
     </div>
   </div>
 </section>
 
-<section class="band" id="signup" style="padding-top:0">
-  <div class="wrap">
-    <div class="signup">
-      <div>
-        <h2>Free Money Skills Starter Pack</h2>
-        <p>3 printable activities for ages 4–12: a needs vs wants sorting game, a coin and bill matching page, and a "my first business idea" planner. Plus simple money tips for parents, about twice a month.</p>
-        <form id="f" novalidate>
-          <div class="f2"><input id="fn" type="text" placeholder="First name" aria-label="First name" autocomplete="given-name"><input id="em" type="email" placeholder="Email address" aria-label="Email address" autocomplete="email"></div>
-          <button class="btn b-gold" type="submit" style="border:0;cursor:pointer">Send My Free Pack</button>
-          <span class="fine" id="msg">We respect your inbox. Unsubscribe anytime.</span>
-        </form>
-      </div>
-      <div class="pages" aria-hidden="true">
-        <div class="pg"><i style="background:var(--pink)"></i>Needs or Wants?<u></u><u></u><u style="width:70%"></u></div>
-        <div class="pg"><i style="background:var(--blue)"></i>Coin and Bill Match<u></u><u></u><u style="width:60%"></u></div>
-        <div class="pg"><i style="background:var(--gold)"></i>My First Business Idea<u></u><u></u><u style="width:80%"></u></div>
-      </div>
+<section class="navy" id="about">
+  <div class="mission">
+    <div class="photoph">Your current photo<br>(teacher reading to children)</div>
+    <div class="txt">
+      <h2 class="up">Our Mission</h2>
+      <p>We help families and educators raise financially confident kids. Our books turn big ideas like saving, value and earning into games, stories and activities children actually enjoy. Together, we can give every child a head start with money.</p>
+      <a class="pill p-line" href="#about">Our Story</a>
     </div>
   </div>
 </section>
 
-<section class="band" id="mission" style="padding-top:0">
-  <div class="mission wrap">
-    <h2>Our Mission</h2>
-    <p>We help families and educators raise financially confident kids. Our books turn big ideas like saving, value and earning into games, stories and activities children actually enjoy. Together, we can give every child a head start with money.</p>
-    <a class="btn b-pink" href="#mission">Our Story</a>
-  </div>
-</section>
-
-<section class="band gift">
+<section class="navy band" id="signup">
+  <i class="bub" style="width:30px;height:30px;right:12%;bottom:60px"></i>
   <div class="wrap">
-    <div><h2>A gift that grows with them.</h2><p>Looking for a meaningful gift? Our workbooks make learning about money fun, for birthdays, holidays and summer break.</p></div>
-    <a class="btn b-ink" href="https://www.amazon.com/stores/Kid-Wealth-Wizards/author/B0CNYC8583" target="_blank" rel="noopener">Shop on Amazon</a>
+    <div class="sh" style="margin-bottom:10px"><h2 class="up">Get your free Money Skills Starter Pack.</h2><p>3 printable activities for ages 4–12: a needs vs wants sorting game, a coin and bill matching page, and a "my first business idea" planner. Plus simple money tips, about twice a month.</p></div>
+    <form class="form" id="f" novalidate>
+      <input type="text" placeholder="First name" aria-label="First name" autocomplete="given-name">
+      <input type="email" placeholder="Email Address" aria-label="Email address" autocomplete="email">
+      <button class="pill p-lilac" type="submit">Send my free pack</button>
+    </form>
+    <div class="tiles" aria-hidden="true"><i style="background:#FFD23F"></i><i style="background:#F598FF"></i><i style="background:#3FD0F0"></i><i style="background:#FFE27A"></i><i style="background:#7CF0B0"></i><i style="background:#FFF09A"></i><i style="background:#F598FF"></i><i style="background:#FFD23F"></i><i style="background:#3FD0F0"></i><i style="background:#FFE27A"></i><i style="background:#7CF0B0"></i><i style="background:#c7f0ff"></i></div>
+    <p class="fine" id="msg" style="margin-top:14px">Your character tiles stay as they are. We respect your inbox; unsubscribe anytime.</p>
   </div>
 </section>
 
+<section class="lav band">
+  <div class="wrap"><div class="box">
+    <h2 class="up">A gift that grows with them.</h2>
+    <p>Looking for a meaningful gift? Our workbooks make learning about money fun, for birthdays, holidays and summer break.</p>
+    <a class="pill p-navy" href="https://www.amazon.com/stores/Kid-Wealth-Wizards/author/B0CNYC8583" target="_blank" rel="noopener">Shop on Amazon</a>
+  </div></div>
+</section>
+
+<svg class="clouds" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true">
+  <path d="M0 120V70c40-40 110-40 140 0 30-50 120-50 150 0 40-60 140-60 170 0 30-40 110-40 140 0 40-55 140-55 170 0 30-45 120-45 150 0 40-50 130-50 160 0 30-30 90-30 120 0v50Z" fill="#8fd3e8"/>
+  <path d="M0 120V90c50-50 140-50 170 0 40-60 150-60 190 0 40-50 140-50 170 0 50-60 160-60 200 0 40-50 140-50 170 0 40-55 140-55 180 0 30-30 80-30 120 0v30Z" fill="#171D3A"/>
+</svg>
 <footer id="footer">
   <div class="wrap">
-    <span>© Kid Wealth Wizards · Raising money-smart kids</span>
-    <nav><a href="#top">Home</a><a href="#ultimate">Workbooks</a><a href="#mission">About</a><a href="#footer">Contact</a></nav>
+    <div><h3>Kid Wealth Wizards</h3><p>Raising money-smart kids.</p></div>
+    <div><h3>Useful Links</h3><a href="#footer">Contact Us</a><a href="#about">About Us</a><a href="#ultimate">Workbooks</a><a href="#footer">Blogs</a></div>
+    <div><h3>Money Mantras</h3><p>"Invest in Knowledge"</p><p>"Money grows slowly"</p><p>"Budget beats splurge"</p><p>"Invest before spending"</p></div>
+    <div><h3>Need Help</h3><p>Email: your current address</p><h3 style="margin-top:14px">Social Media</h3><p>f · ig · in</p></div>
   </div>
 </footer>
 
 <script>
 {
-  const f = document.getElementById('f'), m = document.getElementById('msg');
-  f.addEventListener('submit', e => {
+  document.getElementById('f').addEventListener('submit', e => {
     e.preventDefault();
-    m.textContent = 'Preview only: on your real site, Squarespace collects the email and sends the pack.';
+    document.getElementById('msg').textContent = 'Preview only: on your real site, Squarespace collects the email and sends the pack.';
   });
 }
 </script>
