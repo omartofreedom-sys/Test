@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kid Wealth Wizards Links</title>
+<meta name="description" content="Money workbooks and storybooks for kids ages 4–12. Shop The Ultimate Workbook Series and get a free Money Skills Starter Pack.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, bright, parent-friendly; a children's-book shelf, not a tech page.
+   IDEA: a little bookshop window: the Ultimate Workbook Series sits front and centre on the shelf.
+   PICTURE: three illustrated workbook covers (drawn in CSS/SVG) standing on a shelf under a starry sky band.
+   COLOUR and TYPE: sky blue #3A86FF dominant, pink #F25C8A support, sunny #FFBE0B accent; Fredoka titles, Nunito text.
+   LAYOUT: one centred phone-width column (link-in-bio), featured series first, then free gift, storybooks, more links. */
+:root{color-scheme:light dark;
+  --bg:light-dark(#fff8f1,#10162b);--card:light-dark(#ffffff,#1a2240);--ink:light-dark(#22253a,#f3f4fb);--muted:light-dark(#5d6278,#b8bdd6);
+  --blue:#3A86FF;--pink:#F25C8A;--gold:#FFBE0B;--line:light-dark(#ece4da,#2b3560);--sky:light-dark(#3A86FF,#1d3a8a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.sky{background:var(--sky);color:#fff;padding:36px 20px 96px;text-align:center;position:relative;overflow:hidden}
+.sky svg.stars{position:absolute;inset:0;width:100%;height:100%;opacity:.9}
+.brand{position:relative;display:inline-flex;align-items:center;gap:10px;font:700 30px/1.05 Fredoka,sans-serif;margin:0}
+.brand .hat{width:40px;height:40px}
+.tag{position:relative;margin:8px 0 0;font-size:17px;opacity:.95}
+main{max-width:520px;margin:-72px auto 0;padding:0 16px 40px;position:relative}
+.shelf{background:var(--card);border-radius:22px;padding:22px 18px 20px;box-shadow:0 10px 30px rgba(20,30,70,.14)}
+.shelf h2{font:700 24px/1.1 Fredoka,sans-serif;margin:0 0 4px;text-align:center;text-wrap:balance}
+.shelf .sub{margin:0 0 16px;text-align:center;color:var(--muted);font-size:15px}
+.book{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
+.book:first-of-type{border-top:0}
+.cover{width:96px;aspect-ratio:3/4;border-radius:6px 10px 10px 6px;position:relative;padding:12px 8px 10px;color:#fff;font:700 13px/1.1 Fredoka,sans-serif;box-shadow:inset 6px 0 0 rgba(0,0,0,.12),0 6px 12px rgba(0,0,0,.18);display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
+.cover small{font:600 9px/1 Nunito,sans-serif;letter-spacing:.02em;opacity:.95}
+.cover b{font-size:12px;letter-spacing:-.01em}
+.cover svg{position:absolute;right:6px;bottom:6px;width:22px;height:22px;opacity:.95}
+.c1{background:var(--pink)}.c2{background:var(--blue)}.c3{background:#f2a900;color:#22253a}
+.book h3{font:600 18px/1.15 Fredoka,sans-serif;margin:0}
+.age{display:inline-block;margin:6px 0 4px;font-size:13px;font-weight:700;color:var(--blue);background:light-dark(#eaf2ff,#22305e);border-radius:99px;padding:2px 10px}
+.book p{margin:0 0 10px;font-size:15px;color:var(--muted)}
+.btn{display:flex;align-items:center;justify-content:center;min-height:46px;border-radius:14px;font-weight:700;text-decoration:none;padding:10px 16px;font-size:16px;transition:transform .15s}
+.btn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.btn:hover{transform:translateY(-2px)}
+@media (prefers-reduced-motion:reduce){.btn{transition:none}.btn:hover{transform:none}}
+.buy{background:var(--ink);color:var(--bg)}
+.pick{margin:14px 0 0;padding:12px 14px;background:light-dark(#fff4d6,#2a2a1c);border-radius:14px;font-size:14px}
+.pick strong{display:block;font-family:Fredoka,sans-serif;font-size:15px;margin-bottom:2px}
+.gift{margin:18px 0;background:var(--pink);color:#fff;border-radius:22px;padding:20px 18px;text-align:center}
+.gift h2{font:700 22px/1.15 Fredoka,sans-serif;margin:0 0 6px}
+.gift p{margin:0 0 14px;font-size:15px}
+.gift .btn{background:#fff;color:#c2185b}
+.sec{font:700 20px/1.1 Fredoka,sans-serif;margin:26px 4px 10px}
+.list{display:grid;gap:10px}
+.row{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;text-decoration:none;min-height:56px}
+.row:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.dot{flex:none;width:36px;height:36px;border-radius:10px;display:grid;place-items:center;color:#fff;font:700 15px Fredoka,sans-serif}
+.row span{display:block;font-weight:700;line-height:1.2}
+.row em{display:block;font-style:normal;font-size:13px;color:var(--muted)}
+.arrow{margin-left:auto;flex:none;color:var(--muted)}
+footer{text-align:center;color:var(--muted);font-size:13px;margin-top:28px}
+</style>
+</head>
+<body>
+<header class="sky">
+  <svg class="stars" viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs><path id="st" d="M0-8 2.4-2.5 8-2.5 3.5 1 5.2 7 0 3.6-5.2 7-3.5 1-8-2.5-2.4-2.5Z"/></defs>
+    <use href="#st" x="40" y="40" fill="#FFBE0B"/><use href="#st" x="360" y="34" fill="#F25C8A" transform="scale(1)"/>
+    <use href="#st" x="320" y="120" fill="#ffffff" opacity=".7"/><use href="#st" x="70" y="140" fill="#ffffff" opacity=".6"/>
+    <use href="#st" x="200" y="20" fill="#ffffff" opacity=".5"/>
+    <use href="#st" x="300" y="170" fill="#FFBE0B" opacity=".7"/><use href="#st" x="20" y="100" fill="#F25C8A" opacity=".8"/>
+    <circle cx="160" cy="160" r="2" fill="#fff"/><circle cx="240" cy="150" r="1.6" fill="#fff"/><circle cx="380" cy="160" r="2" fill="#fff"/><circle cx="100" cy="30" r="1.6" fill="#fff"/>
+  </svg>
+  <h1 class="brand">
+    <svg class="hat" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3 32 31H8Z" fill="#F25C8A"/><path d="M4 31h32a2 2 0 0 1 0 5H4a2 2 0 0 1 0-5Z" fill="#FFBE0B"/><use href="#st" x="20" y="20" fill="#FFBE0B" transform="translate(0 0)"/><circle cx="17" cy="14" r="2" fill="#fff"/><circle cx="23" cy="22" r="1.6" fill="#fff"/></svg>
+    Kid Wealth Wizards
+  </h1>
+  <p class="tag">Money skills for kids ages 4–12</p>
+</header>
+
+<main>
+  <section class="shelf" aria-labelledby="ult">
+    <h2 id="ult">The Ultimate Workbook Series</h2>
+    <p class="sub">Three workbooks, one money skill each. Start where your child is.</p>
+
+    <article class="book">
+      <div class="cover c1" aria-hidden="true"><small>THE ULTIMATE</small><b>Needs vs Wants</b><small>WORKBOOK</small>
+        <svg viewBox="-10 -10 20 20"><use href="#st" fill="#FFBE0B"/></svg></div>
+      <div>
+        <h3>The Ultimate Needs vs Wants Workbook</h3>
+        <span class="age">Ages 4–8 · Pre-K to 3rd</span>
+        <p>Sorting games, a scavenger hunt and real-life quizzes that turn "I want it!" into smart choices.</p>
+        <a class="btn buy" href="https://www.amazon.com/dp/1962550141" target="_blank" rel="noopener">Buy on Amazon</a>
+      </div>
+    </article>
+
+    <article class="book">
+      <div class="cover c2" aria-hidden="true"><small>THE ULTIMATE</small><b>Counting Money</b><small>WORKBOOK</small>
+        <svg viewBox="-10 -10 20 20"><circle r="8" fill="#FFBE0B"/><text y="3.5" text-anchor="middle" font-size="10" font-weight="700" fill="#22253a">¢</text></svg></div>
+      <div>
+        <h3>The Ultimate Counting Money Workbook</h3>
+        <span class="age">Ages 6–8 · 1st to 3rd</span>
+        <p>300+ activities, from naming a penny to making change with every U.S. coin and bill.</p>
+        <a class="btn buy" href="https://www.amazon.com/dp/1962550206" target="_blank" rel="noopener">Buy on Amazon</a>
+      </div>
+    </article>
+
+    <article class="book">
+      <div class="cover c3" aria-hidden="true"><small>THE ULTIMATE</small><b>Kids Entrepreneur</b><small>WORKBOOK</small>
+        <svg viewBox="-10 -10 20 20"><rect x="-8" y="-4" width="16" height="11" rx="2" fill="#F25C8A"/><path d="M-3-4v-2h6v2" stroke="#F25C8A" stroke-width="2" fill="none"/></svg></div>
+      <div>
+        <h3>The Ultimate Kids Entrepreneur Workbook</h3>
+        <span class="age">Ages 8–12 · 3rd to 6th</span>
+        <p>Your child's first real business in 9 steps: find an idea, set a price and track every dollar.</p>
+        <a class="btn buy" href="https://www.amazon.com/dp/1962550338" target="_blank" rel="noopener">Buy on Amazon</a>
+      </div>
+    </article>
+
+    <div class="pick"><strong>Not sure where to start?</strong>Ages 4–6: Needs vs Wants · Ages 6–8: Counting Money · Ages 8–12: Kids Entrepreneur</div>
+  </section>
+
+  <section class="gift" aria-labelledby="free">
+    <h2 id="free">Free Money Skills Starter Pack</h2>
+    <p>3 printable activities for ages 4–12, sent straight to your inbox.</p>
+    <a class="btn" href="https://www.kidwealthwizards.com/#signup" target="_blank" rel="noopener">Get my free printables</a>
+  </section>
+
+  <h2 class="sec">Storybooks for little learners</h2>
+  <div class="list">
+    <a class="row" href="https://www.amazon.com/dp/B0CLHTF3GN" target="_blank" rel="noopener"><i class="dot" style="background:var(--pink)">B</i><div><span>Bunny's Big Discovery</span><em>A tale of wants and needs</em></div><b class="arrow" aria-hidden="true">›</b></a>
+    <a class="row" href="https://www.amazon.com/dp/B0CNYK8315" target="_blank" rel="noopener"><i class="dot" style="background:var(--blue)">A</i><div><span>Ariel's Saving Adventure</span><em>Discovering the joy of patience</em></div><b class="arrow" aria-hidden="true">›</b></a>
+    <a class="row" href="https://www.amazon.com/dp/B0DP46PKSF" target="_blank" rel="noopener"><i class="dot" style="background:#f2a900;color:#22253a">J</i><div><span>The Billionaire Jellybean</span><em>The power of compound interest</em></div><b class="arrow" aria-hidden="true">›</b></a>
+  </div>
+
+  <h2 class="sec">More from us</h2>
+  <div class="list">
+    <a class="row" href="https://www.kidwealthwizards.com" target="_blank" rel="noopener"><i class="dot" style="background:var(--ink);color:var(--bg)">W</i><div><span>Visit our website</span><em>kidwealthwizards.com</em></div><b class="arrow" aria-hidden="true">›</b></a>
+    <a class="row" href="https://www.amazon.com/stores/Kid-Wealth-Wizards/author/B0CNYC8583" target="_blank" rel="noopener"><i class="dot" style="background:var(--gold);color:#22253a">★</i><div><span>All our books on Amazon</span><em>Kid Wealth Wizards author store</em></div><b class="arrow" aria-hidden="true">›</b></a>
+    <a class="row" href="https://www.kidwealthwizards.com/contact" target="_blank" rel="noopener"><i class="dot" style="background:var(--pink)">✉</i><div><span>Teachers and school orders</span><em>Get in touch</em></div><b class="arrow" aria-hidden="true">›</b></a>
+  </div>
+
+  <footer>© Kid Wealth Wizards · Raising money-smart kids</footer>
+</main>
+</body>
+</html>
