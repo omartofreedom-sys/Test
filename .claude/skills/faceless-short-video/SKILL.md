@@ -61,6 +61,17 @@ Built and proven on the KWW "Ultimate Counting Money Workbook" video (v3, 59 s).
 - **Thumbnail text = the hook, word for word** (user rule). Match how the hook is captioned in the video and make its punch words the biggest line. Example: `scripts/make_cover.py frame.png thumb.jpg "b:200:POOR PARENTS" "i:112:never teach kids" "b:150:TO COUNT MONEY" --fonts <fonts>`. Use a clean frame from avatar_raw (smile, eyes open, mouth closed), then check `*_qa.png`. Large words over the centre play-icon box are acceptable; small words there are not.
 - **Delivery:** upload the cover into the day's folder in Drive "01 Posting Queue" (`YYYY-MM-DD Day - N Posts`, with status in the folder description). The connector caps uploads at about 7.5 MB, so the user uploads the full master video themselves. A 1080p HEVC (H.265) copy at about 860 kbps works as a reference copy.
 
+## Post notes (every video)
+- Each post's day folder in "01 Posting Queue" gets two files: the THUMBNAIL (hook) and a Google Doc named `Post NN - <Title> - POST NOTES`. Create the Doc with Drive `create_file`, `contentMimeType: text/plain`; it converts to a Doc.
+- **The Doc contains:**
+  - a TikTok caption: the hook as the first line, 2–3 short lines, "link in bio" CTA, and 5–6 hashtags;
+  - an Instagram Reels caption: longer, with bullet beats and the stat with its source, 6–8 hashtags;
+  - a YouTube Shorts title and description;
+  - a posting checklist: upload the master, set the cover, add Commercial Music Library music at about 10–15%, **turn on the AI-generated content label** (the avatar is realistic AI; TikTok, Instagram and YouTube require a label), check the link in bio, then move to 03 Published and record post links;
+  - the source for every fact claimed.
+- **No emojis in text sent through the Drive connector.** 4-byte characters come out garbled (💵 became "ðµ"); —, • and ━ are fine. Tell the user to add emojis in the app. Always read the Doc back with `read_file_content` to check it.
+- Worked example: `reference/kww-counting-money.md` → Post notes.
+
 ## Files
 - `scripts/build.py` — the editor (alignment, silence-based cuts, ASS captions, cards, SFX, loudness).
 - `scripts/transcribe.py`, `scripts/verify_words.py` — faster-whisper (decodes via ffmpeg; PyAV breaks).

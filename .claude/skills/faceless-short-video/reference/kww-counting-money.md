@@ -59,6 +59,10 @@ HeyGen search_audio_sounds: "Click and Beep" `301b0b85c4407fa3` on "tap" (vol 0.
   - Text block at rows 932–1335.
 - On TikTok, set it at posting with "Select cover" → upload.
 
+## Post notes
+- Google Doc `Post 01 - Counting Money Workbook - POST NOTES` `1xgpmpIFzUdkJRYQc0Wsqy7VsoPamUNUjy9cJWV1QjSE`, in today's folder. It holds captions and hashtags for TikTok, IG and Shorts, plus the checklist.
+- TikTok hashtags: #financialliteracy #kidsandmoney #parentingtips #moneyhabits #homeschool #kidwealthwizards. IG adds #momlife #teachingkids.
+
 ## Music
 - None in the master file, on purpose: the reference video has none, and it keeps the track swappable.
 - The user adds music in TikTok at posting:
