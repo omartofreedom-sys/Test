@@ -1,6 +1,18 @@
-# Worked example — KWW "Ultimate Counting Money Workbook" (v3, Dec 2026)
+# Worked example — KWW "Ultimate Counting Money Workbook" (FINAL = v4, 8 Dec 2026)
 
-Result: 59.3 s, 1080×1920, -14.9 LUFS / -1.4 dBTP, 15 B-roll cards, presenter rendered once (22 HeyGen credits).
+Result: 59.3 s, 1080×1920, **25 fps**, -14.9 LUFS / -1.4 dBTP, 15 B-roll cards, presenter rendered once (22 HeyGen credits; v2–v4 were edit-only).
+Status: approved, queued to post 2026-12-08 (Tue) as Post 01.
+
+## Version history
+- v1 → v2: B-roll from Drive + Pexels, captions tuned.
+- v3: words no longer clipped — silence cuts from audio energy instead of Whisper end times (49.3 s → 59.3 s).
+- v4 (final), from a full review:
+  - Fixed two captions left at card height when the card ended: "SAME HABIT" across Grandpa's eyes, and "don't be the parent" over the workbook title. Cards now end at the next caption start.
+  - "OR WATCHED MONEY LEAVE" was wider than the frame and is now wrapped on purpose.
+  - The payday card is 0.6 → 1.67 s, starting at "At 16".
+  - Output is 25 fps to match the render, so no lip judder.
+  - The CTA moved from y=250 to y=300, clear of TikTok's top tabs.
+  - Confirmed: all caption widths ≤ 735 px when rendered with libass (the earlier PIL estimate gave 8 false alarms), no presenter flashes, loudness on target.
 Reference style: @tommoneymays "wealthiest families" TikTok (yellow captions, rounded B-roll cards on black, jump cuts, no music).
 
 ## Presenter
@@ -15,7 +27,7 @@ Reference style: @tommoneymays "wealthiest families" TikTok (yellow captions, ro
 |---|---|---|---|
 | money is just a card tap | tap | Pexels 8541111 (card tap at market stall, hands) | 1.0 |
 | birthday money disappears | bday | Pexels 10440850 ($100 bill close-up) | 1.0 |
-| the first paycheck | payday | Pexels 10440849 (hands counting dollars) | 1.0 |
+| at 16, the first paycheck | payday | Pexels 10440849 (hands counting dollars) | 1.0 |
 | is gone by the weekend | weekend | Pexels 5924986 (hand holding SALE bags) | 1.0 |
 | everything goes into four easy payments | bnpl | Pexels 6898096 (phone checkout + card) | 1.0 |
 | it started with a kid… watched money leave | kid | Pexels 6436522 (child on tablet, cropped y=570 so no face) | 1.0 |
@@ -39,6 +51,30 @@ Lines kept on the presenter: hook ("Poor parents never teach kids to count money
 ## SFX
 HeyGen search_audio_sounds: "Click and Beep" `301b0b85c4407fa3` on "tap" (vol 0.55); "Metallic clink" `d90818be6dad0694` on "coins" (vol 0.6).
 
+## Thumbnail / cover
+- The user's rule: the thumbnail text is the hook, word for word. The hook stays "Poor parents…", so the user kept the edgier version.
+- File: `Post 01 - Counting Money Workbook - THUMBNAIL (hook) 1080x1920.jpg`.
+  - Frame: avatar_raw at 22.0 s (smile, eyes open, mouth closed).
+  - Text: "b:200:POOR PARENTS" / "i:112:never teach kids" / "b:150:TO COUNT MONEY".
+  - Text block at rows 932–1335.
+- On TikTok, set it at posting with "Select cover" → upload.
+
+## Music
+- None in the master file, on purpose: the reference video has none, and it keeps the track swappable.
+- The user adds music in TikTok at posting:
+  - Commercial Music Library only, because this is a selling brand account; trending songs are for personal use only.
+  - Warm piano, acoustic or lo-fi, about 80–100 BPM, no vocals.
+  - Added sound at about 10–15%, original sound at 100%.
+
+## Delivery (Google Drive, account owner = brand account)
+- Posting system: `01 Posting Queue` `1xs0vaG9XQwPFQxbgGs5lA2Ru_-CTOtIf` → one folder per day, `YYYY-MM-DD Ddd - N Posts`, with each post's status in the folder description (`Post NN • Title • outfit • status`). Also `02 Needs Review` `16jQpfxnSGTxTxMpCax8uIc7d8BAb6npu` and `03 Published` `1MhG14BPqNLrnjMADqEiYqScdVqG0nWgX`.
+- Today's folder: `2026-12-08 Tue - 1 Post` `1mBjlmJ1s4_F0dzHDfjiE54r6MjcFjFgA`. It holds the thumbnail; the user uploads the 39 MB master there.
+- Reference folder: `KWW Finished Videos` `1PoCmmYdxj4QjsCmeW0lPMaPANCV-g1si`, in My Drive root. It holds:
+  - the HQ reference copy, `1JnOi3Db1U9yBkDnZ0nNwoEaPb7EeJB8z` (1080p HEVC, 860 kbps, 7.2 MB, SSIM 0.983 vs the master);
+  - a backup copy, `1-KIW_mDJhiSoR2BW_oYqZOPfDu8E1VPe` (720p H.264);
+  - a copy of the thumbnail, `1RKCMKYqgKaO4t9K5BZNffes6o8ujHg0b` (also saved in this repo as `reference/kww-counting-money-thumbnail.jpg`).
+- Connector limits: the Drive connector refuses uploads over about 7.5 MB per call, so the master can't be uploaded by me; the user uploads it. Downloads are capped at 10 MB; anyoneWithLink files can be fetched with curl from drive.usercontent.google.com.
+
 ## Open ideas the user may want next
-- Optional hook softening: "Most parents…" instead of "Poor parents…" (backlash risk; the user's call).
 - End card with handle / "link in bio" once the user gives the handle and link.
+- Once posted, move the day folder's files to `03 Published` and note the post URL.
