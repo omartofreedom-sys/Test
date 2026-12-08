@@ -85,7 +85,7 @@ print(f"{len(segs)} segments, {dur:.1f}s -> {TOTAL:.1f}s")
 # ---------- 3. caption chunks (from edit sheet) ----------
 # each: (number of script words, display text, style)  style: 1 small, 2 big caps, 3 italic accent, 32 = accent over big
 CH = [
- (2,"POOR|PARENTS",32),(3,"never teach kids",1),(3,"TO COUNT MONEY",2),(3,"here's what happens",1),
+ (2,"WHAT|HAPPENS",32),(3,"when your kid",1),(2,"NEVER LEARNS",3),(3,"TO COUNT MONEY",2),
  (2,"AT 7",2),(4,"money is just a",1),(2,"CARD TAP",3),(2,"nothing leaves",1),(3,"YOUR KID'S HAND",2),
  (2,"AT 12",2),(2,"birthday money",1),(1,"DISAPPEARS",3),(6,"and nobody knows where it went",1),
  (2,"AT 16",2),(3,"the first paycheck",1),(5,"GONE BY THE WEEKEND",2),

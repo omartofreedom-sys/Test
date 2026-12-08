@@ -1,5 +1,5 @@
 """Make a 1080x1920 cover/thumbnail (TikTok/Reels/Shorts) from a presenter frame + the video's HOOK, in the caption style.
-usage: python3 make_cover.py frame.png out.jpg "b:190:POOR PARENTS" "i:110:never teach kids" "b:150:TO COUNT MONEY" [--fonts DIR]
+usage: python3 make_cover.py frame.png out.jpg "b:190:WHAT HAPPENS" "i:104:when your kid never learns" "b:150:TO COUNT MONEY?" [--fonts DIR]
 each line = style:size:text   style b = Oswald Bold caps, s = Oswald SemiBold, i = Playfair Display Italic
 Use the hook's exact words; make its punch words the biggest line (match how the hook is captioned in the video).
 Grab the frame first: ffmpeg -ss <t> -i avatar_raw.mp4 -frames:v 1 frame.png  (smile, eyes open, mouth closed).
