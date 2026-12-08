@@ -49,7 +49,7 @@ Built and proven on the KWW "Ultimate Counting Money Workbook" video (v3, 59 s).
 - Google Drive search returns at most the page size; check `nextPageToken`.
 - Drive files owned by another account with `anyoneWithLink: writer` — mention the edit-access risk to the user; don't change sharing yourself.
 
-## Cover / thumbnail (every video)
+## Cover / thumbnail (every video — the user wants one with each post)
 - Covers don't show in the For You or Reels feeds. They show on the profile grid, in search, and on sound and hashtag pages, so a consistent cover style makes the grid look like a brand.
 - **Platform options:**
   - TikTok: set the cover when posting ("Select cover" → upload from gallery, JPG/PNG under 5 MB). Changing it later isn't reliable.
@@ -58,7 +58,7 @@ Built and proven on the KWW "Ultimate Counting Money Workbook" video (v3, 59 s).
 - **Design:** 1080×1920.
   - Keep the face and headline inside rows 480–1350, the band all three platforms keep after cropping.
   - Keep small text out of the centre play-icon box (columns 440–640, rows 860–1060).
-- **Make it:** `scripts/make_cover.py frame.png cover.jpg "<italic line>" "<BIG LINE>" <fonts>`, using a clean frame from avatar_raw (smile, eyes open, mouth closed). Check `*_qa.png`. Use a searchable, benefit-led headline, not the controversial hook.
+- **Thumbnail text = the hook, word for word** (user rule). Match how the hook is captioned in the video and make its punch words the biggest line. Example: `scripts/make_cover.py frame.png thumb.jpg "b:200:POOR PARENTS" "i:112:never teach kids" "b:150:TO COUNT MONEY" --fonts <fonts>`. Use a clean frame from avatar_raw (smile, eyes open, mouth closed), then check `*_qa.png`. Large words over the centre play-icon box are acceptable; small words there are not.
 - **Delivery:** upload the cover into the day's folder in Drive "01 Posting Queue" (`YYYY-MM-DD Day - N Posts`, with status in the folder description). The connector caps uploads at about 7.5 MB, so the user uploads the full master video themselves. A 1080p HEVC (H.265) copy at about 860 kbps works as a reference copy.
 
 ## Files
