@@ -117,6 +117,16 @@ button,input{font-family:inherit}
 .score strong{font-size:clamp(52px,6vw,72px);line-height:1;color:var(--lilac);font-weight:900}
 .score strong .star{font-size:.6em;vertical-align:.25em}
 .score p{margin:14px 0 0;font-size:16px;opacity:.9}
+.quotes{margin-top:28px}
+.quotes h3{font-size:clamp(20px,2.4vw,26px);text-align:center;margin:0 0 18px}
+.qgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.q{background:#fff;border-radius:20px;padding:22px;box-shadow:0 0 0 2px var(--line);margin:0;display:flex;flex-direction:column;justify-content:space-between;gap:14px}
+.q p{margin:0;font-size:16px;line-height:1.5}
+.q p:before{content:"\201C";display:block;font-size:44px;line-height:.6;color:var(--lilac);font-weight:900;margin-bottom:6px}
+.qsrc{text-align:center;margin:18px auto 0;font-size:14px;max-width:720px;opacity:.85}
+.qsrc a{color:var(--purple);font-weight:800}
+@media(max-width:960px){.qgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.qgrid{grid-template-columns:1fr}}
 .whys{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .why{background:#fff;border-radius:20px;padding:22px;box-shadow:0 0 0 2px var(--line);display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:start}
 .why i{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;font-style:normal}
@@ -340,6 +350,16 @@ footer p,footer .cols a{font-size:15.5px;margin:0 0 6px;display:block}
         <div class="why"><i style="background:var(--cyan)"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="11" cy="11" r="4" fill="none" stroke="#171D3A" stroke-width="2.4"/><circle cx="22" cy="13" r="3" fill="none" stroke="#171D3A" stroke-width="2.4"/><path d="M4 26c0-5 3-8 7-8s7 3 7 8M17 26c0-4 2-7 5-7s5 3 5 7" fill="none" stroke="#171D3A" stroke-width="2.4" stroke-linecap="round"/></svg></i><div><h3>Made to do together</h3><p>So the money talk happens naturally, not as a lecture.</p></div></div>
         <div class="why"><i style="background:var(--mint)"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 15 16 6l11 9v11H5Z" fill="none" stroke="#171D3A" stroke-width="2.4" stroke-linejoin="round"/><path d="M13 26v-7h6v7" fill="none" stroke="#171D3A" stroke-width="2.4"/></svg></i><div><h3>Home or classroom</h3><p>For families, teachers and homeschool lessons.</p></div></div>
       </div>
+    </div>
+    <div class="quotes">
+      <h3 class="up">In parents' words</h3>
+      <div class="qgrid">
+        <figure class="q"><p>&hellip;Within weeks, she is now counting money confidently, knows when she has enough, and can even figure out simple change on her own&hellip;</p><figcaption><b>Amazon customer</b></figcaption></figure>
+        <figure class="q"><p>This book has been really helpful. I got it for my 7 year old nephew because he used to mix up coins and didn&rsquo;t really understand how money worked&hellip;</p><figcaption><b>Amazon customer</b></figcaption></figure>
+        <figure class="q"><p>&hellip;It breaks down coins and basic math in a way that actually sticks, instead of feeling like memorization&hellip;</p><figcaption><b>Amazon customer</b></figcaption></figure>
+        <figure class="q"><p>Simple, easy to do. Great learning tool.</p><figcaption><b>Amazon customer</b></figcaption></figure>
+      </div>
+      <p class="qsrc">Excerpts from customer reviews of <a href="https://www.amazon.com/dp/1962550206" target="_blank" rel="noopener">The Ultimate Counting Money Workbook</a> on Amazon, which has 4.9 stars from 165 ratings (91% are 5 stars).</p>
     </div>
   </div>
 </section>
