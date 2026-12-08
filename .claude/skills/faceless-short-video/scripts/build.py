@@ -80,6 +80,7 @@ def remap(t):
             return o + max(0.0, t - s)
     return TOTAL
 W = [(remap(s), remap(e)) for s, e in T]
+if os.environ.get("DUMPW"): json.dump(W, open(os.environ["DUMPW"], "w")); sys.exit(0)  # output-time word timings for timed cards
 print(f"{len(segs)} segments, {dur:.1f}s -> {TOTAL:.1f}s")
 
 # ---------- 3. caption chunks (from edit sheet) ----------
