@@ -49,9 +49,22 @@ Built and proven on the KWW "Ultimate Counting Money Workbook" video (v3, 59 s).
 - Google Drive search returns at most the page size; check `nextPageToken`.
 - Drive files owned by another account with `anyoneWithLink: writer` — mention the edit-access risk to the user; don't change sharing yourself.
 
+## Cover / thumbnail (every video)
+- Covers don't show in the For You or Reels feeds. They show on the profile grid, in search, and on sound and hashtag pages, so a consistent cover style makes the grid look like a brand.
+- **Platform options:**
+  - TikTok: set the cover when posting ("Select cover" → upload from gallery, JPG/PNG under 5 MB). Changing it later isn't reliable.
+  - Instagram: you can change the cover after posting, though sources disagree.
+  - YouTube Shorts: custom uploads only in Studio on desktop, rolling out from July 2026.
+- **Design:** 1080×1920.
+  - Keep the face and headline inside rows 480–1350, the band all three platforms keep after cropping.
+  - Keep small text out of the centre play-icon box (columns 440–640, rows 860–1060).
+- **Make it:** `scripts/make_cover.py frame.png cover.jpg "<italic line>" "<BIG LINE>" <fonts>`, using a clean frame from avatar_raw (smile, eyes open, mouth closed). Check `*_qa.png`. Use a searchable, benefit-led headline, not the controversial hook.
+- **Delivery:** upload the cover into the day's folder in Drive "01 Posting Queue" (`YYYY-MM-DD Day - N Posts`, with status in the folder description). The connector caps uploads at about 7.5 MB, so the user uploads the full master video themselves. A 1080p HEVC (H.265) copy at about 860 kbps works as a reference copy.
+
 ## Files
 - `scripts/build.py` — the editor (alignment, silence-based cuts, ASS captions, cards, SFX, loudness).
 - `scripts/transcribe.py`, `scripts/verify_words.py` — faster-whisper (decodes via ffmpeg; PyAV breaks).
 - `scripts/make_card.sh`, `scripts/stat_card.py`, `scripts/setup_fonts.sh`.
+- `scripts/make_cover.py` — cover/thumbnail in caption style + safe-zone QA overlay.
 - `scripts/widthcheck.py` — renders every caption with libass and reports true widths (QA after each build).
 - `reference/kww-counting-money.md` — beat sheet, sources, clip IDs and decisions for the finished example; `reference/script-counting-money.txt`.
