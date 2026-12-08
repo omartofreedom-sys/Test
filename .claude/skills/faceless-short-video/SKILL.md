@@ -33,12 +33,15 @@ Built and proven on the KWW "Ultimate Counting Money Workbook" video (v3, 59 s).
 7. **QA before sending** (all cheap): frame strip at every B-roll/caption change; `ebur128` → ≈ -14 LUFS, peak ≤ -1 dBTP; confirm no cut removed audio louder than -40 dB vs speech; build.py asserts every card covers its window.
 
 ## Style spec (from the reference video)
-- 1080×1920, 30 fps. Captions #F7D620 with black outline, built word by word. T1 = Oswald SemiBold 86 (sentence case), T2 = Oswald Bold 118 caps, T3 = Playfair Display Italic 112 caps (accent word, stacked over a T2 line as `"ACCENT|BIG LINE"`, style 32).
-- Talking head captions at y≈1130; over a card at y≈640 (top of card); CTA title above the card at y≈250, size 84 so it never covers the product.
+- 1080×1920, **25 fps** (match the HeyGen render; 25→30 duplicates every 5th frame and makes lips judder). Captions #F7D620 with black outline, built word by word. T1 = Oswald SemiBold 86 (sentence case), T2 = Oswald Bold 118 caps, T3 = Playfair Display Italic 112 caps (accent word, stacked over a T2 line as `"ACCENT|BIG LINE"`, style 32).
+- Talking head captions at y≈1130; over a card at y≈640 (top of card); CTA title above the card at y≈300 (clear of TikTok's top tabs), size 84 so it never covers the product.
 - Every other talking-head cut punches in to ~112%. Cards 0.6–2.5 s; never < 0.6 s (merge with the previous phrase instead).
 - Audio: highpass 70 Hz, gentle compression, faint brown-noise room tone (no dead digital silence), SFX at -5 dB-ish, `loudnorm I=-14 TP=-1.5`.
 
 ## Lessons (bugs already hit — don't repeat)
+- **Caption over the presenter's face.** A card's extra tail ran 0.15 s into the next caption chunk, so the caption kept its card position (y 640), right across Grandpa's eyes once the card ended. build.py now ends any card at the next chunk start if the tail would overlap it by under 0.4 s. It also picks each caption's position from the span it actually covers, splitting at card edges, and prints `WARN` if a piece is under 0.3 s.
+- **Measure caption width with libass, not PIL.** libass `\fs` is line height, so text renders at about 0.60× PIL width for Oswald and 0.72× for Playfair. Raw PIL raised 8 false alarms. build.py wraps any line over 840 px into two balanced lines using those factors. After a build, run `python3 scripts/widthcheck.py <WORK>/caps.ass <fonts/ttf> <tmpdir>` for true rendered widths, and keep everything at or under 840 px.
+- **Back-to-back card shorter than about 0.7 s:** extend its start into the presenter's lead-in words, e.g. the payday card now starts at "At 16" (0.6 → 1.67 s). A 0.6 s card synced to a rhythmic beat ("Real coins. Real bills.") is acceptable. Never let Grandpa show for under 0.5 s between cards.
 - **Words cut off** when jump cuts used Whisper word *end* times (they end early). build.py now cuts only inside real silence measured from audio energy (< speech-95th-pct − 38 dB, ≥ 0.25 s, keep 140 ms after / 70 ms before). Don't go back to timestamp-based cutting.
 - Zoom scale must start larger than the crop (880 vs 875) or ffmpeg errors; add `setsar=1` before concat.
 - A card shorter than its window ends early and exposes the presenter under a B-roll caption — asserted now.
@@ -50,4 +53,5 @@ Built and proven on the KWW "Ultimate Counting Money Workbook" video (v3, 59 s).
 - `scripts/build.py` — the editor (alignment, silence-based cuts, ASS captions, cards, SFX, loudness).
 - `scripts/transcribe.py`, `scripts/verify_words.py` — faster-whisper (decodes via ffmpeg; PyAV breaks).
 - `scripts/make_card.sh`, `scripts/stat_card.py`, `scripts/setup_fonts.sh`.
+- `scripts/widthcheck.py` — renders every caption with libass and reports true widths (QA after each build).
 - `reference/kww-counting-money.md` — beat sheet, sources, clip IDs and decisions for the finished example; `reference/script-counting-money.txt`.

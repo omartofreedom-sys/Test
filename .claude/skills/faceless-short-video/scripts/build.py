@@ -118,7 +118,7 @@ iGone = find("is gone by the weekend"); iBnpl = find("everything goes into four 
 BROLL = [
  ("tap",     iTap,  iTap + 5,  0.0),
  ("bday",    iBday, iBday + 2, 0.0),
- ("payday",  iPayd, iPayd + 2, 0.0),
+ ("payday",  iPayd - 2, iPayd + 2, 0.0),   # from "At 16"
  ("weekend", iGone, iGone + 4, 0.0),
  ("bnpl",    iBnpl, iBnpl + 5, 0.0),
  ("kid",     iKid,  iKid + 12, 0.0),
@@ -136,6 +136,13 @@ bwin = []
 for name, a, b, tail in BROLL:
     t0 = W[a][0]; t1 = (W[b + 1][0] if b + 1 < len(W) else W[b][1]) + tail
     bwin.append((name, t0, t1))
+# a card tail that runs <0.4 s into the next caption chunk would leave that caption at
+# card height over the presenter's face -> end the card exactly where that chunk starts
+_cs = []; _wi = 0
+for n_, _, _ in CH: _cs.append(W[_wi][0]); _wi += n_
+for k, (name, t0, t1) in enumerate(bwin):
+    hit = [c for c in _cs if t1 - 0.4 < c < t1 and c > t0 + 0.3]
+    if hit: bwin[k] = (name, t0, min(hit))
 print('broll', [(n, round(t1-t0,2)) for n,t0,t1 in bwin])
 for n_, t0_, t1_ in bwin:
     cd_ = float(subprocess.run(["ffprobe","-v","error","-show_entries","format=duration","-of","csv=p=0",f"{D}/cards/{n_}.mp4"],capture_output=True,text=True).stdout)
@@ -167,6 +174,23 @@ def styled(words, style):
     if style == 1: return " ".join(words)
     if style == 2: return " ".join(words)
     if style == 3: return "{\\fnPlayfair Display\\b0\\i1}" + " ".join(words)
+from PIL import ImageFont
+# libass \\fs is line height, not em size: rendered width = PIL width * factor (measured)
+_FN = {1: ("Oswald-600.ttf", 86, 0.60), 2: ("Oswald-700.ttf", 118, 0.60), 3: ("PlayfairDisplay-Italic.ttf", 112, 0.72)}
+SAFE_W = 840   # px; keeps text clear of TikTok's right-hand icon rail (~x 960+)
+def est_w(words, st, cta=False):
+    fn, fs, k = _FN[st]
+    if cta and st in (2, 3): fs = 84
+    return ImageFont.truetype(f"{FONTS}/{fn}", fs).getlength(" ".join(words)) * k + 10
+def fit_lines(lines, cta=False):
+    out = []
+    for ws, st in lines:
+        if len(ws) > 1 and est_w(ws, st, cta) > SAFE_W:
+            cut = min(range(1, len(ws)), key=lambda i: max(est_w(ws[:i], st, cta), est_w(ws[i:], st, cta)))
+            out += [(ws[:cut], st), (ws[cut:], st)]
+        else:
+            out.append((ws, st))
+    return out
 ev = []
 wi = 0
 chunks = []
@@ -184,6 +208,8 @@ for ci, (a, b, disp, style) in enumerate(chunks):
         top, bot = disp.split("|"); lines = [(top.split(), 3), (bot.split(), 2)]
     else:
         lines = [(disp.split(), style)]
+    cta = 'WORKBOOK' in disp
+    lines = fit_lines(lines, cta)
     dwords = [(w, li) for li, (ws, _) in enumerate(lines) for w in ws]
     nd = len(dwords)
     # map display-word k to a script-word time
@@ -192,7 +218,7 @@ for ci, (a, b, disp, style) in enumerate(chunks):
         times = [W[a][0] + (W[b][0] - W[a][0]) * k / max(nd - 1, 1) for k in range(nd)]
     ypos = 640 if in_broll(W[a][0] + 0.05) else 1130
     cta = 'WORKBOOK' in disp
-    if cta: ypos = 250
+    if cta: ypos = 300
     for k in range(nd):
         t0 = times[k]; t1 = times[k + 1] if k + 1 < nd else end
         if t1 - t0 < 0.04: continue
@@ -206,7 +232,11 @@ for ci, (a, b, disp, style) in enumerate(chunks):
             tag = {"T1": "{\\fnOswald SemiBold\\b0\\i0\\fs86}", "T2": "{\\fnOswald\\b1\\i0\\fs%d}" % (84 if cta else 118), "T3": "{\\fnPlayfair Display\\b0\\i1\\fs%d}" % (84 if cta else 112)}[stn]
             parts.append(tag + txt)
         base = {1: "T1", 2: "T2", 3: "T3", 32: "T2"}[style]
-        ev.append(f"Dialogue: 0,{ts(t0)},{ts(t1)},{base},,0,0,0,,{{\\pos(540,{ypos})}}" + "\\N".join(parts))
+        edges = sorted({t0, t1} | {e for _, w0, w1 in bwin for e in (w0, w1) if t0 < e < t1})
+        for u0, u1 in zip(edges, edges[1:]):
+            y = 300 if cta else (640 if in_broll((u0 + u1) / 2) else 1130)
+            if u1 - u0 < 0.3 and len(edges) > 2: print(f"WARN caption piece {u0:.2f}-{u1:.2f}s flips position: {disp}")
+            ev.append(f"Dialogue: 0,{ts(u0)},{ts(u1)},{base},,0,0,0,,{{\\pos(540,{y})}}" + "\\N".join(parts))
 open(f"{D}/caps.ass", "w").write(hdr + "\n".join(ev) + "\n")
 
 # ---------- 6. ffmpeg graph ----------
@@ -215,7 +245,7 @@ for i, (s, e) in enumerate(segs):
     z = i % 2 == 1  # alternate punch-in on every other cut
     v = f"[0:v]trim={s:.3f}:{e:.3f},setpts=PTS-STARTPTS"
     if z: v += ",scale=1210:-2,crop=1080:1920:65:60"
-    fc.append(v + f",setsar=1,fps=30,format=yuv420p[v{i}]")
+    fc.append(v + f",setsar=1,fps=25,format=yuv420p[v{i}]")
     fc.append(f"[0:a]atrim={s:.3f}:{e:.3f},asetpts=PTS-STARTPTS,afade=t=in:d=0.01,afade=t=out:st={max(0,e-s-0.015):.3f}:d=0.015[a{i}]")
 fc.append("".join(f"[v{i}][a{i}]" for i in range(len(segs))) + f"concat=n={len(segs)}:v=1:a=1[vb][ab]")
 inputs = ["-i", AV]
@@ -242,7 +272,7 @@ labels.append("[rt]")
 mix.append("".join(labels) + f"amix=inputs={len(labels)}:normalize=0:duration=first,loudnorm=I=-14:TP=-1.5:LRA=9[aout]")
 fc += mix
 cmd = ["ffmpeg", "-v", "error", "-y"] + inputs + ["-filter_complex", ";".join(fc), "-map", "[vout]", "-map", "[aout]",
-       "-c:v", "libx264", "-preset", "medium", "-crf", "19", "-pix_fmt", "yuv420p", "-r", "30",
+       "-c:v", "libx264", "-preset", "medium", "-crf", "19", "-pix_fmt", "yuv420p", "-r", "25",
        "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", OUT]
 open(f"{D}/cmd.txt", "w").write(" ".join(cmd))
 r = subprocess.run(cmd)

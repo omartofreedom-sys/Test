@@ -1,0 +1,249 @@
+"""Edit a HeyGen talking-head render into a finished vertical short (captions, jump cuts, B-roll cards, SFX, loudness).
+usage:  WORK=<project dir> SCRIPT=<script.txt> python3 build.py avatar.mp4 words.json out.mp4
+  words.json = transcribe.py output for avatar.mp4
+  expects in WORK: cards/<name>.mp4 (make_card.sh), mask.png (make_card.sh creates it), fonts/ttf, sfx/
+PROJECT-SPECIFIC parts to edit per video: section 3 (caption chunks CH), section 4 (B-roll plan BROLL), SFX list in section 6.
+The current values are the worked example for the KWW "Counting Money Workbook" script (see reference/).
+"""
+import sys, json, re, difflib, subprocess, os
+# ---- paths (override with env vars) ----
+WORK = os.environ.get("WORK", os.getcwd())            # project working dir
+FONTS = os.environ.get("FONTS", f"{WORK}/fonts/ttf")  # Oswald-600/700 + PlayfairDisplay-Italic TTFs
+SFXDIR = os.environ.get("SFX", f"{WORK}/sfx")          # beep.mp3, clink.mp3 ...
+AV, WJ, OUT = sys.argv[1:4]
+D = WORK  # cards/, mask.png, caps.ass and cmd.txt live in the project dir
+
+# ---------- 1. align script words to whisper timings ----------
+script = open(os.environ.get("SCRIPT", f"{WORK}/script.txt")).read()
+stoks = re.findall(r"[A-Za-z0-9'’\-]+", script)
+norm = lambda t: re.sub(r"[^a-z0-9]", "", t.lower().replace("’", "'"))
+NUM = {"7": "seven", "12": "twelve", "16": "sixteen", "25": "twentyfive", "4": "four"}
+ww = json.load(open(WJ))
+wn = [NUM.get(norm(w["w"]), norm(w["w"])) for w in ww]
+sn = [norm(t) for t in stoks]
+T = [None] * len(stoks)
+sm = difflib.SequenceMatcher(None, sn, wn, autojunk=False)
+for a, b, n in sm.get_matching_blocks():
+    for k in range(n):
+        T[a + k] = (ww[b + k]["s"], ww[b + k]["e"])
+# fill gaps by interpolation between known neighbours
+known = [i for i, t in enumerate(T) if t]
+for i in range(len(T)):
+    if T[i] is None:
+        p = max([k for k in known if k < i], default=None)
+        q = min([k for k in known if k > i], default=None)
+        s0 = T[p][1] if p is not None else 0.0
+        e0 = T[q][0] if q is not None else s0 + 0.4
+        cnt = (q if q is not None else i + 1) - (p if p is not None else -1) - 1
+        pos = i - (p if p is not None else -1) - 1
+        step = (e0 - s0) / max(cnt, 1)
+        T[i] = (s0 + step * pos, s0 + step * (pos + 1))
+print("aligned", len(known), "/", len(stoks), "script words")
+
+# ---------- 2. jump cuts: cut only inside real silence (audio energy), never inside a word ----------
+import numpy as np
+dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", AV], capture_output=True, text=True).stdout)
+pcm = np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-i", AV, "-ac", "1", "-ar", "16000", "-f", "s16le", "-"], capture_output=True).stdout, np.int16).astype(np.float32)
+HOP = 160  # 10 ms
+fr = pcm[: len(pcm) // HOP * HOP].reshape(-1, HOP)
+db = 20 * np.log10(np.sqrt((fr ** 2).mean(1)) + 1e-6)
+ref = np.percentile(db, 95)
+quiet = db < ref - 38            # 38 dB under loud speech = silence
+MIN_SIL, TAIL, HEAD = 0.25, 0.14, 0.07   # keep 140 ms after a word, 70 ms before the next
+sil = []; i = 0; n = len(quiet)
+while i < n:
+    if quiet[i]:
+        j = i
+        while j < n and quiet[j]: j += 1
+        sil.append((i * 0.01, j * 0.01)); i = j
+    else:
+        i += 1
+cuts = [(s0 + TAIL, e0 - HEAD) for s0, e0 in sil if e0 - s0 >= MIN_SIL and s0 > 0.05]
+# leading silence: cut up to HEAD before first speech; trailing: keep 0.5 s
+segs = []; cur = 0.0
+first_sp = next((k * 0.01 for k in range(n) if not quiet[k]), 0.0)
+cur = max(0.0, first_sp - HEAD)
+for c0, c1 in cuts:
+    if c0 <= cur: continue
+    if c1 >= dur - 0.3: break
+    segs.append([cur, c0]); cur = c1
+last_sp = max((k * 0.01 for k in range(n) if not quiet[k]), default=dur)
+segs.append([cur, min(dur, last_sp + 0.5)])
+segs = [x for x in segs if x[1] - x[0] > 0.05]
+offs, acc = [], 0.0
+for s, e in segs:
+    offs.append(acc); acc += e - s
+TOTAL = acc
+def remap(t):
+    for (s, e), o in zip(segs, offs):
+        if t <= e:
+            return o + max(0.0, t - s)
+    return TOTAL
+W = [(remap(s), remap(e)) for s, e in T]
+print(f"{len(segs)} segments, {dur:.1f}s -> {TOTAL:.1f}s")
+
+# ---------- 3. caption chunks (from edit sheet) ----------
+# each: (number of script words, display text, style)  style: 1 small, 2 big caps, 3 italic accent, 32 = accent over big
+CH = [
+ (2,"POOR|PARENTS",32),(3,"never teach kids",1),(3,"TO COUNT MONEY",2),(3,"here's what happens",1),
+ (2,"AT 7",2),(4,"money is just a",1),(2,"CARD TAP",3),(2,"nothing leaves",1),(3,"YOUR KID'S HAND",2),
+ (2,"AT 12",2),(2,"birthday money",1),(1,"DISAPPEARS",3),(6,"and nobody knows where it went",1),
+ (2,"AT 16",2),(3,"the first paycheck",1),(5,"GONE BY THE WEEKEND",2),
+ (2,"AT 25",2),(3,"everything goes into",1),(3,"FOUR EASY|PAYMENTS",32),(1,"SHOES",2),(2,"A PHONE",2),(1,"GROCERIES",2),
+ (4,"the Federal Reserve found",1),(5,"MORE THAN 1 IN 4",2),(7,"who used buy now, pay later",1),(2,"PAID LATE",3),
+ (2,"SAME|HABIT",32),(2,"BIGGER|NUMBERS",32),
+ (3,"it never started",1),(2,"WITH DEBT",2),(5,"it started with a kid",1),(3,"WHO NEVER TOUCHED",2),(1,"COUNTED",2),(4,"OR WATCHED MONEY LEAVE",3),
+ (3,"here's THE FIX",3),(2,"REAL COINS",2),(2,"REAL BILLS",2),(4,"in your kid's hand",1),
+ (3,"let your kid",1),(0,"",0),(2,"COUNT IT",2),(3,"PAY WITH IT",2),(3,"COUNT|THE CHANGE",32),
+ (3,"FEEL IT|LEAVE",32),(5,"and your kid thinks twice",1),(3,"before spending it",1),
+ (2,"TOUCH IT.",2),(2,"COUNT IT.",2),(3,"WATCH IT LEAVE",3),
+ (1,"get",1),(5,"THE ULTIMATE|COUNTING MONEY WORKBOOK",32),
+ (4,"don't be the parent",1),(5,"who lets a CARD TAP",3),(3,"TEACH YOUR KID",2),(2,"about money",1),
+]
+CH = [c for c in CH if c[0] > 0]
+assert sum(c[0] for c in CH) == len(stoks), (sum(c[0] for c in CH), len(stoks))
+
+# ---------- 4. B-roll plan: (card, first script word idx, last word idx, extra tail s) ----------
+def find(seq, start=0):
+    seq = [norm(x) for x in seq.split()]
+    for i in range(start, len(sn)):
+        if sn[i:i + len(seq)] == seq: return i
+    raise ValueError(seq)
+iRC = find("real coins"); iRB = find("real bills", iRC); iHand = find("in your kid's hand", iRB)
+iPay = find("pay with it"); iTouch = find("touch it count it")
+iGet = find("get the ultimate"); iFed = find("more than one in four"); iLate = find("paid late")
+iLet = find("let your kid count it"); iCC = find("count the change")
+iTap = find("money is just a card tap"); iBday = find("birthday money disappears"); iPayd = find("the first paycheck")
+iGone = find("is gone by the weekend"); iBnpl = find("everything goes into four easy payments"); iKid = find("it started with a kid")
+BROLL = [
+ ("tap",     iTap,  iTap + 5,  0.0),
+ ("bday",    iBday, iBday + 2, 0.0),
+ ("payday",  iPayd, iPayd + 2, 0.0),
+ ("weekend", iGone, iGone + 4, 0.0),
+ ("bnpl",    iBnpl, iBnpl + 5, 0.0),
+ ("kid",     iKid,  iKid + 12, 0.0),
+ ("stat",   iFed,       iLate + 1,  0.15),
+ ("coins2", iRC - 3,    iRC + 1,    0.0),   # Real coins -> coin close-up
+ ("bills2", iRB,        iRB + 1,    0.0),   # Real bills -> $10/$20 page
+ ("hand",   iHand,      iHand + 3,  0.0),   # in your kid's hand
+ ("build",  iLet,       iLet + 4,   0.0),   # let your kid count it
+ ("pay",    iPay,       iPay + 2,   0.0),   # pay with it
+ ("snack",  iCC,        iCC + 2,    0.0),   # count the change
+ ("touch",  iTouch,     iTouch + 3, 0.0),   # touch it. count it.
+ ("cover",  iGet,       iGet + 5,   0.35),
+]
+bwin = []
+for name, a, b, tail in BROLL:
+    t0 = W[a][0]; t1 = (W[b + 1][0] if b + 1 < len(W) else W[b][1]) + tail
+    bwin.append((name, t0, t1))
+print('broll', [(n, round(t1-t0,2)) for n,t0,t1 in bwin])
+for n_, t0_, t1_ in bwin:
+    cd_ = float(subprocess.run(["ffprobe","-v","error","-show_entries","format=duration","-of","csv=p=0",f"{D}/cards/{n_}.mp4"],capture_output=True,text=True).stdout)
+    assert cd_ >= t1_ - t0_, f"card {n_} is {cd_:.2f}s but its window is {t1_-t0_:.2f}s"
+in_broll = lambda t: any(t0 <= t < t1 for _, t0, t1 in bwin)
+
+# ---------- 5. ASS ----------
+YEL = "&H0020D6F7"
+hdr = f"""[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 0
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: T1,Oswald SemiBold,74,{YEL},{YEL},&H00000000,&H80000000,0,0,0,0,100,100,0,0,1,4,2,5,60,60,0,1
+Style: T2,Oswald,118,{YEL},{YEL},&H00000000,&H80000000,1,0,0,0,100,100,1,0,1,5,3,5,60,60,0,1
+Style: T3,Playfair Display,112,{YEL},{YEL},&H00000000,&H80000000,0,1,0,0,100,100,0,0,1,5,3,5,60,60,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+"""
+def ts(t):
+    t = max(0, t); h = int(t // 3600); m_ = int(t % 3600 // 60); s = t % 60
+    return f"{h}:{m_:02d}:{s:05.2f}"
+def styled(words, style):
+    """words: list of display words; returns ASS text"""
+    if style == 1: return " ".join(words)
+    if style == 2: return " ".join(words)
+    if style == 3: return "{\\fnPlayfair Display\\b0\\i1}" + " ".join(words)
+ev = []
+wi = 0
+chunks = []
+for n, disp, style in CH:
+    a, b = wi, wi + n - 1; wi += n
+    chunks.append((a, b, disp, style))
+for ci, (a, b, disp, style) in enumerate(chunks):
+    if style == -1: continue
+    end = W[chunks[ci + 1][0]][0] if ci + 1 < len(chunks) else W[b][1] + 0.6
+    if ci + 1 < len(chunks) and chunks[ci + 1][3] == -1:
+        end = W[chunks[ci + 1][1]][1] + 0.3  # hold CTA title over the blank chunk
+    if end - W[a][0] < 0.25: end = W[a][0] + 0.25
+    # display words (split on | for stacked); reveal word-by-word over the chunk's script-word times
+    if style == 32:
+        top, bot = disp.split("|"); lines = [(top.split(), 3), (bot.split(), 2)]
+    else:
+        lines = [(disp.split(), style)]
+    dwords = [(w, li) for li, (ws, _) in enumerate(lines) for w in ws]
+    nd = len(dwords)
+    # map display-word k to a script-word time
+    times = [W[a + min(n - 1, round(k * (b - a) / max(nd - 1, 1)))][0] for k in range(nd)] if nd else []
+    if nd and (b - a + 1) != nd:
+        times = [W[a][0] + (W[b][0] - W[a][0]) * k / max(nd - 1, 1) for k in range(nd)]
+    ypos = 640 if in_broll(W[a][0] + 0.05) else 1130
+    cta = 'WORKBOOK' in disp
+    if cta: ypos = 250
+    for k in range(nd):
+        t0 = times[k]; t1 = times[k + 1] if k + 1 < nd else end
+        if t1 - t0 < 0.04: continue
+        shown = dwords[:k + 1]
+        parts = []
+        for li, (ws, st) in enumerate(lines):
+            vis = [w for w, l in shown if l == li]
+            if not vis: continue
+            stn = {1: "T1", 2: "T2", 3: "T3"}[st]
+            txt = " ".join(vis)
+            tag = {"T1": "{\\fnOswald SemiBold\\b0\\i0\\fs86}", "T2": "{\\fnOswald\\b1\\i0\\fs%d}" % (84 if cta else 118), "T3": "{\\fnPlayfair Display\\b0\\i1\\fs%d}" % (84 if cta else 112)}[stn]
+            parts.append(tag + txt)
+        base = {1: "T1", 2: "T2", 3: "T3", 32: "T2"}[style]
+        ev.append(f"Dialogue: 0,{ts(t0)},{ts(t1)},{base},,0,0,0,,{{\\pos(540,{ypos})}}" + "\\N".join(parts))
+open(f"{D}/caps.ass", "w").write(hdr + "\n".join(ev) + "\n")
+
+# ---------- 6. ffmpeg graph ----------
+fc = []
+for i, (s, e) in enumerate(segs):
+    z = i % 2 == 1  # alternate punch-in on every other cut
+    v = f"[0:v]trim={s:.3f}:{e:.3f},setpts=PTS-STARTPTS"
+    if z: v += ",scale=1210:-2,crop=1080:1920:65:60"
+    fc.append(v + f",setsar=1,fps=30,format=yuv420p[v{i}]")
+    fc.append(f"[0:a]atrim={s:.3f}:{e:.3f},asetpts=PTS-STARTPTS,afade=t=in:d=0.01,afade=t=out:st={max(0,e-s-0.015):.3f}:d=0.015[a{i}]")
+fc.append("".join(f"[v{i}][a{i}]" for i in range(len(segs))) + f"concat=n={len(segs)}:v=1:a=1[vb][ab]")
+inputs = ["-i", AV]
+last = "vb"
+for j, (name, t0, t1) in enumerate(bwin):
+    inputs += ["-itsoffset", f"{t0:.3f}", "-i", f"{D}/cards/{name}.mp4"]
+    fc.append(f"[{last}][{j+1}:v]overlay=0:0:enable='between(t,{t0:.3f},{t1:.3f})':eof_action=pass[o{j}]")
+    last = f"o{j}"
+fc.append(f"[{last}]ass={D}/caps.ass:fontsdir={FONTS}[vout]")
+# SFX: beep on first "tap", clink on "coins"
+iTap = sn.index("tap"); iCoin = iRC + 1
+sfx = [(f"{SFXDIR}/beep.mp3", W[iTap][0] + 0.05, 0.55), (f"{SFXDIR}/clink.mp3", W[iCoin][0], 0.6)]
+k0 = len(inputs) // 2 if False else None
+n_in = 1 + len(bwin)
+mix = ["[ab]highpass=f=70,acompressor=threshold=-20dB:ratio=2.5:attack=8:release=120,aresample=48000[voice]"]
+labels = ["[voice]"]
+for j, (path, t, vol) in enumerate(sfx):
+    inputs += ["-i", path]
+    mix.append(f"[{n_in + j}:a]aresample=48000,volume={vol},adelay={int(t*1000)}|{int(t*1000)}[s{j}]")
+    labels.append(f"[s{j}]")
+# faint room tone so pauses never drop to digital silence
+mix.append(f"anoisesrc=color=brown:amplitude=0.0025:sample_rate=48000:d={TOTAL:.2f}[rt]")
+labels.append("[rt]")
+mix.append("".join(labels) + f"amix=inputs={len(labels)}:normalize=0:duration=first,loudnorm=I=-14:TP=-1.5:LRA=9[aout]")
+fc += mix
+cmd = ["ffmpeg", "-v", "error", "-y"] + inputs + ["-filter_complex", ";".join(fc), "-map", "[vout]", "-map", "[aout]",
+       "-c:v", "libx264", "-preset", "medium", "-crf", "19", "-pix_fmt", "yuv420p", "-r", "30",
+       "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", OUT]
+open(f"{D}/cmd.txt", "w").write(" ".join(cmd))
+r = subprocess.run(cmd)
+print("ffmpeg exit", r.returncode, "->", OUT, f"{TOTAL:.1f}s")
