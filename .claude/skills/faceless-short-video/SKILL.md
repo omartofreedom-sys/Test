@@ -1,0 +1,53 @@
+---
+name: faceless-short-video
+description: Make a vertical short-form video (TikTok/Reels/Shorts) end to end without CapCut — AI presenter from HeyGen (one render), B-roll from the user's Google Drive and free Pexels clips, yellow word-by-word captions, jump cuts that never clip words, SFX and loudness — edited with ffmpeg/Python. Use when the user gives a script (Kid Wealth Wizards / money-education content or similar) and wants a finished video "like the reference", or asks to re-edit, re-cut, add B-roll, fix captions/audio, or find clips.
+---
+
+# Faceless short-video pipeline (HeyGen presenter + ffmpeg edit)
+
+Built and proven on the KWW "Ultimate Counting Money Workbook" video (v3, 59 s). Worked example: `reference/`.
+
+## Ground rules from the user (keep these)
+- **Minimize HeyGen spend.** No test renders. Build and dry-run everything else first, then render the presenter **once**. Re-edits must never need a re-render (only a new voice/script does). Ask before any render that costs credits unless the user said "you do it".
+- Presenter is **not the user**; male preferred. Current presenter: **"The Money Grandpa"** (fictional), HeyGen look/avatar id `55c29941b9e1ab28d54bf4f45a55b2c9` (photo avatar, ivy brick wall, coin jar = brand signature).
+- Voice the user approved: **Hershel** `08dd93144fd74effb732d209d030078c` on engine **ElevenLabs `eleven_v4`**, stability 0.5, speed 1. (HeyGen's own engine sounded "AI" to the user.)
+- Be skeptical and verify: transcribe the render and diff it against the script; check frames at every cut; measure loudness. Report what was checked.
+- Never use other creators' footage (e.g. `snaptik_*` files in Drive). Never invent statistics; put the source on screen.
+
+## Network hosts the environment needs
+`files.heygen.ai files2.heygen.ai resource2.heygen.ai` (HeyGen media), `drive.usercontent.google.com` (Drive files >10 MB), `www.pexels.com videos.pexels.com` (stock), `huggingface.co us.aws.cdn.hf.co` (Whisper models; set `HF_HUB_DISABLE_XET=1`). Add via update_environment only on a real block.
+**ffmpeg does not go through the proxy** — download with `curl -L` first, then process locally.
+
+## Pipeline
+1. **Script → beat sheet.** Split into lines; for each: caption chunks (tier T1/T2/T3), B-roll idea, SFX. Fact-check any number (primary source) and plan an on-screen source line.
+2. **Presenter render (once).** HeyGen `create_video_from_avatar`: avatarId above, exact script verbatim, `aspectRatio 9:16`, `resolution 1080p`, default engine (Avatar 6 Turbo ≈ 20 credits/min), `voiceSettings.engine_settings {engine_type: elevenlabs, model: eleven_v4, stability: 0.5}`, motionPrompt "Calm, warm grandfather… stays seated… occasional open-hand gesture". Poll `get_video` every ~30 s+ (never recreate to poll). Download `video_url` with curl.
+3. **Transcribe + verify words.** `python3 scripts/transcribe.py avatar.mp4 words.json` (faster-whisper base.en, word timestamps). Diff against the script; for any mismatch re-check that span with `scripts/verify_words.py avatar.mp4 <start> <dur> small.en` — base.en mishears (e.g. "Shoes"→"choose"); the larger model settles it.
+4. **Find footage.**
+   - *User's Drive first.* `search_files` with `mimeType contains 'video/'`. Files >10 MB can't come through the connector: check `get_file_permissions`; if `anyoneWithLink`, `curl -L "https://drive.usercontent.google.com/download?id=<ID>&export=download&confirm=t"`. Preview cheaply by grabbing 1 frame per file into a numbered contact sheet before downloading big files. Small pink-pen page clips (A-series) are only 576 px wide — fine on a card, slightly soft.
+   - *Free stock: Pexels* (free, commercial OK, no attribution; don't imply endorsement; don't show identifiable people in a negative/"bad parent" light → prefer hands-only shots or crop faces out). Search page: scrape `https://www.pexels.com/search/videos/<query>/?orientation=portrait` with Firecrawl `formats:["links"]`, take `/download/video/<id>/` links, `curl -L -A Mozilla/5.0` → redirects to a 1080×1920 mp4. Pixabay (commercial OK) and Mixkit **Free License** only (its "Restricted" clips are non-commercial) are backups.
+   - Show the user a numbered contact sheet of what was picked and why.
+5. **Cards.** `scripts/make_card.sh <src> cards/<name>.mp4 <start> <dur> [crop]` → 4:5 rounded card (875×1094, r=30) on black with slow push-in. Use crop `scale=1080:-2,crop=1080:1350:0:570` to keep a child's face out of frame. Stat card: `scripts/stat_card.py` then make_card. Make each card ≥ its on-screen time (+0.3 s).
+6. **Edit.** Fonts once: `scripts/setup_fonts.sh fonts/ttf`. SFX from HeyGen `search_audio_sounds` (type sound_effects): `sfx/beep.mp3` (card tap), `sfx/clink.mp3` (coins). Edit `scripts/build.py` sections 3 (caption chunks), 4 (B-roll plan) and the SFX list for the new script, then:
+   `WORK=$PWD SCRIPT=script.txt FONTS=fonts/ttf SFX=sfx python3 scripts/build.py avatar.mp4 words.json out.mp4`
+   Dry-run first on a stand-in (still image + fake word timings) to catch bugs before the real render exists.
+7. **QA before sending** (all cheap): frame strip at every B-roll/caption change; `ebur128` → ≈ -14 LUFS, peak ≤ -1 dBTP; confirm no cut removed audio louder than -40 dB vs speech; build.py asserts every card covers its window.
+
+## Style spec (from the reference video)
+- 1080×1920, 30 fps. Captions #F7D620 with black outline, built word by word. T1 = Oswald SemiBold 86 (sentence case), T2 = Oswald Bold 118 caps, T3 = Playfair Display Italic 112 caps (accent word, stacked over a T2 line as `"ACCENT|BIG LINE"`, style 32).
+- Talking head captions at y≈1130; over a card at y≈640 (top of card); CTA title above the card at y≈250, size 84 so it never covers the product.
+- Every other talking-head cut punches in to ~112%. Cards 0.6–2.5 s; never < 0.6 s (merge with the previous phrase instead).
+- Audio: highpass 70 Hz, gentle compression, faint brown-noise room tone (no dead digital silence), SFX at -5 dB-ish, `loudnorm I=-14 TP=-1.5`.
+
+## Lessons (bugs already hit — don't repeat)
+- **Words cut off** when jump cuts used Whisper word *end* times (they end early). build.py now cuts only inside real silence measured from audio energy (< speech-95th-pct − 38 dB, ≥ 0.25 s, keep 140 ms after / 70 ms before). Don't go back to timestamp-based cutting.
+- Zoom scale must start larger than the crop (880 vs 875) or ffmpeg errors; add `setsar=1` before concat.
+- A card shorter than its window ends early and exposes the presenter under a B-roll caption — asserted now.
+- Caption chunk word counts must sum to the script's token count (asserted); "twenty-five" is one token; Whisper writes numbers as digits (mapped in `NUM`).
+- Google Drive search returns at most the page size; check `nextPageToken`.
+- Drive files owned by another account with `anyoneWithLink: writer` — mention the edit-access risk to the user; don't change sharing yourself.
+
+## Files
+- `scripts/build.py` — the editor (alignment, silence-based cuts, ASS captions, cards, SFX, loudness).
+- `scripts/transcribe.py`, `scripts/verify_words.py` — faster-whisper (decodes via ffmpeg; PyAV breaks).
+- `scripts/make_card.sh`, `scripts/stat_card.py`, `scripts/setup_fonts.sh`.
+- `reference/kww-counting-money.md` — beat sheet, sources, clip IDs and decisions for the finished example; `reference/script-counting-money.txt`.
