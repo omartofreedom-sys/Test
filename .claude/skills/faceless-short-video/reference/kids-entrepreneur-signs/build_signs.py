@@ -1,0 +1,280 @@
+"""Edit a HeyGen talking-head render into a finished vertical short (captions, jump cuts, B-roll cards, SFX, loudness).
+usage:  WORK=<project dir> SCRIPT=<script.txt> python3 build.py avatar.mp4 words.json out.mp4
+  words.json = transcribe.py output for avatar.mp4
+  expects in WORK: cards/<name>.mp4 (make_card.sh), mask.png (make_card.sh creates it), fonts/ttf, sfx/
+PROJECT-SPECIFIC parts to edit per video: section 3 (caption chunks CH), section 4 (B-roll plan BROLL), SFX list in section 6.
+The current values are the worked example for the KWW "Counting Money Workbook" script (see reference/).
+"""
+import sys, json, re, difflib, subprocess, os
+# ---- paths (override with env vars) ----
+WORK = os.environ.get("WORK", os.getcwd())            # project working dir
+FONTS = os.environ.get("FONTS", f"{WORK}/fonts/ttf")  # Oswald-600/700 + PlayfairDisplay-Italic TTFs
+SFXDIR = os.environ.get("SFX", f"{WORK}/sfx")          # beep.mp3, clink.mp3 ...
+AV, WJ, OUT = sys.argv[1:4]
+D = WORK  # cards/, mask.png, caps.ass and cmd.txt live in the project dir
+
+# ---------- 1. align script words to whisper timings ----------
+script = open(os.environ.get("SCRIPT", f"{WORK}/script.txt")).read()
+stoks = re.findall(r"[A-Za-z0-9'’\-]+", script)
+norm = lambda t: re.sub(r"[^a-z0-9]", "", t.lower().replace("’", "'"))
+NUM = {"1": "one", "2": "two", "3": "three", "7": "seven", "8": "eight", "12": "twelve", "16": "sixteen", "25": "twentyfive", "4": "four"}
+ww = json.load(open(WJ))
+wn = [NUM.get(norm(w["w"]), norm(w["w"])) for w in ww]
+sn = [norm(t) for t in stoks]
+T = [None] * len(stoks)
+sm = difflib.SequenceMatcher(None, sn, wn, autojunk=False)
+for a, b, n in sm.get_matching_blocks():
+    for k in range(n):
+        T[a + k] = (ww[b + k]["s"], ww[b + k]["e"])
+# fill gaps by interpolation between known neighbours
+known = [i for i, t in enumerate(T) if t]
+for i in range(len(T)):
+    if T[i] is None:
+        p = max([k for k in known if k < i], default=None)
+        q = min([k for k in known if k > i], default=None)
+        s0 = T[p][1] if p is not None else 0.0
+        e0 = T[q][0] if q is not None else s0 + 0.4
+        cnt = (q if q is not None else i + 1) - (p if p is not None else -1) - 1
+        pos = i - (p if p is not None else -1) - 1
+        step = (e0 - s0) / max(cnt, 1)
+        T[i] = (s0 + step * pos, s0 + step * (pos + 1))
+print("aligned", len(known), "/", len(stoks), "script words")
+
+# ---------- 2. jump cuts: cut only inside real silence (audio energy), never inside a word ----------
+import numpy as np
+dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", AV], capture_output=True, text=True).stdout)
+pcm = np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-i", AV, "-ac", "1", "-ar", "16000", "-f", "s16le", "-"], capture_output=True).stdout, np.int16).astype(np.float32)
+HOP = 160  # 10 ms
+fr = pcm[: len(pcm) // HOP * HOP].reshape(-1, HOP)
+db = 20 * np.log10(np.sqrt((fr ** 2).mean(1)) + 1e-6)
+ref = np.percentile(db, 95)
+quiet = db < ref - 38            # 38 dB under loud speech = silence
+MIN_SIL, TAIL, HEAD = 0.25, 0.14, 0.07   # keep 140 ms after a word, 70 ms before the next
+sil = []; i = 0; n = len(quiet)
+while i < n:
+    if quiet[i]:
+        j = i
+        while j < n and quiet[j]: j += 1
+        sil.append((i * 0.01, j * 0.01)); i = j
+    else:
+        i += 1
+cuts = [(s0 + TAIL, e0 - HEAD) for s0, e0 in sil if e0 - s0 >= MIN_SIL and s0 > 0.05]
+# leading silence: cut up to HEAD before first speech; trailing: keep 0.5 s
+segs = []; cur = 0.0
+first_sp = next((k * 0.01 for k in range(n) if not quiet[k]), 0.0)
+cur = max(0.0, first_sp - HEAD)
+for c0, c1 in cuts:
+    if c0 <= cur: continue
+    if c1 >= dur - 0.3: break
+    segs.append([cur, c0]); cur = c1
+last_sp = max((k * 0.01 for k in range(n) if not quiet[k]), default=dur)
+segs.append([cur, min(dur, last_sp + 0.5)])
+segs = [x for x in segs if x[1] - x[0] > 0.05]
+offs, acc = [], 0.0
+for s, e in segs:
+    offs.append(acc); acc += e - s
+TOTAL = acc
+def remap(t):
+    for (s, e), o in zip(segs, offs):
+        if t <= e:
+            return o + max(0.0, t - s)
+    return TOTAL
+W = [(remap(s), remap(e)) for s, e in T]
+if os.environ.get("DUMPW"): json.dump(W, open(os.environ["DUMPW"], "w")); sys.exit(0)
+print(f"{len(segs)} segments, {dur:.1f}s -> {TOTAL:.1f}s")
+
+# ---------- 3. caption chunks (from edit sheet) ----------
+# each: (number of script words, display text, style)  style: 1 small, 2 big caps, 3 italic accent, 32 = accent over big
+CH = [
+ (3,"your kid might",1),(4,"BE A FUTURE|ENTREPRENEUR",32),(4,"HERE ARE THE SIGNS",2),
+ (2,"always asking",1),(4,"HOW MUCH THINGS COST",2),
+ (2,"SELLING SNACKS",2),(4,"or drawings to friends",1),
+ (3,"trying to make",1),(4,"A DEAL FOR EVERYTHING",2),
+ (4,"saying they want to",1),(3,"BE A YOUTUBER",2),(4,"OR THEIR OWN BOSS",2),
+ (2,"WEALTHY PARENTS",2),(3,"see these signs",1),(2,"and don't",1),(3,"BRUSH THEM OFF",2),
+ (3,"because that curiosity",1),(3,"can grow into",1),(3,"A REAL|SKILL",32),
+ (3,"OR FADE AWAY",3),(4,"if nobody guides it",1),
+ (3,"so how should",1),(3,"PARENTS GUIDE IT?",2),
+ (3,"give your kid",1),(5,"A REAL PLACE TO START",2),(3,"before middle school",1),
+ (3,"STEP BY STEP",2),(5,"kids ages 8 to 12",1),
+ (6,"learn how to come up with",1),(3,"A BUSINESS IDEA",2),
+ (3,"how to set",1),(3,"A FAIR PRICE",2),
+ (3,"how to talk",1),(2,"TO CUSTOMERS",2),
+ (3,"how to track",1),(4,"EVERY DOLLAR THEY MAKE",2),
+ (3,"your kid learns",1),(4,"that money isn't just",1),(4,"SOMETHING YOU ASK FOR",2),
+ (2,"it's something",1),(3,"YOU CAN|CREATE",32),
+ (4,"that's a lesson that",1),(5,"STAYS WITH THEM FOR LIFE",2),
+ (3,"that's exactly what",1),(5,"THE ULTIMATE|KIDS ENTREPRENEUR WORKBOOK",32),(2,"is for",1),
+ (4,"be the parent who",1),(3,"SEES IT EARLY",2),
+]
+CH = [c for c in CH if c[0] > 0]
+assert sum(c[0] for c in CH) == len(stoks), (sum(c[0] for c in CH), len(stoks))
+
+# ---------- 4. B-roll plan: (card, first script word idx, last word idx, extra tail s) ----------
+def find(seq, start=0):
+    seq = [norm(x) for x in seq.split()]
+    for i in range(start, len(sn)):
+        if sn[i:i + len(seq)] == seq: return i
+    raise ValueError(seq)
+iCost = find("always asking how much"); iSnack = find("selling snacks"); iDraw = find("or drawings to friends")
+iDeal = find("trying to make a deal"); iTube = find("saying they want to be")
+iGrow = find("because that curiosity"); iStep = find("step by step")
+iLearn = find("learn how to come up with"); iMake = find("every dollar they make")
+iWhy = find("that's exactly what")
+BROLL = [
+ ("price",  iCost,  iCost + 5,  0.0),   # always asking how much things cost
+ ("snacks", iSnack, iSnack + 1, 0.0),   # selling snacks
+ ("draw",   iDraw,  iDraw + 3,  0.0),   # or drawings to friends
+ ("deal",   iDeal,  iDeal + 6,  0.0),   # trying to make a deal for everything
+ ("tube",   iTube,  iTube + 10, 0.0),   # saying they want to be a YouTuber... or their own boss
+ ("grow",   iGrow,  iGrow + 8,  0.0),   # because that curiosity can grow into a real skill
+ ("pages",  iStep,  iStep + 7,  0.0),   # step by step, kids ages eight to twelve
+ ("checklist", iLearn, iMake + 3, 0.0), # learn how to ... every dollar they make (rows tick)
+ ("cover",  iWhy,   iWhy + 7,   0.0),   # that's exactly what The Ultimate Kids Entrepreneur Workbook is for
+]
+bwin = []
+for name, a, b, tail in BROLL:
+    t0 = W[a][0]; t1 = (W[b + 1][0] if b + 1 < len(W) else W[b][1]) + tail
+    bwin.append((name, t0, t1))
+# a card tail that runs <0.4 s into the next caption chunk would leave that caption at
+# card height over the presenter's face -> end the card exactly where that chunk starts
+_cs = []; _wi = 0
+for n_, _, _ in CH: _cs.append(W[_wi][0]); _wi += n_
+for k, (name, t0, t1) in enumerate(bwin):
+    hit = [c for c in _cs if t1 - 0.4 < c < t1 and c > t0 + 0.3]
+    if hit: bwin[k] = (name, t0, min(hit))
+print('broll', [(n, round(t1-t0,2)) for n,t0,t1 in bwin])
+for n_, t0_, t1_ in bwin:
+    cd_ = float(subprocess.run(["ffprobe","-v","error","-show_entries","format=duration","-of","csv=p=0",f"{D}/cards/{n_}.mp4"],capture_output=True,text=True).stdout)
+    assert cd_ >= t1_ - t0_, f"card {n_} is {cd_:.2f}s but its window is {t1_-t0_:.2f}s"
+in_broll = lambda t: any(t0 <= t < t1 for _, t0, t1 in bwin)
+
+# ---------- 5. ASS ----------
+YEL = "&H0020D6F7"
+hdr = f"""[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 0
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: T1,Oswald SemiBold,74,{YEL},{YEL},&H00000000,&H80000000,0,0,0,0,100,100,0,0,1,4,2,5,60,60,0,1
+Style: T2,Oswald,118,{YEL},{YEL},&H00000000,&H80000000,1,0,0,0,100,100,1,0,1,5,3,5,60,60,0,1
+Style: T3,Playfair Display,112,{YEL},{YEL},&H00000000,&H80000000,0,1,0,0,100,100,0,0,1,5,3,5,60,60,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+"""
+def ts(t):
+    t = max(0, t); h = int(t // 3600); m_ = int(t % 3600 // 60); s = t % 60
+    return f"{h}:{m_:02d}:{s:05.2f}"
+def styled(words, style):
+    """words: list of display words; returns ASS text"""
+    if style == 1: return " ".join(words)
+    if style == 2: return " ".join(words)
+    if style == 3: return "{\\fnPlayfair Display\\b0\\i1}" + " ".join(words)
+from PIL import ImageFont
+# libass \\fs is line height, not em size: rendered width = PIL width * factor (measured)
+_FN = {1: ("Oswald-600.ttf", 86, 0.60), 2: ("Oswald-700.ttf", 118, 0.60), 3: ("PlayfairDisplay-Italic.ttf", 112, 0.72)}
+SAFE_W = 840   # px; keeps text clear of TikTok's right-hand icon rail (~x 960+)
+def est_w(words, st, cta=False):
+    fn, fs, k = _FN[st]
+    if cta and st in (2, 3): fs = 84
+    return ImageFont.truetype(f"{FONTS}/{fn}", fs).getlength(" ".join(words)) * k + 10
+def fit_lines(lines, cta=False):
+    out = []
+    for ws, st in lines:
+        if len(ws) > 1 and est_w(ws, st, cta) > SAFE_W:
+            cut = min(range(1, len(ws)), key=lambda i: max(est_w(ws[:i], st, cta), est_w(ws[i:], st, cta)))
+            out += [(ws[:cut], st), (ws[cut:], st)]
+        else:
+            out.append((ws, st))
+    return out
+ev = []
+wi = 0
+chunks = []
+for n, disp, style in CH:
+    a, b = wi, wi + n - 1; wi += n
+    chunks.append((a, b, disp, style))
+for ci, (a, b, disp, style) in enumerate(chunks):
+    if style == -1: continue
+    end = W[chunks[ci + 1][0]][0] if ci + 1 < len(chunks) else W[b][1] + 0.6
+    if ci + 1 < len(chunks) and chunks[ci + 1][3] == -1:
+        end = W[chunks[ci + 1][1]][1] + 0.3  # hold CTA title over the blank chunk
+    if end - W[a][0] < 0.25: end = W[a][0] + 0.25
+    # display words (split on | for stacked); reveal word-by-word over the chunk's script-word times
+    if style == 32:
+        top, bot = disp.split("|"); lines = [(top.split(), 3), (bot.split(), 2)]
+    else:
+        lines = [(disp.split(), style)]
+    cta = 'WORKBOOK' in disp
+    lines = fit_lines(lines, cta)
+    dwords = [(w, li) for li, (ws, _) in enumerate(lines) for w in ws]
+    nd = len(dwords)
+    # map display-word k to a script-word time
+    times = [W[a + min(n - 1, round(k * (b - a) / max(nd - 1, 1)))][0] for k in range(nd)] if nd else []
+    if nd and (b - a + 1) != nd:
+        times = [W[a][0] + (W[b][0] - W[a][0]) * k / max(nd - 1, 1) for k in range(nd)]
+    ypos = 640 if in_broll(W[a][0] + 0.05) else 1130
+    cta = 'WORKBOOK' in disp
+    if cta: ypos = 300
+    for k in range(nd):
+        t0 = times[k]; t1 = times[k + 1] if k + 1 < nd else end
+        if t1 - t0 < 0.04: continue
+        shown = dwords[:k + 1]
+        parts = []
+        for li, (ws, st) in enumerate(lines):
+            vis = [w for w, l in shown if l == li]
+            if not vis: continue
+            stn = {1: "T1", 2: "T2", 3: "T3"}[st]
+            txt = " ".join(vis)
+            tag = {"T1": "{\\fnOswald SemiBold\\b0\\i0\\fs86}", "T2": "{\\fnOswald\\b1\\i0\\fs%d}" % (84 if cta else 118), "T3": "{\\fnPlayfair Display\\b0\\i1\\fs%d}" % (84 if cta else 112)}[stn]
+            parts.append(tag + txt)
+        base = {1: "T1", 2: "T2", 3: "T3", 32: "T2"}[style]
+        edges = sorted({t0, t1} | {e for _, w0, w1 in bwin for e in (w0, w1) if t0 < e < t1})
+        for u0, u1 in zip(edges, edges[1:]):
+            y = 300 if cta else (640 if in_broll((u0 + u1) / 2) else 1130)
+            if u1 - u0 < 0.3 and len(edges) > 2: print(f"WARN caption piece {u0:.2f}-{u1:.2f}s flips position: {disp}")
+            ev.append(f"Dialogue: 0,{ts(u0)},{ts(u1)},{base},,0,0,0,,{{\\pos(540,{y})}}" + "\\N".join(parts))
+open(f"{D}/caps.ass", "w").write(hdr + "\n".join(ev) + "\n")
+
+# ---------- 6. ffmpeg graph ----------
+fc = []
+for i, (s, e) in enumerate(segs):
+    z = i % 2 == 1  # alternate punch-in on every other cut
+    v = f"[0:v]trim={s:.3f}:{e:.3f},setpts=PTS-STARTPTS"
+    if z: v += ",scale=1210:-2,crop=1080:1920:65:60"
+    fc.append(v + f",setsar=1,fps=25,format=yuv420p[v{i}]")
+    fc.append(f"[0:a]atrim={s:.3f}:{e:.3f},asetpts=PTS-STARTPTS,afade=t=in:d=0.01,afade=t=out:st={max(0,e-s-0.015):.3f}:d=0.015[a{i}]")
+fc.append("".join(f"[v{i}][a{i}]" for i in range(len(segs))) + f"concat=n={len(segs)}:v=1:a=1[vb][ab]")
+inputs = ["-i", AV]
+last = "vb"
+for j, (name, t0, t1) in enumerate(bwin):
+    inputs += ["-itsoffset", f"{t0:.3f}", "-i", f"{D}/cards/{name}.mp4"]
+    fc.append(f"[{last}][{j+1}:v]overlay=0:0:enable='between(t,{t0:.3f},{t1:.3f})':eof_action=pass[o{j}]")
+    last = f"o{j}"
+fc.append(f"[{last}]ass={D}/caps.ass:fontsdir={FONTS}[vout]")
+# SFX: register on "how much things cost", soft beep as each checklist row ticks, clink on "every dollar"
+iTick = [find("a business idea"), find("how to set a fair"), find("how to talk to customers"), find("how to track every dollar")]
+sfx = [(f"{SFXDIR}/register.mp3", W[iCost + 2][0], 0.4)] + [(f"{SFXDIR}/beep.mp3", W[i][0], 0.35) for i in iTick] \
+      + [(f"{SFXDIR}/clink.mp3", W[iMake][0], 0.45)]
+k0 = len(inputs) // 2 if False else None
+n_in = 1 + len(bwin)
+mix = ["[ab]highpass=f=70,acompressor=threshold=-20dB:ratio=2.5:attack=8:release=120,aresample=48000[voice]"]
+labels = ["[voice]"]
+for j, (path, t, vol) in enumerate(sfx):
+    inputs += ["-i", path]
+    mix.append(f"[{n_in + j}:a]aresample=48000,volume={vol},adelay={int(t*1000)}|{int(t*1000)}[s{j}]")
+    labels.append(f"[s{j}]")
+# faint room tone so pauses never drop to digital silence
+mix.append(f"anoisesrc=color=brown:amplitude=0.0025:sample_rate=48000:d={TOTAL:.2f}[rt]")
+labels.append("[rt]")
+mix.append("".join(labels) + f"amix=inputs={len(labels)}:normalize=0:duration=first,loudnorm=I=-14:TP=-1.5:LRA=9[aout]")
+fc += mix
+cmd = ["ffmpeg", "-v", "error", "-y"] + inputs + ["-filter_complex", ";".join(fc), "-map", "[vout]", "-map", "[aout]",
+       "-c:v", "libx264", "-preset", "medium", "-crf", "19", "-pix_fmt", "yuv420p", "-r", "25",
+       "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", OUT]
+open(f"{D}/cmd.txt", "w").write(" ".join(cmd))
+r = subprocess.run(cmd)
+print("ffmpeg exit", r.returncode, "->", OUT, f"{TOTAL:.1f}s")

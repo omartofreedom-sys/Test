@@ -17,7 +17,8 @@ F = o.fonts.rstrip("/") + "/"; W, H = 1080, 1350; Y = "#F7D620"; G = "#3A3E4C"; 
 hdr = ImageFont.truetype(F + "Oswald-600.ttf", 44); small = ImageFont.truetype(F + "Oswald-600.ttf", 44)
 big = ImageFont.truetype(F + "Oswald-700.ttf", 78)
 rows = [r.split("|") for r in o.rows]; n = len(rows)
-top, bot = 690, 1230; step = (bot - top) / max(1, n - 1) if n > 1 else 0
+top, bot = 650, 1140  # bottom row must clear the 5% push-in crop of make_card
+step = (bot - top) / max(1, n - 1) if n > 1 else 0
 ys = [int(top + step * i) for i in range(n)]
 def draw(state):
     c = Image.new("RGB", (W, H), BG); d = ImageDraw.Draw(c)
