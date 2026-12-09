@@ -70,14 +70,15 @@ Built and proven on the KWW "Ultimate Counting Money Workbook" video (v3, 59 s).
 
 ## Post notes (every video)
 - Each post's day folder in "01 Posting Queue" gets two files: the THUMBNAIL (hook) and a Google Doc named `Post NN - <Title> - POST NOTES`. Create the Doc with Drive `create_file`, `contentMimeType: text/plain`; it converts to a Doc.
-- **The Doc contains:**
-  - a TikTok caption: the hook as the first line, 2–3 short lines, "link in bio" CTA, and 5–6 hashtags;
-  - an Instagram Reels caption: longer, with bullet beats and the stat with its source, 6–8 hashtags;
-  - a YouTube Shorts title and description;
-  - a posting checklist: upload the master, set the cover, add Commercial Music Library music at about 10–15%, **turn on the AI-generated content label** (the avatar is realistic AI; TikTok, Instagram and YouTube require a label), check the link in bio, then move to 03 Published and record post links;
-  - the source for every fact claimed.
+- **Keep the Doc short (about 150-200 words): concise captions written to get comments** (user rule, Dec 9 2026). It contains only:
+  - TikTok: the hook word for word as line 1, one or two open questions parents want to answer ("Which one sounds like your kid? What's the best deal they've ever pitched you?"), the book plus "Link in bio", and 5-6 hashtags;
+  - Instagram Reels: the hook, one line of beats, one open question, the book plus "Link in bio", and 6-7 hashtags;
+  - YouTube Shorts: a title, and a one-line description that ends with a question;
+  - a pinned comment the account posts and pins right after publishing (an open question);
+  - one line: "Before posting: set the thumbnail as the cover and turn on the AI-generated content label." The label is required for the realistic AI presenter.
+- **Questions, not comment bait.** Meta's guidelines treat "comment baiting" (asking people to comment with a specific word, number, phrase or emoji, e.g. "comment 1 or 2") as engagement bait and show those posts less (facebook.com/business/help/259911614709806). Ask real open questions instead. If a caption states a fact, the fact needs its source; avoid facts in captions instead. Leave out checklists, claims notes and refund notes: tell the user those in chat.
 - **No emojis in text sent through the Drive connector.** 4-byte characters come out garbled (💵 became "ðµ"); —, • and ━ are fine. Tell the user to add emojis in the app. Always read the Doc back with `read_file_content` to check it.
-- Worked example: `reference/kww-counting-money.md` → Post notes.
+- Worked example (current format): `reference/post-notes-example.txt` (Signs video, Dec 10 2026).
 
 ## Files
 - `scripts/build.py` — the editor (alignment, silence-based cuts, ASS captions, cards, SFX, loudness).
@@ -86,6 +87,7 @@ Built and proven on the KWW "Ultimate Counting Money Workbook" video (v3, 59 s).
 - `scripts/make_cover.py` — cover/thumbnail in caption style + safe-zone QA overlay.
 - `scripts/widthcheck.py` — renders every caption with libass and reports true widths (QA after each build).
 - `scripts/checklist_card.py` — rows tick on in sync with the voice (e.g. the workbook's skills list); `scripts/click_intro.py` — "click-click-click" cold open: 3 snapshot flashes with camera-shutter clicks before the first word (user's preferred hook opener from 9 Dec 2026).
+- `reference/post-notes-example.txt` — current POST NOTES format (short captions written to get comments).
 - `reference/kww-kids-entrepreneur-signs.md` — worked example 3 (click intro, checklist card, HeyGen-outage handling).
 - `scripts/ladder_card.py` — timed "as a kid → as an adult" graphic card; `scripts/splice_hook.sh` — replace one line of a render without re-rendering.
 - `reference/kww-counting-money.md` — beat sheet, sources, clip IDs and decisions for the finished example; `reference/script-counting-money.txt`.

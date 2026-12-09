@@ -65,7 +65,7 @@ HeyGen search_audio_sounds: "Click and Beep" `301b0b85c4407fa3` on "tap" (vol 0.
 - On TikTok, set it at posting with "Select cover" → upload.
 
 ## Post notes
-- Google Doc `Post 01 - Counting Money Workbook - POST NOTES` `1H_PN80FM95jwNvej72oH22n4XBi0N0-hsdHmDYvVVms` (v5; it replaced `1xgpmp…`, which had the flagged hook and was trashed), in today's folder. It holds captions and hashtags for TikTok, IG and Shorts, plus the checklist.
+- Google Doc `Post 01 - Counting Money Workbook - POST NOTES` `1H_PN80FM95jwNvej72oH22n4XBi0N0-hsdHmDYvVVms` (v5; it replaced `1xgpmp…`, which had the flagged hook and was trashed), in today's folder. It holds captions and hashtags for TikTok, IG and Shorts, plus the checklist. (Old long format: from Dec 10 2026, post notes are short captions written to get comments; see SKILL.md and `post-notes-example.txt`.)
 - TikTok hashtags: #financialliteracy #kidsandmoney #parentingtips #moneyhabits #homeschool #kidwealthwizards. IG adds #momlife #teachingkids.
 
 ## Music
