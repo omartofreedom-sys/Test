@@ -41,4 +41,4 @@ Render: 60.4 s raw → 54.8 s edited + 0.9 s click intro = 55.9 s. All 161 words
 
 ## Drive
 - 01 Posting Queue / "2026-12-10 Thu - 1 Post": THUMBNAIL and POST NOTES Doc. The user uploads the 36 MB master.
-- KWW Finished Videos: HEVC reference copy, 900 kbps video / 96 kbps audio, 7.0 MB.
+- KWW Finished Videos (the user's reference folder) gets three files per video, named `REFERENCE - KWW <Video> - v1 FINAL 1080p HEVC.mp4` (two-pass libx265, 900 kbps video / 96 kbps audio, 7.0 MB), `... - v1 FINAL 720p backup.mp4` (two-pass libx264 720x1280, 820 kbps / 96 kbps AAC, 6.4 MB) and `... - THUMBNAIL (hook) 1080x1920.jpg`. Add a line for the video to the folder description.
