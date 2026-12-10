@@ -27,7 +27,7 @@ Built and proven on the KWW "Ultimate Counting Money Workbook" video (v3, 59 s).
    - *User's Drive first.* `search_files` with `mimeType contains 'video/'`. Files >10 MB can't come through the connector: check `get_file_permissions`; if `anyoneWithLink`, `curl -L "https://drive.usercontent.google.com/download?id=<ID>&export=download&confirm=t"`. Preview cheaply by grabbing 1 frame per file into a numbered contact sheet before downloading big files. Small pink-pen page clips (A-series) are only 576 px wide — fine on a card, slightly soft.
    - *Free stock: Pexels* (free, commercial OK, no attribution; don't imply endorsement; don't show identifiable people in a negative/"bad parent" light → prefer hands-only shots or crop faces out). Search page: scrape `https://www.pexels.com/search/videos/<query>/?orientation=portrait` with Firecrawl `formats:["links"]`, take `/download/video/<id>/` links, `curl -L -A Mozilla/5.0` → redirects to a 1080×1920 mp4. Pixabay (commercial OK) and Mixkit **Free License** only (its "Restricted" clips are non-commercial) are backups.
    - Show the user a numbered contact sheet of what was picked and why.
-5. **Cards.** `scripts/make_card.sh <src> cards/<name>.mp4 <start> <dur> [crop]` → 4:5 rounded card (875×1094, r=30) on black with slow push-in. Use crop `scale=1080:-2,crop=1080:1350:0:570` to keep a child's face out of frame. Stat card: `scripts/stat_card.py` then make_card. Make each card ≥ its on-screen time (+0.3 s).
+5. **Cards.** `scripts/make_card.sh <src> cards/<name>.mp4 <start> <dur> [crop]` → 4:5 rounded card (875×1094, r=30) on black with slow push-in. Use crop `scale=1080:-2,crop=1080:1350:0:570` to keep a child's face out of frame. Stat card: `scripts/stat_card.py` then make_card (`--big "47%"` shows the exact number when the stat isn't a clean "1 in N"). Make each card ≥ its on-screen time (+0.3 s).
 6. **Edit.** Fonts once: `scripts/setup_fonts.sh fonts/ttf`. SFX from HeyGen `search_audio_sounds` (type sound_effects): `sfx/beep.mp3` (card tap), `sfx/clink.mp3` (coins). Edit `scripts/build.py` sections 3 (caption chunks), 4 (B-roll plan) and the SFX list for the new script, then:
    `WORK=$PWD SCRIPT=script.txt FONTS=fonts/ttf SFX=sfx python3 scripts/build.py avatar.mp4 words.json out.mp4`
    Dry-run first on a stand-in (still image + fake word timings) to catch bugs before the real render exists.
@@ -52,6 +52,8 @@ Built and proven on the KWW "Ultimate Counting Money Workbook" video (v3, 59 s).
 - **Words cut off** when jump cuts used Whisper word *end* times (they end early). build.py now cuts only inside real silence measured from audio energy (< speech-95th-pct − 38 dB, ≥ 0.25 s, keep 140 ms after / 70 ms before). Don't go back to timestamp-based cutting.
 - Zoom scale must start larger than the crop (880 vs 875) or ffmpeg errors; add `setsar=1` before concat.
 - A card shorter than its window ends early and exposes the presenter under a B-roll caption — asserted now.
+- BROLL spans are script-token indices: count the words of the line ("do we have enough to buy this" = 7, so +6). A card in the `broll` printout that is much shorter than its line means a miscount.
+- Whisper writes "five dollars" as one token, "$5", so the diff shows "dollars" missing. Confirm with verify_words.py rather than re-rendering.
 - Caption chunk word counts must sum to the script's token count (asserted); "twenty-five" is one token; Whisper writes numbers as digits (mapped in `NUM`).
 - Google Drive search returns at most the page size; check `nextPageToken`.
 - Drive files owned by another account with `anyoneWithLink: writer` — mention the edit-access risk to the user; don't change sharing yourself.
@@ -88,6 +90,7 @@ Built and proven on the KWW "Ultimate Counting Money Workbook" video (v3, 59 s).
 - `scripts/widthcheck.py` — renders every caption with libass and reports true widths (QA after each build).
 - `scripts/checklist_card.py` — rows tick on in sync with the voice (e.g. the workbook's skills list); `scripts/click_intro.py` — "click-click-click" cold open: 3 snapshot flashes with camera-shutter clicks before the first word (user's preferred hook opener from 9 Dec 2026).
 - `reference/post-notes-example.txt` — current POST NOTES format (short captions written to get comments).
+- `reference/kww-money-words.md` — worked example 4 (Counting Money "Money Words": stat card with `--big "47%"`, mantra checklist, token-count and `$5` lessons); build file `reference/money-words/build_words.py`.
 - `reference/kww-kids-entrepreneur-signs.md` — worked example 3 (click intro, checklist card, HeyGen-outage handling).
 - `scripts/ladder_card.py` — timed "as a kid → as an adult" graphic card; `scripts/splice_hook.sh` — replace one line of a render without re-rendering.
 - `reference/kww-counting-money.md` — beat sheet, sources, clip IDs and decisions for the finished example; `reference/script-counting-money.txt`.
