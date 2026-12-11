@@ -151,7 +151,8 @@ for n_, t0_, t1_ in bwin:
 in_broll = lambda t: any(t0 <= t < t1 for _, t0, t1 in bwin)
 
 # ---------- 5. ASS ----------
-YEL = "&H0020D6F7"
+# caption colour, ASS &HAABBGGRR: yellow #F7D620 (Money Grandpa) by default; CAPCOL=white for the Money Auntie
+YEL = {"yellow": "&H0020D6F7", "white": "&H00FFFFFF"}.get(os.environ.get("CAPCOL", "yellow"), os.environ.get("CAPCOL", "&H0020D6F7"))
 hdr = f"""[Script Info]
 ScriptType: v4.00+
 PlayResX: 1080
