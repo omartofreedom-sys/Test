@@ -44,8 +44,20 @@ Built and proven on the KWW "Ultimate Counting Money Workbook" video (v3, 59 s).
 - Audio: highpass 70 Hz, gentle compression, faint brown-noise room tone (no dead digital silence), SFX at -5 dB-ish, `loudnorm I=-14 TP=-1.5`.
 
 ## Open (intro) — the house style since 11 Dec 2026
-The user asked to combine the click intro with the open from two style references: other creators' TikToks, kept in Drive under "KWW Finished Videos" in the subfolder "STYLE REFERENCES - other creators (study only, never post)", id `1o9Dz46cTsf_Hsd2sVcQWlrAKvMiEKSDh`. They are for study only; never cut them into a video.
-1. **Click-click-click** (`click_intro.py`, 3 × 0.3 s snapshots with shutter clicks; about 0.92 s).
+**MIX UP THE OPEN, never the same start on back-to-back posts (user rule, 11 Dec 2026: "all the videos should not have the shutter camera start… just mix it up").** Rotate between:
+- **A.** Shutter clicks + whip push-in (`click_intro.py` joined before a `WHIP` build).
+- **B.** Whip push-in only (wide shot on word 1, whoosh zoom on word 2).
+- **C.** Shutter clicks, no whip.
+- **D.** A plain cold open straight into the hook.
+
+Before choosing, check which open the previous post in "01 Posting Queue" uses (it's in each day folder's description), and write the open into the folder description. A no-shutter master is just build.py's output re-muxed (`-c:v copy`, audio `-ar 48000 -b:a 192k`). Don't re-encode the video.
+Queue on 11 Dec 2026:
+- Dec 10 Signs: C.
+- Dec 11 Money Words v3: B.
+- Dec 12 Auntie v1: A.
+- Dec 14 Grandpa v2: B.
+The whip open comes from two style references: other creators' TikToks, kept in Drive under "KWW Finished Videos" in the subfolder "STYLE REFERENCES - other creators (study only, never post)", id `1o9Dz46cTsf_Hsd2sVcQWlrAKvMiEKSDh`. They are for study only; never cut them into a video.
+1. **Click-click-click** (optional, rotate it; see above): `click_intro.py`, 3 × 0.3 s snapshots with shutter clicks, about 0.92 s.
 2. **Wide shot** of Grandpa on the first hook word (the plain 1080×1920 HeyGen frame is already a full-body wide shot), with the first caption word on screen.
 3. **Whip push-in.** A fast zoom-blur to a medium shot as the second word starts, plus a whoosh. Run `WHIP=0.24,0.20,1.40,200 python3 scripts/build.py ...`: the zoom starts at 0.24 s, lasts 0.20 s, ends at 1.4× with source row 200 at the top, and holds until the first jump cut. The whoosh is HeyGen SFX "Fast Whoosh" `5ae247cc40f79d97` (0.29 s, peak 0.11 s) saved as `sfx/whoosh.mp3` at vol 0.4. Set `tw` so the zoom lands on word 2: `W[1][0]` from `DUMPW` (`tw ≈ W[1][0] - 0.2`).
 4. The first jump cut then zooms *out* to the normal 112% punch-in, which reads like the reference's angle change.
@@ -101,7 +113,7 @@ The user asked to combine the click intro with the open from two style reference
 - `scripts/make_card.sh`, `scripts/stat_card.py`, `scripts/setup_fonts.sh`.
 - `scripts/make_cover.py` — cover/thumbnail in caption style + safe-zone QA overlay.
 - `scripts/widthcheck.py` — renders every caption with libass and reports true widths (QA after each build).
-- `scripts/checklist_card.py` — rows tick on in sync with the voice (e.g. the workbook's skills list); `scripts/click_intro.py` — "click-click-click" cold open: 3 snapshot flashes with camera-shutter clicks before the first word (user's preferred hook opener from 9 Dec 2026).
+- `scripts/checklist_card.py` — rows tick on in sync with the voice (e.g. the workbook's skills list); `scripts/click_intro.py`: the "click-click-click" shutter cold open. Use it on some videos only, rotating opens so consecutive posts never start the same way.
 - `reference/post-notes-example.txt` — current POST NOTES format (short captions written to get comments).
 - `reference/kww-money-words.md` — worked example 4 (Counting Money "Money Words": stat card with `--big "47%"`, mantra checklist, token-count and `$5` lessons); build file `reference/money-words/build_words.py`.
 - `reference/kww-kids-entrepreneur-signs.md` — worked example 3 (click intro, checklist card, HeyGen-outage handling).

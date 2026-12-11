@@ -35,7 +35,7 @@ One script, two videos: the Auntie (look 2, white text) and the Grandpa (yellow)
 - **Renders.** Auntie `225ec0ccccca520755bc7f9f9143026e` (57.6 s). Grandpa `4d08114d12c5b62966432d0c7cb63f71` (53.0 s, Hershel on eleven_v4). Both scored 146/146 words. base.en heard "That's someone" in the Grandpa render, but small.en confirmed "That someone".
 - **Auntie settings.** `CAPCOL=white CAPY=1420`. Her captions sit over her hands and the walnut desk rather than the cream blazer. Her face is about row 700 and her hands about 1425. `WHIP=0.40,0.20,1.40,330` goes wide on "EVERY WEALTHY" and lands on "FAMILY".
 - **Grandpa settings.** Default yellow, CAPY 1130, `WHIP=0.36,0.20,1.40,200`.
-- **Open.** `click_intro.py intro.mp4 --sfx sfx/shutter_one.wav --shots pex/6700011.mp4@8 pex/7102423.mp4@6 ../clips/ent_12.mov@14` (0.90 s), then a whoosh push-in.
+- **Open (rotated, user: "just mix it up").** The Auntie posts **v1** with shutter clicks + whip (intro 0.90 s, `click_intro.py intro.mp4 --sfx sfx/shutter_one.wav --shots pex/6700011.mp4@8 pex/7102423.mp4@6 ../clips/ent_12.mov@14`); 52.9 s, -14.3 LUFS. The Grandpa posts **v2** with the whip only (build.py output re-muxed at 48 kHz); 49.0 s, -14.6 LUFS.
 - **Cards** (start/dur in the source; spans in build_decide.py):
   - paycheck: Pexels 6700011, adult hands counting dollars, 4/3.2.
   - bracelets: Pexels 7102423, kids' hands only, 3/4.2.
