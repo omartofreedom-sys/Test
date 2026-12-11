@@ -236,12 +236,26 @@ for ci, (a, b, disp, style) in enumerate(chunks):
 open(f"{D}/caps.ass", "w").write(hdr + "\n".join(ev) + "\n")
 
 # ---------- 6. ffmpeg graph ----------
+# WHIP="0.24,0.20,1.40,200": open on the wide shot, zoom-blur to 1.4x (top row 200) from 0.24 s over 0.20 s, + whoosh
+WHIP = [float(x) for x in os.environ["WHIP"].split(",")] if os.environ.get("WHIP") else None
 fc = []
 for i, (s, e) in enumerate(segs):
     z = i % 2 == 1  # alternate punch-in on every other cut
     v = f"[0:v]trim={s:.3f}:{e:.3f},setpts=PTS-STARTPTS"
     if z: v += ",scale=1210:-2,crop=1080:1920:65:60"
-    fc.append(v + f",setsar=1,fps=25,format=yuv420p[v{i}]")
+    if i == 0 and WHIP:
+        # reference-style open: wide shot, then a fast zoom-blur push-in to a medium shot (WHIP = tw,dw,Z,top)
+        # zoompan keeps a fixed 1080x1920 output (scale+crop with eval=frame drifts off-centre: crop never re-reads
+        # in_w); running at 125 fps and tmix-ing 5 sub-frames gives real zoom motion blur, not ghosted double images.
+        tw, dw, Zm, top = WHIP; R = 125
+        P = f"clip((in/{R}-{tw})/{dw}\\,0\\,1)"
+        zp = f"x='(iw-iw/zoom)/2':y='(zoom-1)/({Zm}-1)*{top}':d=1:s=1080x1920"
+        fc.append(v + ",fps=25,split[w0a][w0b]")
+        fc.append(f"[w0a]fps={R},zoompan=z='1+({Zm}-1)*({P}*{P}*(3-2*{P}))':{zp}:fps={R},tmix=frames=5,fps=25,setsar=1,format=yuv420p[w0bl]")
+        fc.append(f"[w0b]zoompan=z='if(lt(in/25\\,{tw+dw}),1,{Zm})':{zp}:fps=25,setsar=1,format=yuv420p[w0sh]")
+        fc.append(f"[w0sh][w0bl]overlay=enable='between(t,{tw},{tw+dw})',setsar=1,fps=25,format=yuv420p[v{i}]")
+    else:
+        fc.append(v + f",setsar=1,fps=25,format=yuv420p[v{i}]")
     fc.append(f"[0:a]atrim={s:.3f}:{e:.3f},asetpts=PTS-STARTPTS,afade=t=in:d=0.01,afade=t=out:st={max(0,e-s-0.015):.3f}:d=0.015[a{i}]")
 fc.append("".join(f"[v{i}][a{i}]" for i in range(len(segs))) + f"concat=n={len(segs)}:v=1:a=1[vb][ab]")
 inputs = ["-i", AV]
@@ -255,6 +269,7 @@ fc.append(f"[{last}]ass={D}/caps.ass:fontsdir={FONTS}[vout]")
 iTick = [iMan, iMan + 1, iMan + 3]
 sfx = [(f"{SFXDIR}/register.mp3", W[iEn + 5][0], 0.4), (f"{SFXDIR}/clink.mp3", W[iToy + 4][0], 0.45)] \
       + [(f"{SFXDIR}/beep.mp3", W[i][0], 0.35) for i in iTick]
+if WHIP: sfx.append((f"{SFXDIR}/whoosh.mp3", max(0.0, WHIP[0] + WHIP[1] / 2 - 0.11), 0.4))  # whoosh peak at mid-zoom
 k0 = len(inputs) // 2 if False else None
 n_in = 1 + len(bwin)
 mix = ["[ab]highpass=f=70,acompressor=threshold=-20dB:ratio=2.5:attack=8:release=120,aresample=48000[voice]"]

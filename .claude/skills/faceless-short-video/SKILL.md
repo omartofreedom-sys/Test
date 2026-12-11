@@ -39,6 +39,15 @@ Built and proven on the KWW "Ultimate Counting Money Workbook" video (v3, 59 s).
 - Every other talking-head cut punches in to ~112%. Cards 0.6–2.5 s; never < 0.6 s (merge with the previous phrase instead).
 - Audio: highpass 70 Hz, gentle compression, faint brown-noise room tone (no dead digital silence), SFX at -5 dB-ish, `loudnorm I=-14 TP=-1.5`.
 
+## Open (intro) — the house style since 11 Dec 2026
+The user asked to combine the click intro with the open from two style references: other creators' TikToks, kept in Drive under "KWW Finished Videos" in the subfolder "STYLE REFERENCES - other creators (study only, never post)", id `1o9Dz46cTsf_Hsd2sVcQWlrAKvMiEKSDh`. They are for study only; never cut them into a video.
+1. **Click-click-click** (`click_intro.py`, 3 × 0.3 s snapshots with shutter clicks; about 0.92 s).
+2. **Wide shot** of Grandpa on the first hook word (the plain 1080×1920 HeyGen frame is already a full-body wide shot), with the first caption word on screen.
+3. **Whip push-in.** A fast zoom-blur to a medium shot as the second word starts, plus a whoosh. Run `WHIP=0.24,0.20,1.40,200 python3 scripts/build.py ...`: the zoom starts at 0.24 s, lasts 0.20 s, ends at 1.4× with source row 200 at the top, and holds until the first jump cut. The whoosh is HeyGen SFX "Fast Whoosh" `5ae247cc40f79d97` (0.29 s, peak 0.11 s) saved as `sfx/whoosh.mp3` at vol 0.4. Set `tw` so the zoom lands on word 2: `W[1][0]` from `DUMPW` (`tw ≈ W[1][0] - 0.2`).
+4. The first jump cut then zooms *out* to the normal 112% punch-in, which reads like the reference's angle change.
+- Check with a frame sheet of seconds 0.6–2.4 (wide, blur, landed medium centred). Re-transcribe to confirm the whoosh covers no word. The 1.4× crop of the 1080p render is slightly soft but fine on a phone; don't go past about 1.5×.
+- Don't zoom with `scale=w='..t..':eval=frame,crop=1080:1920:x=..in_w..`: crop keeps the first frame's `in_w`, so the zoom drifts off-centre (Grandpa ended up on the right edge). Don't blur with `tmix` at 25 fps either: it gives ghosted double images. `build.py` uses zoompan at 125 fps with `tmix=frames=5`.
+
 ## Lessons (bugs already hit — don't repeat)
 - **Caption over the presenter's face.** A card's extra tail ran 0.15 s into the next caption chunk, so the caption kept its card position (y 640), right across Grandpa's eyes once the card ended. build.py now ends any card at the next chunk start if the tail would overlap it by under 0.4 s. It also picks each caption's position from the span it actually covers, splitting at card edges, and prints `WARN` if a piece is under 0.3 s.
 - **Measure caption width with libass, not PIL.** libass `\fs` is line height, so text renders at about 0.60× PIL width for Oswald and 0.72× for Playfair. Raw PIL raised 8 false alarms. build.py wraps any line over 840 px into two balanced lines using those factors. After a build, run `python3 scripts/widthcheck.py <WORK>/caps.ass <fonts/ttf> <tmpdir>` for true rendered widths, and keep everything at or under 840 px.

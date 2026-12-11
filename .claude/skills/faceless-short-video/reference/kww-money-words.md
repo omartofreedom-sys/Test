@@ -26,6 +26,9 @@ Build file: `money-words/build_words.py` (copied from the Signs build; sections 
 | a smart Christmas gift | gift | Pexels 6099389 (hands tying red ribbons) 2/6 |
 
 Click intro: `click_intro.py intro.mp4 --sfx sfx/shutter_one.wav --shots pex/30765045.mp4@2 clips/shopping.mp4@2.5 pex/7944932.mp4@6`.
+
+**v2 (11 Dec 2026): reference-style open.** Same click intro, then `WHIP=0.24,0.20,1.40,200` in the build: wide Grandpa on "WEALTHY" (0.92–1.16 s), a whoosh and zoom-blur push-in to a 1.4x medium shot landing on "FAMILIES" (1.36 s), held to the first jump cut (4.27 s), which zooms back out to the 112% punch. Joined as `[intro v][intro a padded to 0.92][body v][body a] concat`, x264 crf 17 slow.
+QA: 60.6 s; -14.9 LUFS; peak -4.2 dBFS. The re-transcript is word-for-word identical to v1 (172/172 Whisper words; v1 matched the script 173/173), so the whoosh covers nothing. Segment 0 holds no card, so the cards are unchanged. The frame sheet shows wide, then blur, then a centred medium shot.
 The pattern that worked: each "Word N. X." on Grandpa (caption style 32: `WORD ONE|ENOUGH`), the "As in..." example on a card, then the lesson back on Grandpa.
 
 ## Lessons from this build
