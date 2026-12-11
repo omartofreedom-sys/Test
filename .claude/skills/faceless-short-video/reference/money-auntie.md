@@ -20,12 +20,41 @@ The same woman, same face, hair, cream blazer and jewelry, seated at a dark waln
 ## Look 1 prompt (worked)
 Photorealistic vertical photo of a polished, elegant Black woman in her early 50s, warm and confident, short sculpted natural hairstyle, soft natural makeup, tailored cream blazer over a silk top, small classic gold-and-pearl stud earrings, fine gold necklace, one slim gold bracelet. She sits behind a dark walnut desk, looking straight into the camera with a kind, knowing half-smile, hands resting calmly on the desk, visible from head to waist with the room around her. A grand, sunlit home office in a luxury estate: floor-to-ceiling windows with soft morning light and manicured gardens beyond, built-in walnut bookshelves with leather-bound books, a white orchid, a brass desk lamp, a small crystal bowl of gold coins on the desk. A structured cognac leather top-handle handbag with gold hardware sits off to one side of the desk, slightly out of focus. Quiet luxury, nothing flashy. Shallow depth of field, cinematic. Fictional person, not resembling any real person.
 
-## Voice (in progress)
+## Voice (approved 11 Dec 2026: "Voice is perfect")
 - Round 1 previews: Deanne, Janet, Kendall, Rebecca, Jennifer, Noelle. The user first picked Deanne `00e580506bd44675a7432225d76053ac`, then said "needs more emotion".
 - Round 2 (expressive): Madelina `9e06058304d140779d59e609d7400133`, Cassandra `13012cc0fee544e9a856df4d4e61ef2b`, Hallie `8f71d16d1fa84544a4db41a18264d613`, Cassidy `95d52e056b7b495dab8f090b44fa2ec4`, Emily `b3c48f2b29874f3ba019cc5ecec3784e`. The user said they "sound like a robot". These are HeyGen-engine previews, not ElevenLabs.
 - The user wants "a voice from an actual Black woman". HeyGen's public library has no ethnicity or African American accent labels (searches for "African American", "black" and "southern" returned nothing), so never guess race from a voice's name or preview. Options offered: an ElevenLabs Voice Library voice with accent "African American", where a Professional Voice Clone is verified as the uploader's own voice (the user makes the MP3, then HeyGen lip-syncs it via audioAssetId); an API key saved through request_credential; a consented clone of a real woman; or HeyGen voice design. The user chose "keep it at HeyGen for now".
-- HeyGen `design_voice` takes a speaker `image` (the avatar's preview URL) and `previewText` (her hook), so you can hear a voice built for her saying her actual line with no video render. Designed v1 voice: `230763d27bc9480ea6d0a56fb6560ad8`.
+- HeyGen `design_voice` takes a speaker `image` (the avatar's preview URL) and `previewText` (her hook), so you can hear a voice built for her saying her actual line with no video render. Designed v1 voice: `230763d27bc9480ea6d0a56fb6560ad8`, **the approved voice**. Render with `voiceSettings {engine_settings: {engine_type: heygen_voice, model: heygen-voice-1}, speed: 0.9}` and motionPrompt "Calm, polished, warm woman speaking straight to camera, stays seated at the desk, hands resting on the desk, only occasional small open-hand gesture, gentle knowing smile between lines. No exaggerated gestures."
 
 ## First script — "Someone who decided" (Kids Entrepreneur Workbook)
 `script-auntie-someone-decided.txt`, 144 words, hook 11 words.
 Compliance: Ready after one fix. "something most adults never did" (an unsourced claim about most adults) became "something a lot of adults never learned" (user approved). The CTA "Be the someone who decides" differs from the previous post's gift ending.
+
+## Built: "Someone who decided", both presenters (11 Dec 2026)
+One script, two videos: the Auntie (look 2, white text) and the Grandpa (yellow), same cards and open. Build script: `someone-decided/build_decide.py` (build_words.py plus CH, BROLL, SFX for this script, a `CAPY` env for the talking-head caption row, and NUM `"10":"ten"`).
+- **Renders.** Auntie `225ec0ccccca520755bc7f9f9143026e` (57.6 s). Grandpa `4d08114d12c5b62966432d0c7cb63f71` (53.0 s, Hershel on eleven_v4). Both scored 146/146 words. base.en heard "That's someone" in the Grandpa render, but small.en confirmed "That someone".
+- **Auntie settings.** `CAPCOL=white CAPY=1420`. Her captions sit over her hands and the walnut desk rather than the cream blazer. Her face is about row 700 and her hands about 1425. `WHIP=0.40,0.20,1.40,330` goes wide on "EVERY WEALTHY" and lands on "FAMILY".
+- **Grandpa settings.** Default yellow, CAPY 1130, `WHIP=0.36,0.20,1.40,200`.
+- **Open.** `click_intro.py intro.mp4 --sfx sfx/shutter_one.wav --shots pex/6700011.mp4@8 pex/7102423.mp4@6 ../clips/ent_12.mov@14` (0.90 s), then a whoosh push-in.
+- **Cards** (start/dur in the source; spans in build_decide.py):
+  - paycheck: Pexels 6700011, adult hands counting dollars, 4/3.2.
+  - bracelets: Pexels 7102423, kids' hands only, 3/4.2.
+  - price: Pexels 36108516, market price signs, 2/2.6.
+  - customer: Pexels 12893607, handshake, 1.5/2.4.
+  - counted: Pexels 7735913, counting bills, 4/2.6, crop `scale=1080:-2,crop=1080:1350:0:0`.
+  - money: ent_12.mov, the "How People Earn Money" page, 31.0/4.4, crop y 500.
+  - future: ent_12.mov, the "Hey There, Future Entrepreneur" page, 12.3/6.2.
+  - cover: ent_11.mov, 0/4.3, crop y 570.
+- **SFX.** Register on "price" (0.4), beep on "talking" (0.3), clink on "counting" (0.45).
+- **Results.**
+  - Auntie: 52.9 s, -14.3 LUFS, peak -4.5 dBFS.
+  - Grandpa: 49.9 s, -14.7 LUFS, peak -4.4 dBFS.
+  - Both: widest caption 817 px, no WARNs. Frame strips at the open and every card edge were clean.
+  - Re-transcribing the finals, base.en heard "pipe" for "price" under the register SFX; small.en confirmed "price" in both.
+- **Lessons.**
+  - Pick the money card from the *Entrepreneur* workbook pages. A Counting Money page was used first, which was the wrong book.
+  - Start the paycheck card exactly at the "ENOUGH" chunk, or the caption flips position mid-word.
+- **Covers.** `"b:150:EVERY WEALTHY FAMILY" "s:76:started with someone who decided" "b:165:ENOUGH WAS ENOUGH"`, with the text block in rows 1039-1335.
+  - Auntie frame 57.4 s (`--white`); Grandpa frame 31.0 s.
+  - See `kww-someone-decided-*-thumbnail.jpg`.
+- **Posting.** Auntie Sat 12 Dec, Grandpa Mon 14 Dec, spaced apart because the script is the same. The captions and the open questions differ, so the posts don't read as duplicates.
