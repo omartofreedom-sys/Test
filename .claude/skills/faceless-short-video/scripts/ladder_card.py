@@ -2,6 +2,7 @@
 usage: python3 ladder_card.py outdir --fonts fonts/ttf --times 0,1.36,4.64,5.66,8.86,10.74,12.4 \
          --rows "NOTICES|PROBLEMS|SPOTS|OPPORTUNITIES" "OFFERS|HELP|ASKS|FOR MORE" "FINISHES|THE JOB|GETS|HIRED"
 --times: card-relative seconds when each half-row lights (kid side, adult side, ...), then the card end.
+  If the first time is > 0 the card opens with every row unlit until then (clip length = end time).
   Get them from build.py's output word times: run build.py with DUMPW=W.json (it writes W and exits),
   then time = W[word_idx][0] - card_start.
 Writes outdir/s*.png and outdir/ladder.mp4; then: make_card.sh outdir/ladder.mp4 cards/ladder.mp4 0 <end> "scale=1080:1350"
@@ -29,6 +30,8 @@ def draw(state):
 t = [float(x) for x in o.times.split(",")]; n = len(t) - 1
 assert n == 2 * len(rows), "need one time per half-row plus the end time"
 with open(f"{o.out}/list.txt", "w") as f:
+    if t[0] > 0:  # card starts before the first cue: show every row unlit until then
+        draw(0).save(f"{o.out}/s0.png"); f.write(f"file 's0.png'\nduration {t[0]:.3f}\n")
     for s in range(1, n + 1):
         draw(s).save(f"{o.out}/s{s}.png"); f.write(f"file 's{s}.png'\nduration {t[s] - t[s-1]:.3f}\n")
     f.write(f"file 's{n}.png'\n")
