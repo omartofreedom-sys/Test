@@ -33,5 +33,5 @@ SFX:
 - **Open:** A (shutter clicks + whip) using `click_intro.py intro.mp4 --sfx sfx/shutter_one.wav --shots ../decide/pex/7102423.mp4@3 pex/6624835.mp4@4 ../clips/ent_12.mov@14`. The intro is trimmed to 0.90 s and joined with crf 17.
   - The Dec 14 Grandpa post was whip-only, so this one uses the shutter.
 - **Result:** 56.4 s, −14.9 LUFS, true peak −4.2 dB, widest caption 812 px.
-- **Cover:** `make_cover.py cover_frame.png out.jpg "b:165:NOBODY CLAPS" "i:104:for a kid's first sale…" "s:92:BUT IT CHANGES THEM" "b:190:FOREVER."` with the frame taken at 14.6 s.
+- **Cover (video style, 14 Dec):** `make_cover_video.py` on the whip medium-shot frame at 14.6 s (`crop=771:1371:154:140`), with the lines `"b:NOBODY CLAPS" "i:for a kid's" "b:FIRST SALE…" "s:but it changes" "b:THEM FOREVER"`. The first cover (big headline over a gradient) was replaced at the user's request.
 - **Posting:** Drive "01 Posting Queue / 2026-12-15 Tue - 1 Post".
