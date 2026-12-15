@@ -86,7 +86,7 @@ print("first seg", segs[0]); print(f"{len(segs)} segments, {dur:.1f}s -> {TOTAL:
 # ---------- 3. caption chunks (from edit sheet) ----------
 # each: (number of script words, display text, style)  style: 1 small, 2 big caps, 3 italic accent, 32 = accent over big
 CH = [
- (4,"teach them|THIS INSTEAD",32),(3,"now... saving matters",1),(4,"BUT HERE'S THE PROBLEM",2),(4,"you can't save money",1),(6,"you never|LEARNED HOW TO MAKE",32),
+ (3,"now... saving matters",1),(4,"BUT HERE'S THE PROBLEM",2),(4,"you can't save money",1),(6,"you never|LEARNED HOW TO MAKE",32),
  (5,"picture your kid at 30",1),(5,"A FAMILY OF THEIR OWN",2),(5,"BILLS ON THE KITCHEN TABLE",2),(5,"saving won't fix a car",1),(3,"THAT WON'T START",2),
  (4,"it won't cover daycare",1),(5,"WHEN THE HOURS GET CUT",2),(3,"what fixes it...",1),(5,"is knowing|HOW TO EARN",32),(5,"the kids who grow up",1),
  (5,"and provide|FOR THEIR FAMILIES",32),(4,"learned one thing early",1),(4,"money doesn't just come",1),(3,"FROM A PAYCHECK",2),(4,"you can|CREATE IT",32),
