@@ -21,7 +21,7 @@ for i, s in enumerate(o.shots):
     ins += ["-loop", "1", "-t", f"{o.each}", "-i", png]
     # slight push-in + white flash that fades out over 0.12 s
     fc.append(f"[{i}:v]scale=w='trunc(1100*(1+0.04*t/{o.each})/2)*2':h=-2:eval=frame,crop=1080:1920,fps=25,"
-              f"format=yuv420p,setsar=1,fade=t=in:st=0:d=0.12:color=white[v{i}]")
+              f"format=yuv420p,setsar=1" + (",fade=t=in:st=0:d=0.12:color=white" if i else "") + f"[v{i}]")
 n = len(o.shots); dur = n * o.each
 ins += ["-i", o.sfx]
 delays = "|".join(str(int(i * o.each * 1000)) for i in range(n))

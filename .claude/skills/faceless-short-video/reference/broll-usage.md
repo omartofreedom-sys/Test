@@ -49,13 +49,15 @@ User rule (14 Dec 2026): "I have many Brolls, can you please stop using the same
 | 34 | Design Your Sign and Plan Your First Customers | 1RnBOnFUSKpjHUhsZzYYHuQBT04RtczWT |
 | 35 | Picture Exercises to Front Cover | 15qr-aFvp4F9iw0pzE27dvgrjx6AXo9A0 |
 
-Never used yet (as of 14 Dec): 02, 03, 04, 06, 07, 08, 09, 10, 13, 15, 16, 17, 18, 19, 20, 21, 23, 24, 25, 27, 29, 31, 35.
+Never used yet (as of 15 Dec): 02, 03, 04, 06, 08, 10, 13, 15, 16, 17, 18, 19, 20, 21, 23, 24, 25, 27, 35. (07, 09, 29 and 31 were used on 15 Dec.)
 (27 was downloaded for First Sale but not used.) After v3, Clips 14, 26, 28, 30, 32 and 34 are free again (only used in the replaced v2s).
 
 ## Usage by post (newest first)
 
 | Post | Version | Clips (card = clip @ start s) |
 |---|---|---|
+| Three Signs (date TBD) | Auntie v1, open C | ask = Pexels 6700654 @2.5 · earn = 5894535 @2 · gone = 14561469 @0 (landscape, centre crop) · shoes = 7924953 @0 · save = 36639391 @2 (crop 760:950:160:0 hides foreign notes) · tight = 34828883 @0 · lemon = 4714788 @0 · dog = 12798382 @0 · stay = 10557765 @0 · forever = 10420165 @8 · book = Clip 09 @1 · teach = Clip 31 @2 · intro stills: 6700654 @4, 7924953 @1.5, 4714788 @1 |
+| Stop Teaching Saving First (date TBD) | Grandpa v1, open E (walk-in) | bills = Pexels 7924459 @0 (crop 1080:1350:1080:950, hides "BANKRUPTCY") · car = 8865235 @14 · daycare = 5981446 @6 · paycheck = 7710777 @2 · lemonade = 8523256 @1 · price = 36118616 @0 (landscape, centre crop) · counting = 6326861 @8 · empty = 8523224 @0 · pricetag = Clip 29 @4 · cover = Clip 07 @3 |
 | First Sale, Dec 17 | Auntie v3 (posted version) | bracelets = Pexels 7102536 @15 (hands only, crop y 570) · handover = Pexels 6700254 @3 · counted = Pexels 6700265 @2 · money = Pexels 4009682 @8.5 · future = Clip 33 @8.0 · cover = Clip 01 @4.0 |
 | First Sale, Dec 15 | Grandpa v3 (posted version) | bracelets = Pexels 10601791 @0 · handover = Pexels 6624829 · counted = Pexels 7118318 @0 · money = Pexels 6624835 · future = Clip 22 @0.5 · cover = Clip 05 @12.0 · intro shots: 10601791 @1, 6624835 @4, 7118318 @1 |
 | First Sale, Dec 17 | Auntie v2 (replaced: too many book pages) | bracelets = Clip 26 @2.5 · handover = Clip 32 @12.0 · counted = Clip 28 @2.0 · money = Clip 30 @4.0 · future = Clip 33 @8.0 · cover = Clip 01 @4.0 · open B (whip, no intro shots) |
@@ -69,3 +71,5 @@ Never used yet (as of 14 Dec): 02, 03, 04, 06, 07, 08, 09, 10, 13, 15, 16, 17, 1
 
 Overused, so rest them: Clip 11 and Clip 12 (in every Entrepreneur video until v2), Pexels 7102423 (3 posts), 7735913 (2), 36108516 (2), 12893607 (2).
 For the closing "Grab the workbook" card, rotate through the cover clips (01, 03, 04, 05, 07, 08, 09, 10, 15) instead of Clip 11.
+
+Pexels clips checked and rejected (15 Dec): 34839556 (an adult's wallet, not counting), 4748904 (looks like cocktails: no alcohol in KWW), 7010551 (coin jar), 4836776 (foreign notes), 27880493 and 19949751 (markets). Spares not used yet: 6353331 (empty wallet), 6266251 (counting $100s), 6266433, 6266645, 6590509, 7085357, 7085360, 10557758, 7292490, 7940871, 4725775, 6118956, 7476593, 34828872, 4863282.

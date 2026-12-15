@@ -51,6 +51,7 @@ Built and proven on the KWW "Ultimate Counting Money Workbook" video (v3, 59 s).
 - **B.** Whip push-in only (wide shot on word 1, whoosh zoom on word 2).
 - **C.** Shutter clicks, no whip.
 - **D.** A plain cold open straight into the hook.
+- **E.** Walk-in: the presenter walks in and sits, with the hook on screen from frame 0 and the first line as voice-over over the sit. See `reference/walk-in.md`; it costs about 6 credits, so ask first.
 
 Before choosing, check which open the previous post in "01 Posting Queue" uses (it's in each day folder's description), and write the open into the folder description. A no-shutter master is just build.py's output re-muxed (`-c:v copy`, audio `-ar 48000 -b:a 192k`). Don't re-encode the video.
 Queue on 11 Dec 2026:
@@ -59,7 +60,8 @@ Queue on 11 Dec 2026:
 - Dec 12 Auntie v1: A.
 - Dec 14 Grandpa v2: B.
 - Dec 15 Grandpa "The First Sale" (look 3, mansion + classic car): A.
-- Dec 17 Auntie "The First Sale" (look 3, penthouse, emerald): B. Next post: C or D, or A.
+- Dec 17 Auntie "The First Sale" (look 3, penthouse, emerald): B.
+- Built 15 Dec: Grandpa "Stop Teaching Saving First" (look 5, orangery): E (walk-in). Auntie "Three Signs" (look 3, villa terrace): C (shutter only, with the hook text over the stills). Dates are not set yet, so keep them apart from each other and from the same open on the neighbouring posts.
 The whip open comes from two style references: other creators' TikToks, kept in Drive under "KWW Finished Videos" in the subfolder "STYLE REFERENCES - other creators (study only, never post)", id `1o9Dz46cTsf_Hsd2sVcQWlrAKvMiEKSDh`. They are for study only; never cut them into a video.
 1. **Click-click-click** (optional, rotate it; see above): `click_intro.py`, 3 × 0.3 s snapshots with shutter clicks, about 0.92 s.
 2. **Wide shot** of Grandpa on the first hook word (the plain 1080×1920 HeyGen frame is already a full-body wide shot), with the first caption word on screen.
@@ -122,6 +124,9 @@ The whip open comes from two style references: other creators' TikToks, kept in 
 - `scripts/make_cover.py` — cover/thumbnail in caption style + safe-zone QA overlay.
 - `scripts/widthcheck.py` — renders every caption with libass and reports true widths (QA after each build).
 - `scripts/ladder_card.py`: if the first `--times` value is above 0, the card opens with every row unlit until that cue, and the clip length equals the end time. Start the card on the lead-in words, e.g. "It shows up". (Before 14 Dec the clip started at the first cue and came out short.)
+- **Hook text from frame 0 on every open** (15 Dec 2026): burn the hook (same caption styles, `hook.ass`) over the shutter stills or the walk-in, so the first frame is never textless. click_intro.py no longer flashes white on the first still. A full-white frame 0 hid the white hook text and makes a bad first frame.
+- **Rotated .mov sources (the Drive workbook clips) give a black first frame in make_card.sh.** Cut 0.1 s off the card's head (`ffmpeg -ss 0.1 -i card.mp4 ...`, making it 0.1 s longer first), then scan the body for near-black frames (`signalstats` YAVG < 20).
+- **Two-line captions over cards use `CARDY=290`** (330 let a stacked line touch the card top). If an italic top line wraps, split the chunk into a T1 line plus a T2 line instead of a three-line stack.
 - `scripts/checklist_card.py` — rows tick on in sync with the voice (e.g. the workbook's skills list); `scripts/click_intro.py`: the "click-click-click" shutter cold open. Use it on some videos only, rotating opens so consecutive posts never start the same way.
 - `reference/post-notes-example.txt` — current POST NOTES format (short captions written to get comments).
 - `reference/kww-money-words.md` — worked example 4 (Counting Money "Money Words": stat card with `--big "47%"`, mantra checklist, token-count and `$5` lessons); build file `reference/money-words/build_words.py`.
