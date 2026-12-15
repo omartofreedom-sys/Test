@@ -1,5 +1,7 @@
 # Walk-in open (type E): the presenter walks in and sits, then talks
 
+**REJECTED by the user (15 Dec 2026): "Character look off, let's just stick to him sitting."** The image_to_video walk drifts from the talking avatar's look, and the user saw it. Don't offer the walk-in again unless the user asks. The shipped Grandpa video is seated only, built with `reference/stop-teaching-saving/build_saving_seated.py`. Notes below are kept only for reference.
+
 The user asked for this on 15 Dec 2026 ("Can there stand up and walk"). It was first used on Grandpa's "Stop Teaching Saving First". It costs about 6 credits in total and needs no new talking render.
 
 ## Make it (ask before spending credits)

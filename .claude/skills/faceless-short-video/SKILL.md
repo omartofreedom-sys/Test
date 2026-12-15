@@ -51,7 +51,8 @@ Built and proven on the KWW "Ultimate Counting Money Workbook" video (v3, 59 s).
 - **B.** Whip push-in only (wide shot on word 1, whoosh zoom on word 2).
 - **C.** Shutter clicks, no whip.
 - **D.** A plain cold open straight into the hook.
-- **E.** Walk-in: the presenter walks in and sits, with the hook on screen from frame 0 and the first line as voice-over over the sit. See `reference/walk-in.md`; it costs about 6 credits, so ask first.
+- ~~E. Walk-in~~: rejected by the user on 15 Dec 2026 ("Character look off, let's just stick to him sitting"). Presenters stay seated; see `reference/walk-in.md`.
+- **Hook text on a plain open (D):** give the hook's words a `(n,"",-1)` caption chunk (no word-by-word caption) and inject a static full-hook ASS block from 0 s to the next line's start, as `build_saving_seated.py` does.
 
 Before choosing, check which open the previous post in "01 Posting Queue" uses (it's in each day folder's description), and write the open into the folder description. A no-shutter master is just build.py's output re-muxed (`-c:v copy`, audio `-ar 48000 -b:a 192k`). Don't re-encode the video.
 Queue on 11 Dec 2026:
@@ -61,7 +62,7 @@ Queue on 11 Dec 2026:
 - Dec 14 Grandpa v2: B.
 - Dec 15 Grandpa "The First Sale" (look 3, mansion + classic car): A.
 - Dec 17 Auntie "The First Sale" (look 3, penthouse, emerald): B.
-- Built 15 Dec: Grandpa "Stop Teaching Saving First" (look 5, orangery): E (walk-in). Auntie "Three Signs" (look 3, villa terrace): C (shutter only, with the hook text over the stills). Dates are not set yet, so keep them apart from each other and from the same open on the neighbouring posts.
+- Built 15 Dec: Grandpa "Stop Teaching Saving First" (look 5, orangery): D (plain seated cold open, static hook text from 0 s; the walk-in version was rejected). Auntie "Three Signs" (look 3, villa terrace): C (shutter only, with the hook text over the stills). Dates are not set yet, so keep them apart from each other and from the same open on the neighbouring posts.
 The whip open comes from two style references: other creators' TikToks, kept in Drive under "KWW Finished Videos" in the subfolder "STYLE REFERENCES - other creators (study only, never post)", id `1o9Dz46cTsf_Hsd2sVcQWlrAKvMiEKSDh`. They are for study only; never cut them into a video.
 1. **Click-click-click** (optional, rotate it; see above): `click_intro.py`, 3 × 0.3 s snapshots with shutter clicks, about 0.92 s.
 2. **Wide shot** of Grandpa on the first hook word (the plain 1080×1920 HeyGen frame is already a full-body wide shot), with the first caption word on screen.
