@@ -1,0 +1,71 @@
+# B-roll usage log (rotate, don't repeat)
+
+User rule (14 Dec 2026): "I have many Brolls, can you please stop using the same one and rotate it please."
+- Before choosing cards for a new video, read this log. Don't use a clip that appeared in the last ~5 posts, and never give the same clip to two versions of one script (Grandpa and Auntie).
+- **Story first, book last** (user, 14 Dec 2026: "I don't like too much book brolls, keep the story video and pictures and aim for the book toward end like prior video"). Story beats (the kid, the table, the handover, counting, the feeling) get story footage: Pexels kids, hands, cash. The user's workbook clips go only in the last one or two cards (the "first table/future" page and the cover). Never fill story lines with workbook pages.
+- Workbook clips (index below) rotate among the closing cards; story clips rotate across posts too.
+- One clip can give several cards if you use different seconds, but that still counts as reuse across posts.
+- After every build, add a row below.
+
+## The user's Drive folder: "Kids Entrepreneur Workbook - B-Roll"
+- Folder id `1aKCxNI21GVLXLEeo-J3OJxH0ibTKjCVE`. It is owned by another account and shared as anyone-with-link: writer, which is an edit-access risk; tell the user but don't change it.
+- 4K portrait .mov files (they need rotation). Download with `curl -sL "https://drive.usercontent.google.com/download?id=<ID>&export=download&confirm=t" -o clipNN.mov`.
+
+| # | Title | Drive id |
+|---|---|---|
+| 01 | Cover Held by Window | 1sNVxQRjGoF-qPwZMu6Qnijul0x9SKec4 |
+| 02 | Placing Workbook on Table | 1az1fSQcCxJ25x1Z8_yVRZsIcItFWr6bR |
+| 03 | Overhead Cover Angles | 1GYTEIMnUUYs5Ql7pGePA48NhaER2dGQE |
+| 04 | Low-Angle Cover Close-Up | 1cqxKswkvsZ1PnwmefPDRFjG7rU1s4Qm6 |
+| 05 | Cover Sliding into Frame | 14dc-3jG3EYK_cyqkw4UyroHzIaknvCtc |
+| 06 | Picking Up the Workbook | 1uhvOFKys-3hRXjV2VP28yN3q_aZPjzOt |
+| 07 | Upright Cover on Table | 1f_8DklaGYytsAGhbhjTo373hoHiSr0XU |
+| 08 | Front and Back Cover Flip | 12zr4YQvV2_bBUcZswqi6azJSW-6MCj5I |
+| 09 | Cover with Colorful Pens | 1N_6gCzM2lQvG1kAIyaZfqkT9OJCGsktT |
+| 10 | Handheld Cover from Different Angles | 1PyP2HiDyym0AQXpx3GfGY6CazaulVsPi |
+| 11 | Opening to the Title Page (= `ent_11`) | 1u0nBgFpTOfF1EPLTzCIc8ibU2KoAPxNS |
+| 12 | Title Page and Introduction Flip-Through (= `ent_12`) | 1cQLGZ5z1hYkJoXjvymuWNzm3jpbkY42X |
+| 13 | Business Examples and Planning Pages | 1jyrmhoL6BApDndVl21CWDGtRQmOn4h42 |
+| 14 | Track Your Money and Final Pages | 1B9VygK9G_lRAJ-dECWJDd3LGVkUD7M5r |
+| 15 | Cover on White Table | 19io52RoyXme36PI1M0R_jyovbNSIwt8a |
+| 16 | Handheld Flip-Through of Business Chapters | 1K5wKe4NCj4v6e2RHNoWdcdK8EFo9oiWk |
+| 17 | Young Entrepreneurs and Business Ideas Flip-Through | 1BzSLn_2zNkZTxv09xFL5Q0o1m14mR_1e |
+| 18 | Low-Angle Flip Through Early Worksheets | 16UZw46no4drBFAapJswsWq6V_uy3xRcO |
+| 19 | Straight-On Flip to Money In vs. Money Out | 10l5_xkb14cQBhuq-E4DZeUfSEAEUPJ0V |
+| 20 | Worksheet Flip-Through to Yellow Divider | 1laRxr3nZvwS90L7xZsChz3UiIEujuHUO |
+| 21 | Final Pages and Closing the Workbook | 1XCfn0E4mDZkloLgXZYFQkQKLsZCC61Di |
+| 22 | Draw Your Future Business - Close-Up | 1kw0iaggetsrATiRYJ-oNz-uCFwM806mC |
+| 23 | What Makes a Good Business Idea | 17-OkRs97AiP33Eemy1n3nl8ciSuh-Dm4 |
+| 24 | Name Your Business - Pointing at Worksheet | 1hHQe0iUD5qP4xg5le7zq72LeMt6_QNxj |
+| 25 | Business Supplies Checklist | 1Vpj94V-bMqx72Onj-IQJjtBOgKzyGGHH |
+| 26 | Design Your Business Sign | 1mO0NTPayQIOy3aRKPc28MTp5Adnojr2v |
+| 27 | Money In vs. Money Out Chapter Opener | 1Hixnt1JaNc5j_KtLGlqM4_VxdEf5RHz8 |
+| 28 | Calculate Profit or Loss | 1TitDluiXbxCE_5lr1ke-nUXNzbcv4oAq |
+| 29 | Price Tag Game | 1WdOwKs4XlOQBAIUhcx9qPH-oX52K2yR0 |
+| 30 | Lemonade Stand Sales Goal | 1RQpQz-i6eHalXVo5EivenqJwjfr1hycX |
+| 31 | Practice Customer Conversations | 11pX4wwsD0whivWP2uu1fDV-jSbMdtl7u |
+| 32 | Tricky Customer Situations and Making Change | 1ux64T_adgVzRq8Q1nWuGVz5NFNeU6TfB |
+| 33 | Draw Your Future Business - Held Open | 1JNGC-NWmV-VtEExXwEnTmeHfBk66ILlu |
+| 34 | Design Your Sign and Plan Your First Customers | 1RnBOnFUSKpjHUhsZzYYHuQBT04RtczWT |
+| 35 | Picture Exercises to Front Cover | 15qr-aFvp4F9iw0pzE27dvgrjx6AXo9A0 |
+
+Never used yet (as of 14 Dec): 02, 03, 04, 06, 07, 08, 09, 10, 13, 15, 16, 17, 18, 19, 20, 21, 23, 24, 25, 27, 29, 31, 35.
+(27 was downloaded for First Sale but not used.) After v3, Clips 14, 26, 28, 30, 32 and 34 are free again (only used in the replaced v2s).
+
+## Usage by post (newest first)
+
+| Post | Version | Clips (card = clip @ start s) |
+|---|---|---|
+| First Sale, Dec 17 | Auntie v3 (posted version) | bracelets = Pexels 7102536 @15 (hands only, crop y 570) · handover = Pexels 6700254 @3 · counted = Pexels 6700265 @2 · money = Pexels 4009682 @8.5 · future = Clip 33 @8.0 · cover = Clip 01 @4.0 |
+| First Sale, Dec 15 | Grandpa v3 (posted version) | bracelets = Pexels 10601791 @0 · handover = Pexels 6624829 · counted = Pexels 7118318 @0 · money = Pexels 6624835 · future = Clip 22 @0.5 · cover = Clip 05 @12.0 · intro shots: 10601791 @1, 6624835 @4, 7118318 @1 |
+| First Sale, Dec 17 | Auntie v2 (replaced: too many book pages) | bracelets = Clip 26 @2.5 · handover = Clip 32 @12.0 · counted = Clip 28 @2.0 · money = Clip 30 @4.0 · future = Clip 33 @8.0 · cover = Clip 01 @4.0 · open B (whip, no intro shots) |
+| First Sale, Dec 15 | Grandpa v2 (replaced: too many book pages) | bracelets = Clip 34 @4.0 · handover = Pexels 6624829 · counted = Clip 14 @9.6 · money = Pexels 6624835 · future = Clip 22 @0.5 · cover = Clip 05 @12.0 · intro shots: Clip 34 @5, Pexels 6624835 @4, Clip 05 @13 |
+| First Sale v1 (replaced) | Grandpa | Pexels 7102423, 6624829, 7735913, 6624835, ent_12, ent_11 |
+| Someone Decided | Grandpa + Auntie | Pexels 7102423, 6700011, 36108516, 12893607, 7735913, ent_12, ent_11 (both versions shared clips; the rule didn't exist yet) |
+| Kids Entrepreneur Signs | Grandpa | Pexels 36108516, ent_12, ent_11 |
+| Kids Entrepreneur | Grandpa | Pexels 4553203, 5740421, 8517381, 6700654, 8469682, 12893607, 8061760, 14471303, ent_11/12 |
+| Money Words | Grandpa | Pexels 30765045, 7944932, 7710747, 5926063, 6699608, 6099389 |
+| Counting Money | Grandpa | Pexels 8541111, 10440850, 10440849, 5924986, 6898096, 6436522 + Counting Money workbook clips |
+
+Overused, so rest them: Clip 11 and Clip 12 (in every Entrepreneur video until v2), Pexels 7102423 (3 posts), 7735913 (2), 36108516 (2), 12893607 (2).
+For the closing "Grab the workbook" card, rotate through the cover clips (01, 03, 04, 05, 07, 08, 09, 10, 15) instead of Clip 11.

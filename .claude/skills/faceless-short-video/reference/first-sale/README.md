@@ -52,3 +52,8 @@ SFX:
 - **Open B** (whip only; Grandpa Dec 15 is A). The build output is re-muxed at 48 kHz. Result: 59.1 s, −14.2 LUFS, true peak −1.1 dB, widest caption 812 px. The frame strip is clean, and the final re-transcribe matches except the two "the" slips.
 - **Cover.** `make_cover_video.py --white` on the frame at 0.04 s (closed-mouth smile), `crop=771:1371:154:190`, with the lines "NOBODY CLAPS / for a kid's / FIRST SALE… / but it changes / ONE THING FOREVER". Eyes at about row 540.
 - **Posting.** Drive "01 Posting Queue / 2026-12-17 Thu - 1 Post", spaced from the Grandpa post on Dec 15 because the script is the same.
+
+## B-roll v2 → v3 (14 Dec 2026)
+- v2 rotated in the user's Drive workbook clips, but the user said there were too many book shots: "keep the story video and pictures and aim for the book toward end like prior video". v3 uses story footage for every story card and the workbook only for the future + cover cards. See `../broll-usage.md` for the exact clips.
+- Both v3s were built with `CARDY=330`: captions sit above every card.
+- Posted versions: `KWW_First-Sale_Money-Grandpa_v3_shutter-open_story-broll.mp4` (56.4 s, -14.9 LUFS) and `KWW_First-Sale_Money-Auntie_v3_whip-open_story-broll.mp4` (59.1 s, -14.2 LUFS). Widest caption 812 px for both.

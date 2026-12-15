@@ -168,6 +168,8 @@ Style: T3,Playfair Display,112,{YEL},{YEL},&H00000000,&H80000000,0,1,0,0,100,100
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 """
+CAPY = int(os.environ.get("CAPY", "1130"))   # talking-head caption row (y centre)
+CARDY = int(os.environ.get("CARDY", "640"))  # caption row while a card shows; 330 = above the card (workbook pages with printed headings)
 def ts(t):
     t = max(0, t); h = int(t // 3600); m_ = int(t % 3600 // 60); s = t % 60
     return f"{h}:{m_:02d}:{s:05.2f}"
@@ -218,7 +220,7 @@ for ci, (a, b, disp, style) in enumerate(chunks):
     times = [W[a + min(n - 1, round(k * (b - a) / max(nd - 1, 1)))][0] for k in range(nd)] if nd else []
     if nd and (b - a + 1) != nd:
         times = [W[a][0] + (W[b][0] - W[a][0]) * k / max(nd - 1, 1) for k in range(nd)]
-    ypos = 640 if in_broll(W[a][0] + 0.05) else 1130
+    ypos = CARDY if in_broll(W[a][0] + 0.05) else CAPY
     cta = 'WORKBOOK' in disp
     if cta: ypos = 300
     for k in range(nd):
@@ -236,7 +238,7 @@ for ci, (a, b, disp, style) in enumerate(chunks):
         base = {1: "T1", 2: "T2", 3: "T3", 32: "T2"}[style]
         edges = sorted({t0, t1} | {e for _, w0, w1 in bwin for e in (w0, w1) if t0 < e < t1})
         for u0, u1 in zip(edges, edges[1:]):
-            y = 300 if cta else (640 if in_broll((u0 + u1) / 2) else 1130)
+            y = 300 if cta else (CARDY if in_broll((u0 + u1) / 2) else CAPY)
             if u1 - u0 < 0.3 and len(edges) > 2: print(f"WARN caption piece {u0:.2f}-{u1:.2f}s flips position: {disp}")
             ev.append(f"Dialogue: 0,{ts(u0)},{ts(u1)},{base},,0,0,0,,{{\\pos(540,{y})}}" + "\\N".join(parts))
 open(f"{D}/caps.ass", "w").write(hdr + "\n".join(ev) + "\n")
