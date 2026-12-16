@@ -49,13 +49,15 @@ User rule (14 Dec 2026): "I have many Brolls, can you please stop using the same
 | 34 | Design Your Sign and Plan Your First Customers | 1RnBOnFUSKpjHUhsZzYYHuQBT04RtczWT |
 | 35 | Picture Exercises to Front Cover | 15qr-aFvp4F9iw0pzE27dvgrjx6AXo9A0 |
 
-Never used yet (as of 15 Dec): 02, 03, 04, 06, 08, 10, 13, 15, 16, 17, 18, 19, 20, 21, 23, 24, 25, 27, 35. (07, 09, 29 and 31 were used on 15 Dec.)
+Never used yet (as of 16 Dec): 02, 03, 06, 08, 10, 13, 15, 16, 18, 19, 20, 21, 23, 24, 25, 27, 35. (04 and 17 were used on 16 Dec. Clip 15 only shows the cover for a split second at 0 s; it is a flip-through, not a cover shot.) (07, 09, 29 and 31 were used on 15 Dec.)
 (27 was downloaded for First Sale but not used.) After v3, Clips 14, 26, 28, 30, 32 and 34 are free again (only used in the replaced v2s).
 
 ## Usage by post (newest first)
 
 | Post | Version | Clips (card = clip @ start s) |
 |---|---|---|
+| Not More Toys, Dec 19 | Auntie v1, open D (plain, static hook) | gifts = Pexels 35182425 @3 · played = 3678297 @8 (girl leaves her toys) · money = 6266251 @1 · lemon = 8541074 @1 ("Fresh homemade lemonade" sign) · car = 4863282 @1.4 (landscape, centre crop) · made = 7003268 @1 · price = 6590509 @1.5 · count = 7735919 @2 · job = 6201679 @0.3 (CLOSED to OPEN sign) · biz = 7288127 @1.5 · family = 6951066 @1 · xmas = 6098990 @1 · cover = Clip 04 @6.3 (crop y 570) · pages = Clip 17 @0.2 |
+| The Most Expensive Thing Is Free, Dec 19 | Grandpa v1, open B (whip, static hook) | dinner = Pexels 8051382 @1.1 · change = 6326863 @1.3 · wait = 30765045 @0.4 (toy aisle) · mail = 7317430 @3.3 (envelope, card inside) · paycheck = 6353331 @1.1 (empty wallet) · bills = 7247817 @0.6 · talk = 7123774 @2 · coins = 13736697 @1.1 (crop y 570) · together = 7574514 @9 · page = Counting Money clips/flip_coins @4 · cover = Counting Money clips/cover_sky @0.2 |
 | Three Signs (date TBD) | Auntie v1, open C | ask = Pexels 6700654 @2.5 · earn = 5894535 @2 · gone = 14561469 @0 (landscape, centre crop) · shoes = 7924953 @0 · save = 36639391 @2 (crop 760:950:160:0 hides foreign notes) · tight = 34828883 @0 · lemon = 4714788 @0 · dog = 12798382 @0 · stay = 10557765 @0 · forever = 10420165 @8 · book = Clip 09 @1 · teach = Clip 31 @2 · intro stills: 6700654 @4, 7924953 @1.5, 4714788 @1 |
 | Stop Teaching Saving First (date TBD) | Grandpa v3 seated, open D (the walk-in v1/v2 were rejected) | bills = Pexels 7924459 @0 (crop 1080:1350:1080:950, hides "BANKRUPTCY") · car = 8865235 @14 · daycare = 5981446 @6 · paycheck = 7710777 @2 · lemonade = 8523256 @1 · price = 36118616 @0 (landscape, centre crop) · counting = 6326861 @8 · empty = 8523224 @0 · pricetag = Clip 29 @4 · cover = Clip 07 @3 |
 | First Sale, Dec 17 | Auntie v3 (posted version) | bracelets = Pexels 7102536 @15 (hands only, crop y 570) · handover = Pexels 6700254 @3 · counted = Pexels 6700265 @2 · money = Pexels 4009682 @8.5 · future = Clip 33 @8.0 · cover = Clip 01 @4.0 |
@@ -72,4 +74,7 @@ Never used yet (as of 15 Dec): 02, 03, 04, 06, 08, 10, 13, 15, 16, 17, 18, 19, 2
 Overused, so rest them: Clip 11 and Clip 12 (in every Entrepreneur video until v2), Pexels 7102423 (3 posts), 7735913 (2), 36108516 (2), 12893607 (2).
 For the closing "Grab the workbook" card, rotate through the cover clips (01, 03, 04, 05, 07, 08, 09, 10, 15) instead of Clip 11.
 
-Pexels clips checked and rejected (15 Dec): 34839556 (an adult's wallet, not counting), 4748904 (looks like cocktails: no alcohol in KWW), 7010551 (coin jar), 4836776 (foreign notes), 27880493 and 19949751 (markets). Spares not used yet: 6353331 (empty wallet), 6266251 (counting $100s), 6266433, 6266645, 6590509, 7085357, 7085360, 10557758, 7292490, 7940871, 4725775, 6118956, 7476593, 34828872, 4863282.
+Pexels clips checked and rejected (15 Dec): 34839556 (an adult's wallet, not counting), 4748904 (looks like cocktails: no alcohol in KWW), 7010551 (coin jar), 4836776 (foreign notes), 27880493 and 19949751 (markets). Spares not used yet: 6266433, 6266645, 7085357, 7085360, 10557758, 7292490, 7940871, 4725775, 6118956, 7476593, 34828872. (6353331, 6266251, 6590509 and 4863282 were used on 16 Dec.)
+
+Checked and rejected (16 Dec): 3198214 and 5791522 (dinner scenes with wine glasses: no alcohol), 7918627 (can on the table, same shoot as 7924459), 34812223 (euro notes), 6743305 (only 2 s long), Clip 15 (no usable cover shot).
+Downloaded, unused spares (pex6): 5791522, 6335709 (envelopes), 6650780 (fanned credit cards), 7822030 (man holding a card), 6962837 (couple with bills), 8122911 (mother helping with homework, 720p), 6099006, 6098976, 7270209, 34774897, 3676772, 12750778, 8540475, 41316828 (girl with a handmade ornament), 7098326, 13736697 (used), 7735919 (used).

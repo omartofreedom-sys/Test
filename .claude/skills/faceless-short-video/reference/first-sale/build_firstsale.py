@@ -279,7 +279,7 @@ for j, (path, t, vol) in enumerate(sfx):
 # faint room tone so pauses never drop to digital silence
 mix.append(f"anoisesrc=color=brown:amplitude=0.0025:sample_rate=48000:d={TOTAL:.2f}[rt]")
 labels.append("[rt]")
-mix.append("".join(labels) + f"amix=inputs={len(labels)}:normalize=0:duration=first,loudnorm=I=-14:TP=-1.5:LRA=9[aout]")
+mix.append("".join(labels) + f"amix=inputs={len(labels)}:normalize=0:duration=first,loudnorm=I=-14:TP=-1.5:LRA=9,aresample=48000[aout]")
 fc += mix
 cmd = ["ffmpeg", "-v", "error", "-y"] + inputs + ["-filter_complex", ";".join(fc), "-map", "[vout]", "-map", "[aout]",
        "-c:v", "libx264", "-preset", "medium", "-crf", "19", "-pix_fmt", "yuv420p", "-r", "25",
