@@ -13,6 +13,8 @@ User rule (14 Dec 2026): "I have many Brolls, can you please stop using the same
 
 | # | Title | Drive id |
 |---|---|---|
+| Three Signs Struggle, Dec 20 | Auntie v1, open B (whip, static hook) | cost = Pexels 5925175 @0.5 (SALE tag) · register = 6540258 @1 (shop counter, back to camera) · game = 6951120 @3 · tap = 6763336 @10.8 (phone tap on reader) · paycheck = 6698945 @3 · coins = 6700011 @2 (hands counting bills) · no = 8502593 @0.5 (crop y 570) · card = 6650780 @1.3 (fanned credit cards) · explain = 7579680 @0.5 · figure = 9346281 @0.5 · page = Counting Money clips/c08_quarters @0.5 · cover = Counting Money clips/c14_street_hand @0 (crop y 570) |
+| You Can Be Anything, Dec 20 | Grandpa v1, open C (shutter only, hook burned on stills) | dream = Pexels 6968475 @1 (crop y 570) · draw = 6996766 @0.5 · talent = 6965435 @3 · grown = 8157124 @5 (ends before "still broke") · sell = 8522932 @1 (crop y 570) · cust = 8522891 @1 · counted = 6326935 @5 · cover = Clip 10 @0.3 · back = Clip 08 @7 (back cover, crop y 570, held to the end) · intro stills: 6996766 @1, 6965435 @4, 8157124 @8 |
 | 01 | Cover Held by Window | 1sNVxQRjGoF-qPwZMu6Qnijul0x9SKec4 |
 | 02 | Placing Workbook on Table | 1az1fSQcCxJ25x1Z8_yVRZsIcItFWr6bR |
 | 03 | Overhead Cover Angles | 1GYTEIMnUUYs5Ql7pGePA48NhaER2dGQE |
@@ -49,7 +51,7 @@ User rule (14 Dec 2026): "I have many Brolls, can you please stop using the same
 | 34 | Design Your Sign and Plan Your First Customers | 1RnBOnFUSKpjHUhsZzYYHuQBT04RtczWT |
 | 35 | Picture Exercises to Front Cover | 15qr-aFvp4F9iw0pzE27dvgrjx6AXo9A0 |
 
-Never used yet (as of 16 Dec): 02, 03, 06, 08, 10, 13, 15, 16, 18, 19, 20, 21, 23, 24, 25, 27, 35. (04 and 17 were used on 16 Dec. Clip 15 only shows the cover for a split second at 0 s; it is a flip-through, not a cover shot.) (07, 09, 29 and 31 were used on 15 Dec.)
+Never used yet (as of 18 Dec): 02, 03, 06, 13, 15, 16, 18, 19, 20, 21, 23, 24, 25, 27, 35. (08 and 10 were used on 18 Dec; 03 is downloaded in scratch but unused. 04 and 17 were used on 16 Dec. Clip 15 only shows the cover for a split second at 0 s; it is a flip-through, not a cover shot.) (07, 09, 29 and 31 were used on 15 Dec.)
 (27 was downloaded for First Sale but not used.) After v3, Clips 14, 26, 28, 30, 32 and 34 are free again (only used in the replaced v2s).
 
 ## Usage by post (newest first)
@@ -78,3 +80,5 @@ Pexels clips checked and rejected (15 Dec): 34839556 (an adult's wallet, not cou
 
 Checked and rejected (16 Dec): 3198214 and 5791522 (dinner scenes with wine glasses: no alcohol), 7918627 (can on the table, same shoot as 7924459), 34812223 (euro notes), 6743305 (only 2 s long), Clip 15 (no usable cover shot).
 Downloaded, unused spares (pex6): 5791522, 6335709 (envelopes), 6650780 (fanned credit cards), 7822030 (man holding a card), 6962837 (couple with bills), 8122911 (mother helping with homework, 720p), 6099006, 6098976, 7270209, 34774897, 3676772, 12750778, 8540475, 41316828 (girl with a handmade ornament), 7098326, 13736697 (used), 7735919 (used).
+
+Downloaded 18 Dec, unused spares (pexA/pexS): 6157151 (kid drawing a card), 8655659 (girl drawing, face hidden), 8500940 (top-down colouring), 3805870 (older man painting), 40140526 (card vendor), 9046238 (cafe customer), 7564022 (50% OFF tag), 6602232 (cashier), 6602242 (couple tapping a phone), 8479284 (man fanning cash), 7669652 (card handed over), 10440850 (bills on table, has gold bars), 7710768 (woman fanning dollars), 8502591 (mom and son talking), 7870714 (mom and kid high five). Counting Money clips still unused: c07, c19, c20, c21, c22, coins_equal, shopping, bills.
