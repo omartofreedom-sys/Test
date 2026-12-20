@@ -8,7 +8,7 @@ The current values are the worked example for the KWW "Counting Money Workbook" 
 import sys, json, re, difflib, subprocess, os
 # ---- paths (override with env vars) ----
 WORK = os.environ.get("WORK", os.getcwd())            # project working dir
-FONTS = os.environ.get("FONTS", f"{WORK}/fonts/ttf")  # Oswald-600/700 + PlayfairDisplay-Italic TTFs
+FONTS = os.environ.get("FONTS", f"{WORK}/fonts/ttf")  # Oswald-600/700 + PlayfairDisplay-400 (upright) TTFs
 SFXDIR = os.environ.get("SFX", f"{WORK}/sfx")          # beep.mp3, clink.mp3 ...
 AV, WJ, OUT = sys.argv[1:4]
 D = WORK  # cards/, mask.png, caps.ass and cmd.txt live in the project dir
@@ -144,6 +144,8 @@ for n_, _, _ in CH: _cs.append(W[_wi][0]); _wi += n_
 for k, (name, t0, t1) in enumerate(bwin):
     hit = [c for c in _cs if t1 - 0.4 < c < t1 and c > t0 + 0.3]
     if hit: bwin[k] = (name, t0, min(hit))
+# card edges sit half a frame before a 25 fps frame, so tiny timestamp jitter can never put the card and its caption on different frames
+bwin = [(n_, round(a_*25)/25 - 0.02, round(b_*25)/25 - 0.02) for n_, a_, b_ in bwin]
 print('broll', [(n, round(t1-t0,2)) for n,t0,t1 in bwin])
 for n_, t0_, t1_ in bwin:
     cd_ = float(subprocess.run(["ffprobe","-v","error","-show_entries","format=duration","-of","csv=p=0",f"{D}/cards/{n_}.mp4"],capture_output=True,text=True).stdout)
@@ -162,8 +164,8 @@ WrapStyle: 0
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
 Style: T1,Oswald SemiBold,74,{YEL},{YEL},&H00000000,&H80000000,0,0,0,0,100,100,0,0,1,4,2,5,60,60,0,1
-Style: T2,Oswald,118,{YEL},{YEL},&H00000000,&H80000000,1,0,0,0,100,100,1,0,1,5,3,5,60,60,0,1
-Style: T3,Playfair Display,112,{YEL},{YEL},&H00000000,&H80000000,0,1,0,0,100,100,0,0,1,5,3,5,60,60,0,1
+Style: T2,Oswald,130,{YEL},{YEL},&H00000000,&H80000000,1,0,0,0,100,100,1,0,1,5,3,5,60,60,0,1
+Style: T3,Playfair Display,112,{YEL},{YEL},&H00000000,&H80000000,0,0,0,0,100,100,0,0,1,5,3,5,60,60,0,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
@@ -177,10 +179,10 @@ def styled(words, style):
     """words: list of display words; returns ASS text"""
     if style == 1: return " ".join(words)
     if style == 2: return " ".join(words)
-    if style == 3: return "{\\fnPlayfair Display\\b0\\i1}" + " ".join(words)
+    if style == 3: return "{\\fnPlayfair Display\\b0\\i0}" + " ".join(words)
 from PIL import ImageFont
 # libass \\fs is line height, not em size: rendered width = PIL width * factor (measured)
-_FN = {1: ("Oswald-600.ttf", 86, 0.60), 2: ("Oswald-700.ttf", 118, 0.60), 3: ("PlayfairDisplay-Italic.ttf", 112, 0.72)}
+_FN = {1: ("Oswald-600.ttf", 86, 0.60), 2: ("Oswald-700.ttf", 130, 0.60), 3: ("PlayfairDisplay-400.ttf", 112, 0.72)}
 SAFE_W = 840   # px; keeps text clear of TikTok's right-hand icon rail (~x 960+)
 def est_w(words, st, cta=False):
     fn, fs, k = _FN[st]
@@ -233,7 +235,7 @@ for ci, (a, b, disp, style) in enumerate(chunks):
             if not vis: continue
             stn = {1: "T1", 2: "T2", 3: "T3"}[st]
             txt = " ".join(vis)
-            tag = {"T1": "{\\fnOswald SemiBold\\b0\\i0\\fs86}", "T2": "{\\fnOswald\\b1\\i0\\fs%d}" % (84 if cta else 118), "T3": "{\\fnPlayfair Display\\b0\\i1\\fs%d}" % (84 if cta else 112)}[stn]
+            tag = {"T1": "{\\fnOswald SemiBold\\b0\\i0\\fs86}", "T2": "{\\fnOswald\\b1\\i0\\fs%d}" % (84 if cta else 130), "T3": "{\\fnPlayfair Display\\b0\\i0\\fs%d}" % (84 if cta else 112)}[stn]
             parts.append(tag + txt)
         base = {1: "T1", 2: "T2", 3: "T3", 32: "T2"}[style]
         edges = sorted({t0, t1} | {e for _, w0, w1 in bwin for e in (w0, w1) if t0 < e < t1})
@@ -267,7 +269,8 @@ for i, (s, e) in enumerate(segs):
     fc.append(f"[0:a]atrim={s:.3f}:{e:.3f},asetpts=PTS-STARTPTS,afade=t=in:d=0.01,afade=t=out:st={max(0,e-s-0.015):.3f}:d=0.015[a{i}]")
 fc.append("".join(f"[v{i}][a{i}]" for i in range(len(segs))) + f"concat=n={len(segs)}:v=1:a=1[vb][ab]")
 inputs = ["-i", AV]
-last = "vb"
+fc.append("[vb]fps=25[vbg]")  # snap the joined cuts to the 25 fps grid so card/caption switch times match output frames
+last = "vbg"
 for j, (name, t0, t1) in enumerate(bwin):
     inputs += ["-itsoffset", f"{t0:.3f}", "-i", f"{D}/cards/{name}.mp4"]
     fc.append(f"[{last}][{j+1}:v]overlay=0:0:enable='between(t,{t0:.3f},{t1:.3f})':eof_action=pass[o{j}]")

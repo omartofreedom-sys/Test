@@ -138,6 +138,7 @@ for n_, _, _ in CH: _cs.append(W[_wi][0]); _wi += n_
 for k, (name, t0, t1) in enumerate(bwin):
     hit = [c for c in _cs if t1 - 0.4 < c < t1 and c > t0 + 0.3]
     if hit: bwin[k] = (name, t0, min(hit))
+bwin = [(n_, round(a_*25)/25 - 0.02, round(b_*25)/25 - 0.02) for n_, a_, b_ in bwin]
 print('broll', [(n, round(t1-t0,2)) for n,t0,t1 in bwin])
 for n_, t0_, t1_ in bwin:
     cd_ = float(subprocess.run(["ffprobe","-v","error","-show_entries","format=duration","-of","csv=p=0",f"{D}/cards/{n_}.mp4"],capture_output=True,text=True).stdout)
@@ -266,7 +267,8 @@ for i, (s, e) in enumerate(segs):
     fc.append(f"[0:a]atrim={s:.3f}:{e:.3f},asetpts=PTS-STARTPTS,afade=t=in:d=0.01,afade=t=out:st={max(0,e-s-0.015):.3f}:d=0.015[a{i}]")
 fc.append("".join(f"[v{i}][a{i}]" for i in range(len(segs))) + f"concat=n={len(segs)}:v=1:a=1[vb][ab]")
 inputs = ["-i", AV]
-last = "vb"
+fc.append("[vb]fps=25[vbg]")
+last = "vbg"
 for j, (name, t0, t1) in enumerate(bwin):
     inputs += ["-itsoffset", f"{t0:.3f}", "-i", f"{D}/cards/{name}.mp4"]
     fc.append(f"[{last}][{j+1}:v]overlay=0:0:enable='between(t,{t0:.3f},{t1:.3f})':eof_action=pass[o{j}]")

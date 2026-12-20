@@ -4,7 +4,7 @@ The hook is drawn with the SAME libass caption styles build.py uses (Oswald / Pl
 same sizes), stacked the way the video captions it. There is no gradient band and no oversized headline.
 usage: python3 make_cover_video.py frame.png out.jpg "b:NOBODY CLAPS" "i:for a kid's" "b:FIRST SALE" \
          "s:but it changes" "b:THEM FOREVER" [--fonts DIR] [--white] [--bottom 1335]
-  b = T2 Oswald Bold 118 caps, i = T3 Playfair Italic 112, s = T1 Oswald SemiBold 86 (the video's caption tiers)
+  b = T2 Oswald Bold 130 caps, i = T3 Playfair Display upright (Regular 400) 112, no italics (user rule, Dec 20), s = T1 Oswald SemiBold 86 (the video's caption tiers)
   frame.png: a clean frame in the video's own framing (e.g. the whip medium shot: crop 1/1.4 of the frame from
   the whip's top row, scaled to 1080x1920), with a closed-mouth smile and the eyes open.
 Text block is bottom-anchored at --bottom (default 1335) so it stays inside rows 480-1350, the band every platform
@@ -15,7 +15,7 @@ if "--fonts" in args: i = args.index("--fonts"); F = args[i + 1]; del args[i:i +
 if "--bottom" in args: i = args.index("--bottom"); bottom = int(args[i + 1]); del args[i:i + 2]
 if "--white" in args: args.remove("--white"); col = "&H00FFFFFF"
 src, out, specs = args[0], args[1], [a.split(":", 1) for a in args[2:]]
-TAG = {"b": "{\\fnOswald\\b1\\i0\\fs118}", "i": "{\\fnPlayfair Display\\b0\\i1\\fs112}", "s": "{\\fnOswald SemiBold\\b0\\i0\\fs86}"}
+TAG = {"b": "{\\fnOswald\\b1\\i0\\fs130}", "i": "{\\fnPlayfair Display\\b0\\i0\\fs112}", "s": "{\\fnOswald SemiBold\\b0\\i0\\fs86}"}
 hdr = f"""[Script Info]
 ScriptType: v4.00+
 PlayResX: 1080
@@ -24,7 +24,7 @@ WrapStyle: 2
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: T2,Oswald,118,{col},{col},&H00000000,&H80000000,1,0,0,0,100,100,1,0,1,5,3,2,60,60,0,1
+Style: T2,Oswald,130,{col},{col},&H00000000,&H80000000,1,0,0,0,100,100,1,0,1,5,3,2,60,60,0,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text

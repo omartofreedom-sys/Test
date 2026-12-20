@@ -1,6 +1,6 @@
 """Make a 1080x1920 cover/thumbnail (TikTok/Reels/Shorts) from a presenter frame + the video's HOOK, in the caption style.
 usage: python3 make_cover.py frame.png out.jpg "b:190:WHAT HAPPENS" "i:104:when your kid never learns" "b:150:TO COUNT MONEY?" [--fonts DIR] [--white]
-each line = style:size:text   style b = Oswald Bold caps, s = Oswald SemiBold, i = Playfair Display Italic
+each line = style:size:text   style b = Oswald Bold caps, s = Oswald SemiBold, i = Playfair Display upright (Regular 400; no italics since Dec 20)
 Use the hook's exact words; make its punch words the biggest line (match how the hook is captioned in the video).
 Grab the frame first: ffmpeg -ss <t> -i avatar_raw.mp4 -frames:v 1 frame.png  (smile, eyes open, mouth closed).
 Lines auto-shrink to 900 px wide and stack so the block ends at row 1335 (inside the band all platforms show: 480-1350).
@@ -12,7 +12,7 @@ if "--fonts" in args: i = args.index("--fonts"); F = args[i + 1]; del args[i:i +
 COL = (247, 214, 32)  # caption yellow (Money Grandpa); --white for the Money Auntie
 if "--white" in args: args.remove("--white"); COL = (255, 255, 255)
 src, out, specs = args[0], args[1], [a.split(":", 2) for a in args[2:]]
-FONT = {"b": "Oswald-700.ttf", "s": "Oswald-600.ttf", "i": "PlayfairDisplay-Italic.ttf"}
+FONT = {"b": "Oswald-700.ttf", "s": "Oswald-600.ttf", "i": "PlayfairDisplay-400.ttf"}
 im = Image.open(src).convert("RGB").resize((1080, 1920)); W, H = im.size; d = ImageDraw.Draw(im)
 lines = []
 for st, size, txt in specs:
