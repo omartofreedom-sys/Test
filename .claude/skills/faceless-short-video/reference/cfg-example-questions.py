@@ -30,7 +30,8 @@ BROLL_SRC='''BROLL = [
  ("again", find("help them try again"), find("help them try again")+6, 0),
  ("okay", find("with you or without"), find("with you or without")+4, 0),
  ("cover", find("get the ultimate"), find("get the ultimate")+5, 0),
- ("page", find("business ideas fair"), find("business ideas fair")+8, 0.7),
+ ("page", find("business ideas fair"), find("business ideas fair")+3, 0),
+ ("track", find("customers and every"), find("customers and every")+4, 0.7),
 ]
 '''
 SFX_SRC='''sfx = [(f"{SFXDIR}/beep.mp3", W[find("what's a problem")][0], 0.22), (f"{SFXDIR}/beep.mp3", W[find("what would someone pay")][0], 0.22), (f"{SFXDIR}/beep.mp3", W[find("what would you do")][0], 0.22), (f"{SFXDIR}/knock.mp3", W[find("the first time and you")][0], 0.3), (f"{SFXDIR}/register.mp3", W[find("every dollar tracked")][0], 0.25)]

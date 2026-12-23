@@ -45,5 +45,17 @@ s=s.replace(k2,'if os.environ.get("DRY"): raise SystemExit\n'+k2)
 if '"-color_primaries"' not in s:
     assert s.count('"-r", "25",')==1
     s=s.replace('"-r", "25",','"-r", "25", "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709",')
+a='''    fc.append(f"[{last}][{j+1}:v]overlay=0:0:enable='between(t,{t0:.3f},{t1:.3f})':eof_action=pass[o{j}]")'''
+assert s.count(a)==1
+s=s.replace(a,'''    # exact frame count on the 25 fps grid; overlay's enable= can run one frame late, so the card simply starts and ends
+    n0_ = round((t0 + 0.02) * 25); n1_ = round((t1 + 0.02) * 25)
+    fc.append(f"[{j+1}:v]fps=25,trim=end_frame={n1_-n0_},setpts=N/25/TB+{n0_/25:.3f}/TB[c{j}]")
+    fc.append(f"[{last}][c{j}]overlay=0:0:eof_action=pass[o{j}]")''')
+a='''    inputs += ["-itsoffset", f"{t0:.3f}", "-i", f"{D}/cards/{name}.mp4"]'''
+assert s.count(a)==1
+s=s.replace(a,'''    inputs += ["-i", f"{D}/cards/{name}.mp4"]''')
+a="inputs = [\"-i\", AV]"
+assert s.count(a)==1
+s=s.replace(a,a+"\nimport json as _j; _j.dump(bwin, open(f\"{D}/bwin.json\", \"w\"))")
 s=s.replace('NUM = {','NUM = {"6": "six", "60": "sixty", ')
 open(OUTF,'w').write(s); print('wrote',OUTF)
