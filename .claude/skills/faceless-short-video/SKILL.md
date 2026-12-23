@@ -115,6 +115,10 @@ The whip open comes from two style references: other creators' TikToks, kept in 
 - Google Drive search returns at most the page size; check `nextPageToken`.
 - Drive files owned by another account with `anyoneWithLink: writer` — mention the edit-access risk to the user; don't change sharing yourself.
 
+- **On-screen devices that give viewers a reason to stay (23 Dec 2026).** `scripts/overlays.py` adds them as extra ASS events and `scripts/mkbuild_overlays.py` wires them into a build from a small config (example: `reference/cfg-example-questions.py`). Pick the one the script calls for: a `1 / 3` progress badge for list scripts, a dimmed full-screen `question()` that builds word group by word group, a `strike()` line through the bad phrase with the better one under it, or a `counter()` that climbs ("EARNED $15 OF $30"). A straight story needs none. Chunks shown by an overlay use caption style -2 so nothing is drawn twice.
+- **Preview overlays before a full build.** Render one still per overlay over a saved avatar frame with `setpts=PTS+T/TB,ass=caps.ass` (2 seconds each). Output-side `-ss` with a looped image decodes everything before it and takes minutes. `DRY=1` makes a build stop after writing caps.ass.
+- **Stock checks that caught problems:** "ATM" results are often subway ticket machines, appliances and laptops show brand logos, and cash is often foreign. Look at the first, middle and last frame of each card before building.
+
 ## Cover / thumbnail (every video — the user wants one with each post)
 - Covers don't show in the For You or Reels feeds. They show on the profile grid, in search, and on sound and hashtag pages, so a consistent cover style makes the grid look like a brand.
 - **Platform options:**
@@ -149,6 +153,7 @@ The whip open comes from two style references: other creators' TikToks, kept in 
 - `scripts/transcribe.py`, `scripts/verify_words.py` — faster-whisper (decodes via ffmpeg; PyAV breaks).
 - `scripts/make_card.sh`, `scripts/stat_card.py`, `scripts/setup_fonts.sh`.
 - `scripts/make_cover.py` — cover/thumbnail in caption style + safe-zone QA overlay.
+- `scripts/mkbuild_overlays.py`, `scripts/overlays.py` — config-driven build generator and the retention overlays.
 - `scripts/widthcheck.py` — renders every caption with libass and reports true widths (QA after each build).
 - `scripts/ladder_card.py`: if the first `--times` value is above 0, the card opens with every row unlit until that cue, and the clip length equals the end time. Start the card on the lead-in words, e.g. "It shows up". (Before 14 Dec the clip started at the first cue and came out short.)
 - **Hook text from frame 0 on every open** (15 Dec 2026): burn the hook (same caption styles, `hook.ass`) over the shutter stills or the walk-in, so the first frame is never textless. click_intro.py no longer flashes white on the first still. A full-white frame 0 hid the white hook text and makes a bad first frame.
