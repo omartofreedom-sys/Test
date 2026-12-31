@@ -39,7 +39,19 @@ assert s.count('if style == -1: continue')==1
 s=s.replace('if style == -1: continue','if style < 0: continue')
 HELP=open(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)),'overlays.py')).read()
 k='open(f"{D}/caps.ass", "w")'; assert s.count(k)==1
-s=s.replace(k, HELP+EXTRA_SRC+'\n'+k)
+#SHADOW: heavier serif + a soft dark glow behind presenter captions, so they read on cream/pink/champagne clothes
+SHADOW='''
+hdr = hdr.replace("Style: T3,Playfair Display,112,", "Style: T3,Playfair Display,112,")
+ev = [l.replace("Playfair Display\\\\b0", "Playfair Display\\\\b1") for l in ev]
+_glow = []
+for l in ev:
+    m_ = re.search(r"pos\\(540,(\\d+)\\)", l)
+    if l.startswith("Dialogue: 0,") and m_ and int(m_.group(1)) >= 1000:
+        h_, t_ = l.split(",,0,0,0,,", 1)
+        _glow.append(h_ + ",,0,0,0,," + "{\\\\1a&HFF&\\\\3c&H000000&\\\\3a&H50&\\\\4a&HFF&\\\\bord20\\\\blur16\\\\shad0}" + t_)
+ev = _glow + ev
+'''
+s=s.replace(k, HELP+EXTRA_SRC+SHADOW+'\n'+k)
 k2='# ---------- 6. ffmpeg graph ----------'; assert s.count(k2)==1
 s=s.replace(k2,'if os.environ.get("DRY"): raise SystemExit\n'+k2)
 if '"-color_primaries"' not in s:

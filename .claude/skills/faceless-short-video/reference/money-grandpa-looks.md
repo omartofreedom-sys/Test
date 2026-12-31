@@ -58,3 +58,9 @@ User: "make grandpa sit on a luxury car in front his home" and picked "Sitting o
 - One scene, two scripts. Renders `85e4872ad7853179948a66ed47df28ba` (80.8 s) and `1563ddbdbecb7a72fe56986d8af41ba7` (62.0 s).
 - Framing: face about rows 440–920, hands about row 1500. `CAPY=1300 CARDY=290`, whip `WHIP=0.24,0.20,1.40,250`. Cover: the plain full frame fits, with `make_cover_video.py --bottom 1350` and the small lines as `s:`.
 - Skin: raw a* 16.0-16.6. The old trim (`reds=0 -0.12 -0.10 0`) overshoots to 13.5 (pale) on this look; `selectivecolor=reds=0 -0.03 -0.025 0` lands on 15.4-15.6. Measure with `skin_lab.py` first; never reuse a trim from another look.
+
+## Looks 9-11 (31 Dec 2026 batch; no coins, rich setting, seated, legs not crossed)
+- Look 9, city penthouse with fireplace and piano, camel jacket and charcoal turtleneck: `3bcc0cff5da848de3f89274d38240d7e` ("Business Instead"), `WHIP=0.24,0.20,1.40,250`.
+- Look 10, private library, brown tweed three-piece: `068bd47d050f0986857fd28ff5938bdd` ("Smart Kids Still Go Broke"), no whip.
+- Look 11, estate porch, cream cable-knit cardigan: `9cf3adc315c787f1a58d67bb7383fdda` ("Something Better"), `WHIP=0.24,0.20,1.40,200`. Needs the dark caption glow.
+- All: `CAPY=1300 CARDY=290`, yellow.

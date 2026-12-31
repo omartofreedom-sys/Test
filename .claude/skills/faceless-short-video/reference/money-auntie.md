@@ -85,3 +85,9 @@ User: "put auntie in a roll Royce . Must show logo on it" and "I would like the 
 - Renders `71b1f4561b193c07b66274063dab10ec` (67.7 s) and `0051e42dff6833ec63d9a80c5c1cf868` (60.4 s).
 - Framing: face about rows 400–900. `CAPCOL=white CAPY=1300 CARDY=290`, whip `WHIP=0.24,0.20,1.40,250`. Without a whip, lift the static hook (y 1055/1190/1325/1460) so the last line stays off the white marble. Cover: plain full frame, `--white --bottom 1350`.
 - The first frames of a render can be a blink; a shutter or whip open hides it.
+
+## Looks 7-9 (31 Dec 2026 batch; no coins, rich setting, seated)
+- Look 7, formal dining room, champagne silk blouse: `7ddc0435a76ac0a20345308f743a92b7` ("Three Money Habits"), no whip. Needs the dark caption glow.
+- Look 8, modern living room at dusk, burgundy blazer: `2fdcbc402ca21c3f93d0ab92dc860447` ("Three Lies"), `WHIP=0.24,0.20,1.40,270`.
+- Look 9, garden bay window, pink tweed jacket: `c841725170a900a95247ee512f0b0ef1` ("Money Habits by 7"), `WHIP=0.24,0.20,1.40,60`. Needs the dark caption glow.
+- All: `CAPCOL=white CAPY=1300 CARDY=290`.

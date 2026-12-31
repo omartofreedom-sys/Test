@@ -12,9 +12,9 @@ def question(label, i0, n, lines, y0=760, step=185):
         ev.append(f"Dialogue: 3,{ts(W[i0 + off][0])},{ts(t1)},T2,,0,0,0,," + "{\\pos(540,%d)\\fnOswald\\b1\\i0\\fs150}" % (y0 + step * [l[0] for l in lines].index(off)) + txt)
 def strike(txt, t0, t1, y):
     """the old phrase, greyed, with a red line drawn through it"""
-    w = ImageFont.truetype(f"{FONTS}/Oswald-700.ttf", 108).getlength(txt) * 0.60 + 40
+    g_ = ImageFont.truetype(f"{FONTS}/Oswald-700.ttf", 108).getlength(txt) * 0.60; fs_ = 108 if g_ <= 740 else int(108 * 740 / g_); w = g_ * fs_ / 108 + 40
     x0 = 540 - w / 2; x1 = 540 + w / 2
-    ev.append(f"Dialogue: 1,{ts(t0)},{ts(t1)},T2,,0,0,0,," + "{\\pos(540,%d)\\fnOswald\\b1\\fs108\\c&HB8B8B8&}" % y + txt)
+    ev.append(f"Dialogue: 1,{ts(t0)},{ts(t1)},T2,,0,0,0,," + "{\\pos(540,%d)\\fnOswald\\b1\\fs%d\\c&HB8B8B8&}" % (y, fs_) + txt)
     ev.append(f"Dialogue: 2,{ts(t0)},{ts(t1)},DIM,,0,0,0,," + "{\\pos(0,0)\\c&H2A2AE0&\\clip(%d,0,%d,1920)\\t(120,380,\\clip(%d,0,%d,1920))\\p1}" % (x0, x0 + 1, x0, x1) + "m %d %d l %d %d %d %d %d %d" % (x0, y - 2, x1, y - 2, x1, y + 7, x0, y + 7))
 def counter(txt, t0, t1):
     badge("{\\fs92}" + txt, t0, t1, 540, 1420)
